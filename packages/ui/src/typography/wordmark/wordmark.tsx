@@ -18,8 +18,8 @@ const FONT: Record<string, string[]> = {
 
 const LEFT = "EISEN"
 const RIGHT = "CODE"
-const CELLS_LEFT = 19
-const CELLS_RIGHT = 19
+const CELLS_LEFT = 18
+const CELLS_RIGHT = 18
 const CELLS_TOTAL = CELLS_LEFT + 1 + CELLS_RIGHT
 const CELLS_HIGH = 6
 const CELL = 10

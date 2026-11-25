@@ -41,38 +41,60 @@ jobs:
           bun-version: "1.4.5"
 
       - name: Install dependencies
-        working-directory: packages/cli
         run: bun install
 
+      # Building all twelve targets in one process needs ~12 × 100 MB next to the
+      # all-platform node_modules, which overflows the hosted runner disk
+      # (ENOSPC mid-build). Build one target at a time and archive it immediately
+      # so only one executable is ever on disk.
       - name: Build every platform
         working-directory: packages/cli
-        # without --skip-install the build script adds the all-platform
-        # native packages (opentui / pty) needed by the mac + win targets
-        run: bun run build
-
-      - name: Collect binaries
         run: |
-          # The 12-target build + all-platform node_modules can exhaust the runner disk.
-          rm -rf node_modules packages/cli/node_modules "$HOME/.bun/install/cache" "$HOME/.npm" || true
-          find packages/cli/dist -name "*.map" -delete || true
-          df -h / | tail -1
-          mkdir -p release
-          # build script writes dist/cli-<os>-<arch>[-baseline][-musl]/bin/opencode(.exe).
-          # No `[[ cond ]] && cmd` in assignments: under bash -e a false condition
-          # would abort the step on the first non-windows directory.
-          for d in packages/cli/dist/cli-*/ ; do
-            name=$(basename "$d")
+          set -euo pipefail
+
+          # The musl targets and the mac/win bundles need the other platforms'
+          # native packages; the build script normally runs this per invocation.
+          bun install --os="*" --cpu="*" --libc="*" \
+            "@opentui/core@$(bun -e 'console.log(require("./package.json").dependencies["@opentui/core"])')" \
+            "@opencode/pty@$(bun -e 'console.log(require("./package.json").dependencies["@opencode/pty"])')"
+
+          mkdir -p ../../release
+          targets=(
+            linux-arm64
+            linux-x64
+            linux-x64-baseline
+            linux-arm64-musl
+            linux-x64-musl
+            linux-x64-baseline-musl
+            darwin-arm64
+            darwin-x64
+            darwin-x64-baseline
+            windows-arm64
+            windows-x64
+            windows-x64-baseline
+          )
+
+          for target in "${targets[@]}"; do
+            echo "::group::build ${target}"
+            OPENCODE_TARGET="$target" bun run build --skip-install
+
+            d="dist/cli-${target}"
             if [ -f "$d/bin/opencode" ]; then
-              tar -czf "release/${name}.tar.gz" -C "$d/bin" opencode
+              tar -czf "../../release/cli-${target}.tar.gz" -C "$d/bin" opencode
             elif [ -f "$d/bin/opencode.exe" ]; then
-              tar -czf "release/${name}.tar.gz" -C "$d/bin" opencode.exe
+              tar -czf "../../release/cli-${target}.tar.gz" -C "$d/bin" opencode.exe
+            else
+              echo "no binary produced for ${target}"
+              ls -R dist | head -50
+              exit 1
             fi
+
+            rm -rf dist
+            df -h . | tail -1
+            echo "::endgroup::"
           done
-          ls -la release/
-          if [ -z "$(find release -name '*.tar.gz' -print -quit)" ]; then
-            echo "no archives collected — dist contents:" && ls -R packages/cli/dist | head -50
-            exit 1
-          fi
+
+          ls -la ../../release/
 
       - name: Publish GitHub release
         env:

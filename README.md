@@ -1,3 +1,7 @@
+> **eisencode** is the branded build of this agent: the **eisen** provider series is
+> built in, `E-1-Flash` is the default, and upstream free models are not offered.
+> See [README.eisencode.md](README.eisencode.md) for install, auth and model usage.
+
 <p align="center">
   <a href="https://opencode.ai">
     <picture>

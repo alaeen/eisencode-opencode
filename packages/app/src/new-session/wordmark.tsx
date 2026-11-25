@@ -237,7 +237,9 @@ function WordmarkLodger(props: {
           <For each={LETTERS}>
             {(item, i) => (
               <g ref={(el) => (letters[i()] = el)}>
-                <g class="opacity-[0.16]">
+                {/* eisencode: the upstream "opencode" letterforms stay mounted for the lodger
+                    animation geometry but never paint; the EISEN CODE wordmark below is the brand. */}
+                <g class="opacity-0">
                   <path d={item.weak} fill="var(--icon-weak-base)" />
                   <path d={item.stem} fill={item.fill} />
                 </g>
