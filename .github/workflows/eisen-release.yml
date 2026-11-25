@@ -1,0 +1,90 @@
+name: eisen-release
+run-name: "eisencode build ${{ inputs.version || github.ref_name }}"
+
+# eisencode release: builds the opencode CLI for every platform with Bun's
+# cross-compile targets on one runner and publishes the archives to a GitHub
+# release. Upstream's release.yml is disabled on forks; this is the eisen one.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag (e.g. eisen-v2.4.1)"
+        required: true
+  push:
+    tags: ["eisen-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # The release tag is the only source of truth for the version. The build
+      # script otherwise falls back to `0.0.0-detached-<n>` on a detached tag
+      # checkout, which is what shipped as v0.0.0-detached-8 in eisen-v2.3.1.
+      - name: Resolve version
+        run: |
+          raw="${{ inputs.version || github.ref_name }}"
+          version="${raw#eisen-v}"
+          echo "Building eisencode $version"
+          echo "OPENCODE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "OPENCODE_CHANNEL=latest" >> "$GITHUB_ENV"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install dependencies
+        working-directory: packages/cli
+        run: bun install
+
+      - name: Build every platform
+        working-directory: packages/cli
+        # without --skip-install the build script adds the all-platform
+        # native packages (opentui / pty) needed by the mac + win targets
+        run: bun run build
+
+      - name: Collect binaries
+        run: |
+          # The 12-target build + all-platform node_modules can exhaust the runner disk.
+          rm -rf node_modules packages/cli/node_modules "$HOME/.bun/install/cache" "$HOME/.npm" || true
+          find packages/cli/dist -name "*.map" -delete || true
+          df -h / | tail -1
+          mkdir -p release
+          # build script writes dist/cli-<os>-<arch>[-baseline][-musl]/bin/opencode(.exe).
+          # No `[[ cond ]] && cmd` in assignments: under bash -e a false condition
+          # would abort the step on the first non-windows directory.
+          for d in packages/cli/dist/cli-*/ ; do
+            name=$(basename "$d")
+            if [ -f "$d/bin/opencode" ]; then
+              tar -czf "release/${name}.tar.gz" -C "$d/bin" opencode
+            elif [ -f "$d/bin/opencode.exe" ]; then
+              tar -czf "release/${name}.tar.gz" -C "$d/bin" opencode.exe
+            fi
+          done
+          ls -la release/
+          if [ -z "$(find release -name '*.tar.gz' -print -quit)" ]; then
+            echo "no archives collected — dist contents:" && ls -R packages/cli/dist | head -50
+            exit 1
+          fi
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version || github.ref_name }}
+        run: |
+          gh release create "$TAG" release/*.tar.gz \
+            --target "$GITHUB_SHA" \
+            --title "eisencode $TAG" \
+            --notes "eisencode — opencode fork with the eisen provider built in.
+
+          Install: extract the archive for your platform and put \`opencode\` on PATH.
+          Then run \`opencode auth login\` (integration: eisen) and paste your \`sk_eis_\` key.
+          \`opencode models\` then lists the eisen series; E-1 Flash is the default."
+          gh release upload "$TAG" release/*.tar.gz --clobber || true
