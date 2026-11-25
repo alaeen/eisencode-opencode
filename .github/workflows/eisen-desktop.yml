@@ -1,0 +1,146 @@
+name: eisen-desktop
+run-name: "eisencode desktop ${{ inputs.version || github.ref_name }}"
+
+# eisencode desktop: builds and packages the Electron app for Linux, Windows and
+# macOS, then attaches the installers to the same GitHub release as the CLI.
+#
+# Each job builds the CLI for its own host target first (so the app bundles a
+# real eisen CLI), then compiles the app and packages it unsigned. Signing and
+# notarization are intentionally out of scope for now; the repository stays
+# private and these are internal test builds.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag (e.g. eisen-v2.4.1)"
+        required: true
+  push:
+    tags: ["eisen-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-24.04
+            cli_target: linux-x64-baseline
+            cpu: x64
+            label: linux-x64
+          - host: windows-latest
+            cli_target: windows-x64-baseline
+            cpu: x64
+            label: windows-x64
+          - host: macos-14
+            cli_target: darwin-arm64
+            cpu: arm64
+            label: darwin-arm64
+          - host: macos-13
+            cli_target: darwin-x64-baseline
+            cpu: x64
+            label: darwin-x64
+    runs-on: ${{ matrix.host }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Resolve version
+        run: |
+          raw="${{ inputs.version || github.ref_name }}"
+          version="${raw#eisen-v}"
+          echo "Building eisencode $version desktop for ${{ matrix.label }}"
+          echo "OPENCODE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "OPENCODE_CHANNEL=prod" >> "$GITHUB_ENV"
+          echo "CSC_IDENTITY_AUTO_DISCOVERY=false" >> "$GITHUB_ENV"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install dependencies
+        run: bun install
+
+      # The app bundles the CLI from packages/cli/dist, so build the matching
+      # host target first. OPENCODE_TARGET is scoped to this step: the desktop
+      # config derives its own package name from the native platform.
+      - name: Build CLI (${{ matrix.cli_target }})
+        working-directory: packages/cli
+        env:
+          OPENCODE_TARGET: ${{ matrix.cli_target }}
+        run: bun run build --skip-install
+
+      - name: Smoke-test the CLI
+        run: |
+          set -euo pipefail
+          exe="packages/cli/dist/cli-${{ matrix.cli_target }}/bin/opencode"
+          if [ -f "$exe.exe" ]; then exe="$exe.exe"; fi
+          "$exe" --version
+          "$exe" --standalone models | tee /tmp/eisen-models.txt
+          grep -qi "eisen/E-1-Flash" /tmp/eisen-models.txt
+          if grep -qi "big-pickle" /tmp/eisen-models.txt; then
+            echo "big-pickle surfaced in the catalog" >&2
+            exit 1
+          fi
+
+      - name: Build desktop app
+        working-directory: packages/desktop
+        run: bun run build
+
+      - name: Package desktop app
+        working-directory: packages/desktop
+        run: |
+          set -euo pipefail
+          case "${{ matrix.label }}" in
+            linux-*) os=linux ;;
+            windows-*) os=win ;;
+            darwin-*) os=mac ;;
+          esac
+          bunx electron-builder --"$os" --${{ matrix.cpu }} --publish never --config electron-builder.config.ts
+
+      - name: List packages
+        working-directory: packages/desktop
+        run: ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.label }}
+          path: |
+            packages/desktop/dist/*.AppImage
+            packages/desktop/dist/*.deb
+            packages/desktop/dist/*.rpm
+            packages/desktop/dist/*.dmg
+            packages/desktop/dist/*.zip
+            packages/desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: desktop
+
+      - name: Publish desktop release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.version || github.ref_name }}
+        run: |
+          ls -la desktop/
+          gh release create "$TAG" desktop/* \
+            --target "$GITHUB_SHA" \
+            --title "eisencode $TAG" \
+            --notes "eisencode — opencode fork with the eisen provider built in." \
+            || gh release upload "$TAG" desktop/* --clobber
