@@ -5,37 +5,37 @@ test.each([
   {
     channel: "dev",
     packaged: true,
-    appName: "OpenCode Dev",
-    appID: "ai.opencode.desktop.dev",
-    appUserModelID: "ai.opencode.desktop.dev",
+    appName: "eisencode Dev",
+    appID: "dev.eisencode.desktop.dev",
+    appUserModelID: "dev.eisencode.desktop.dev",
   },
   {
     channel: "beta",
     packaged: true,
-    appName: "OpenCode Beta",
-    appID: "ai.opencode.desktop.beta",
-    appUserModelID: "ai.opencode.desktop.beta",
+    appName: "eisencode Beta",
+    appID: "dev.eisencode.desktop.beta",
+    appUserModelID: "dev.eisencode.desktop.beta",
   },
   {
     channel: "prod",
     packaged: true,
-    appName: "OpenCode",
-    appID: "ai.opencode.desktop",
-    appUserModelID: "ai.opencode.desktop",
+    appName: "eisencode",
+    appID: "dev.eisencode.desktop",
+    appUserModelID: "dev.eisencode.desktop",
   },
   {
     channel: "local",
     packaged: false,
-    appName: "OpenCode Dev",
-    appID: "ai.opencode.desktop.dev",
-    appUserModelID: "ai.opencode.desktop.local",
+    appName: "eisencode Dev",
+    appID: "dev.eisencode.desktop.dev",
+    appUserModelID: "dev.eisencode.desktop.local",
   },
   {
     channel: "dev",
     packaged: false,
-    appName: "OpenCode Dev",
-    appID: "ai.opencode.desktop.dev",
-    appUserModelID: "ai.opencode.desktop.local",
+    appName: "eisencode Dev",
+    appID: "dev.eisencode.desktop.dev",
+    appUserModelID: "dev.eisencode.desktop.local",
   },
 ] as const)(
   "identity for $channel (packaged=$packaged) isolates unpackaged AUMID from installed channels",
@@ -44,24 +44,24 @@ test.each([
   },
 )
 
-const installedExe = "C:\\Users\\user\\AppData\\Local\\Programs\\ai.opencode.desktop.dev\\OpenCode Dev.exe"
+const installedExe = "C:\\Users\\user\\AppData\\Local\\Programs\\dev.eisencode.desktop.dev\\eisencode Dev.exe"
 
 const devElectron = "D:\\repo\\node_modules\\electron\\dist\\electron.exe"
 
 test.each([
   {
     name: "unpackaged Electron.lnk claiming the installed dev AUMID",
-    shortcut: { appUserModelId: "ai.opencode.desktop.dev", target: devElectron },
+    shortcut: { appUserModelId: "dev.eisencode.desktop.dev", target: devElectron },
     expected: true,
   },
   {
     name: "case-insensitive AUMID match",
-    shortcut: { appUserModelId: "AI.OpenCode.Desktop.Dev", target: devElectron },
+    shortcut: { appUserModelId: "DEV.EISENCODE.DESKTOP.DEV", target: devElectron },
     expected: true,
   },
   {
     name: "unpackaged Electron.lnk with the isolated local AUMID",
-    shortcut: { appUserModelId: "ai.opencode.desktop.local", target: devElectron },
+    shortcut: { appUserModelId: "dev.eisencode.desktop.local", target: devElectron },
     expected: false,
   },
   {
@@ -76,9 +76,9 @@ test.each([
   },
   {
     name: "shortcut targeting the installed executable itself",
-    shortcut: { appUserModelId: "ai.opencode.desktop.dev", target: installedExe.toLowerCase() },
+    shortcut: { appUserModelId: "dev.eisencode.desktop.dev", target: installedExe.toLowerCase() },
     expected: false,
   },
 ])("isCollidingDevShortcut returns $expected for $name", ({ shortcut, expected }) => {
-  expect(isCollidingDevShortcut(shortcut, "ai.opencode.desktop.dev", installedExe)).toBe(expected)
+  expect(isCollidingDevShortcut(shortcut, "dev.eisencode.desktop.dev", installedExe)).toBe(expected)
 })

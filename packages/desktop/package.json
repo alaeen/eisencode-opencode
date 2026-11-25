@@ -4,10 +4,10 @@
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "description": "eisencode — the coding agent with the eisen model series built in",
+  "homepage": "https://eisencode.waivy.dev",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "eisencode"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",
