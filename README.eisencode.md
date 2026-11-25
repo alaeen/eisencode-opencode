@@ -45,6 +45,25 @@ opencode                   # TUI
 EISEN_API_KEY=sk_eis_... opencode run "summarise this repo"
 ```
 
+## Desktop app
+
+The desktop app (`packages/desktop`) is branded **eisencode** on every platform: window
+title, app id (`dev.eisencode.desktop`), installer/product name, Linux metainfo and
+`.desktop` entry, and the dev/beta/prod icon sets (`.icns`, `.ico`, `.png`, macOS
+Icon Composer asset). It bundles the same eisen-only CLI, so the desktop first-run
+connect flow offers only the eisen API key and then the eisen models.
+
+```sh
+cd packages/desktop
+OPENCODE_VERSION=2.4.1 OPENCODE_CHANNEL=prod bun run build   # renderer + bundled CLI
+OPENCODE_VERSION=2.4.1 OPENCODE_CHANNEL=prod bun run pack    # installers into dist/
+```
+
+`pack` produces `.AppImage`/`.deb`/`.rpm` on Linux, `.dmg` on macOS and the NSIS
+`.exe` on Windows; each target must be packed on (or cross-built for) its platform.
+The desktop updater reads this repository's GitHub release feed, never
+`opencode.ai`.
+
 ## Build
 
 ```sh

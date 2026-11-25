@@ -291,7 +291,7 @@ const METHOD_ICON = {
 
 // The TUI's integration groups, with connected integrations pulled up into their own group first. Unlike the TUI,
 // Go comes before Console here.
-const POPULAR = ["opencode-go", "opencode", "openai", "github-copilot", "anthropic", "google"]
+const POPULAR = ["eisen"]
 
 const providerNote = (id: string) => {
   if (id === "opencode-go") return "dialog.provider.opencodeGo.tagline" as const
@@ -315,6 +315,8 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
 
     return integrations
       .list()
+      // eisencode ships one provider: the eisen house series.
+      .filter((row) => row.id === "eisen")
       .filter((row) => row.metadata?.source !== "mcp")
       .filter((row) => row.id !== "opencode-go" || row.connections.some((item) => item.type === "credential"))
       .filter((row) => !query || `${row.id} ${row.name}`.toLowerCase().includes(query))

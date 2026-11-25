@@ -67,13 +67,14 @@ if (!app && os === "win") {
 async function writeUpdateConfig(resources: string) {
   const publish = getConfig().publish
   const name: string = (await Bun.file("package.json").json()).name
-  const feed = "url" in publish && publish.url
-    ? [
-        `provider: ${publish.provider}`,
-        `url: ${publish.url}`,
-        ...("channel" in publish && publish.channel ? [`channel: ${publish.channel}`] : []),
-      ]
-    : [`provider: ${publish.provider}`]
+  const feed =
+    publish.provider === "github"
+      ? [`provider: github`, `owner: ${publish.owner}`, `repo: ${publish.repo}`]
+      : [
+          `provider: ${publish.provider}`,
+          `url: ${publish.url}`,
+          ...(publish.channel ? [`channel: ${publish.channel}`] : []),
+        ]
   await Bun.write(
     path.join(resources, "app-update.yml"),
     [...feed, `updaterCacheDirName: ${name.replace(/[/\\:*?"<>|]/g, "").toLowerCase()}-updater`].join("\n") + "\n",
