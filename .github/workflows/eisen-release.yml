@@ -53,10 +53,9 @@ jobs:
           set -euo pipefail
 
           # The musl targets and the mac/win bundles need the other platforms'
-          # native packages; the build script normally runs this per invocation.
-          bun install --os="*" --cpu="*" --libc="*" \
-            "@opentui/core@$(bun -e 'console.log(require("./package.json").dependencies["@opentui/core"])')" \
-            "@opencode/pty@$(bun -e 'console.log(require("./package.json").dependencies["@opencode/pty"])')"
+          # native packages. Install every platform once, then skip the build
+          # script's per-invocation install.
+          bun install --os="*" --cpu="*" --libc="*"
 
           mkdir -p ../../release
           targets=(

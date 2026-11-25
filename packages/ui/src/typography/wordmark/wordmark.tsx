@@ -20,7 +20,8 @@ const LEFT = "EISEN"
 const RIGHT = "CODE"
 const CELLS_LEFT = 18
 const CELLS_RIGHT = 18
-const CELLS_TOTAL = CELLS_LEFT + 1 + CELLS_RIGHT
+const CELLS_GAP = 3
+const CELLS_TOTAL = CELLS_LEFT + CELLS_GAP + CELLS_RIGHT
 const CELLS_HIGH = 6
 const CELL = 10
 const PAD = 10
@@ -57,7 +58,7 @@ export function Wordmark(
   const mask = createUniqueId()
   const maskGradient = createUniqueId()
   const left = wordRects(LEFT, PAD)
-  const right = wordRects(RIGHT, PAD + (CELLS_LEFT + 1) * CELL)
+  const right = wordRects(RIGHT, PAD + (CELLS_LEFT + CELLS_GAP) * CELL)
 
   const paint = () =>
     props.outline

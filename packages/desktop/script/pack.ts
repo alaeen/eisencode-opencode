@@ -36,7 +36,7 @@ if (app) {
   // The installer uses the channel's icons; the rest of the app is already built and signed.
   await $`bun ./script/copy-icons.ts ${resolveChannel()}`
   await $`bunx electron-builder ${flags} --prepackaged ${app}`
-  await cp(`dist/opencode-desktop-win-${cli.cpu}.exe`, path.join(out, `opencode-desktop-win-${cli.cpu}.exe`))
+  await cp(`dist/eisencode-desktop-win-${cli.cpu}.exe`, path.join(out, `eisencode-desktop-win-${cli.cpu}.exe`))
 }
 
 if (!app && os === "linux") {
@@ -52,7 +52,7 @@ if (!app && os === "mac") {
 
   if (bundles.length !== 1) throw new Error(`Expected one .app bundle in ${parent}, found ${bundles.join(", ")}`)
   await writeUpdateConfig(path.join(parent, bundles[0], "Contents", "Resources"))
-  await $`tar -cf ${path.join(out, `opencode-desktop-mac-${cli.cpu}.app.tar`)} -C ${parent} ${bundles[0]}`
+  await $`tar -cf ${path.join(out, `eisencode-desktop-mac-${cli.cpu}.app.tar`)} -C ${parent} ${bundles[0]}`
 }
 
 if (!app && os === "win") {
@@ -67,13 +67,15 @@ if (!app && os === "win") {
 async function writeUpdateConfig(resources: string) {
   const publish = getConfig().publish
   const name: string = (await Bun.file("package.json").json()).name
+  const feed = "url" in publish && publish.url
+    ? [
+        `provider: ${publish.provider}`,
+        `url: ${publish.url}`,
+        ...("channel" in publish && publish.channel ? [`channel: ${publish.channel}`] : []),
+      ]
+    : [`provider: ${publish.provider}`]
   await Bun.write(
     path.join(resources, "app-update.yml"),
-    [
-      `provider: ${publish.provider}`,
-      `url: ${publish.url}`,
-      `channel: ${publish.channel}`,
-      `updaterCacheDirName: '${name.replace(/[/\\:*?"<>|]/g, "").toLowerCase()}-updater'`,
-    ].join("\n") + "\n",
+    [...feed, `updaterCacheDirName: ${name.replace(/[/\\:*?"<>|]/g, "").toLowerCase()}-updater`].join("\n") + "\n",
   )
 }

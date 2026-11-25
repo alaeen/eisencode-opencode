@@ -108,13 +108,13 @@ export function DialogIntegration(
   const theme = useTheme().surface("dialog")
   const location = currentLocation.ref ?? data.location.default()
   // The MCP dialog signs its servers in through `integrationID`; the connect menu leaves them to it.
-  const integrations = createMemo(() =>
-    integrationOptions(data.location.integration.list(location) ?? []).filter((integration) =>
-      props.integrationID === undefined
-        ? integration.metadata?.source !== "mcp"
-        : integration.id === props.integrationID,
-    ),
-  )
+  const integrations = createMemo(() => {
+    const list = integrationOptions(data.location.integration.list(location) ?? [])
+    // eisencode: the generic connect menu offers only the house provider. Explicit
+    // integration IDs (MCP sign-in) still resolve their own entry.
+    if (props.integrationID === undefined) return list.filter((integration) => integration.id === "eisen")
+    return list.filter((integration) => integration.id === props.integrationID)
+  })
 
   createEffect(() => {
     if (!props.autoConnect) return

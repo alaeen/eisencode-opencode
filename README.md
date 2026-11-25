@@ -1,21 +1,12 @@
-> **eisencode** is the branded build of this agent: the **eisen** provider series is
-> built in, `E-1-Flash` is the default, and upstream free models are not offered.
-> See [README.eisencode.md](README.eisencode.md) for install, auth and model usage.
-
 <p align="center">
-  <a href="https://opencode.ai">
-    <picture>
-      <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset=".github/assets/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src=".github/assets/logo-ornate-light.svg" alt="OpenCode logo">
-    </picture>
-  </a>
+  <img src=".github/assets/eisencode-logo.svg" alt="EISEN CODE" width="430">
 </p>
-<p align="center">The open source AI coding agent.</p>
+<p align="center">eisencode — the branded build of the open source coding agent, with the eisen model series built in.</p>
+<p align="center">`E-1-Flash` is the default; upstream free models are not offered. See
+<a href="README.eisencode.md">README.eisencode.md</a> for install, auth and model usage.</p>
 <p align="center">
-  <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/@opencode/cli"><img alt="npm" src="https://img.shields.io/npm/v/@opencode/cli?style=flat-square" /></a>
-  <a href="https://github.com/anomalyco/opencode/actions/workflows/release.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/anomalyco/opencode/release.yml?style=flat-square&branch=dev" /></a>
+  <a href="https://github.com/eisen0xx/eisencode-opencode/actions/workflows/eisen-release.yml"><img alt="release" src="https://img.shields.io/github/actions/workflow/status/eisen0xx/eisencode-opencode/eisen-release.yml?style=flat-square&label=release" /></a>
+  <a href="https://github.com/eisen0xx/eisencode-opencode/releases"><img alt="latest release" src="https://img.shields.io/github/v/release/eisen0xx/eisencode-opencode?style=flat-square" /></a>
 </p>
 
 <p align="center">

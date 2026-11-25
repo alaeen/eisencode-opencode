@@ -70,7 +70,8 @@ const findIntegration = Effect.fn("cli.auth.login.integration")(function* (clien
   }
   const integrations = yield* loadIntegrations(client)
   if (target) return yield* resolveIntegration(integrations, target)
-  const choices = loginChoices(integrations)
+  // eisencode: signing in from the CLI offers exactly the house provider.
+  const choices = loginChoices(integrations).filter((choice) => choice.value === "eisen")
   if (choices.length === 0) return yield* Effect.fail(new Error("No authentication integrations are available"))
   const id = yield* prompt<string>(() => selectIntegration(choices))
   return yield* resolveIntegration(integrations, id)

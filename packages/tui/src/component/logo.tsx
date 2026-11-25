@@ -57,7 +57,7 @@ export function Logo() {
         </For>
       ) : dimensions().width < 44 ? (
         <>
-          <For each={logo.left.slice(1)}>
+          <For each={logo.left}>
             {(line) => <box flexDirection="row">{renderLine(line, theme.text.muted, false)}</box>}
           </For>
           <For each={logo.right}>
@@ -67,7 +67,7 @@ export function Logo() {
       ) : (
         <For each={logo.left}>
           {(line, index) => (
-            <box flexDirection="row" gap={1}>
+            <box flexDirection="row" gap={3}>
               <box flexDirection="row">{renderLine(line, theme.text.muted, false)}</box>
               <box flexDirection="row">{renderLine(logo.right[index()], theme.text.base, true)}</box>
             </box>

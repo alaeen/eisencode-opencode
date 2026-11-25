@@ -20,7 +20,8 @@ const LEFT = "EISEN"
 const RIGHT = "CODE"
 const CELLS_LEFT = 18
 const CELLS_RIGHT = 18
-const CELLS_TOTAL = CELLS_LEFT + 1 + CELLS_RIGHT
+const CELLS_GAP = 3
+const CELLS_TOTAL = CELLS_LEFT + CELLS_GAP + CELLS_RIGHT
 const CELLS_HIGH = 6
 
 type Rect = { x: number; y: number; w: number; h: number }
@@ -89,7 +90,7 @@ export const Logo = (props: { class?: string }) => {
   const cell = 2
   const pad = 1
   const left = wordRects(LEFT, cell, pad, pad)
-  const right = wordRects(RIGHT, cell, pad + (CELLS_LEFT + 1) * cell, pad)
+  const right = wordRects(RIGHT, cell, pad + (CELLS_LEFT + CELLS_GAP) * cell, pad)
   return (
     <svg
       data-component="logo-logo"
