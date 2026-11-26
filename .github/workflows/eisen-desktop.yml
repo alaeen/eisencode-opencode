@@ -99,11 +99,24 @@ jobs:
         run: |
           set -euo pipefail
           case "${{ matrix.label }}" in
-            linux-*) os=linux ;;
-            windows-*) os=win ;;
-            darwin-*) os=mac ;;
+            linux-*)
+              bunx electron-builder --linux --${{ matrix.cpu }} --publish never --config electron-builder.config.ts
+              ;;
+            windows-*)
+              bunx electron-builder --win --${{ matrix.cpu }} --publish never --config electron-builder.config.ts
+              ;;
+            darwin-*)
+              # dmg/zip targets try to sign the bundle, which fails without an
+              # identity. Build the unsigned .app the way the pack script does,
+              # then zip it for distribution.
+              bunx electron-builder --mac --${{ matrix.cpu }} --publish never --config electron-builder.config.ts --dir -c.mac.identity=null
+              case "${{ matrix.cpu }}" in
+                arm64) parent=dist/mac-arm64 ;;
+                *) parent=dist/mac ;;
+              esac
+              ditto -c -k --sequesterRsrc --keepParent "$parent/eisencode.app" "dist/eisencode-desktop-mac-${{ matrix.cpu }}.zip"
+              ;;
           esac
-          bunx electron-builder --"$os" --${{ matrix.cpu }} --publish never --config electron-builder.config.ts
 
       - name: List packages
         working-directory: packages/desktop
