@@ -7,7 +7,8 @@
   "description": "eisencode — the coding agent with the eisen model series built in",
   "homepage": "https://eisencode.waivy.dev",
   "author": {
-    "name": "eisencode"
+    "name": "eisencode",
+    "email": "hello@eisencode.waivy.dev"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",
