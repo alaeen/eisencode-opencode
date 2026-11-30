@@ -6,7 +6,7 @@ name: check-test
 on:
   push:
     branches:
-      - dev
+      - main
       - beta
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
