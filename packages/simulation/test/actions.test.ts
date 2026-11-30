@@ -8,7 +8,7 @@ import { SimulationSemantics } from "../src/frontend/semantics"
 test("matches literal screen text", () => {
   const harness = { screen: () => "Eisencode [ready].*" }
 
-  expect(matches(harness, "eisencode")).toBe(true)
+  expect(matches(harness, "Eisencode")).toBe(true)
   expect(matches(harness, "[ready].*")).toBe(true)
   expect(matches(harness, "Eisencode.*ready")).toBe(false)
   expect(matches(harness, "eisencode")).toBe(false)
