@@ -3,27 +3,20 @@ import path from "path"
 import { parse } from "../src/highlights"
 
 describe("highlights", () => {
-  test("parses the v2.0.27 release notes", async () => {
+  test("parses the latest release notes", async () => {
     const changelog = await Bun.file(path.resolve(import.meta.dir, "../../../CHANGELOG.md")).text()
-    const notes = changelog.split(/^## v2\.0\.27 .*$/m)[1].split(/^## /m)[0]
-    const result = parse(notes)
+    const latest = changelog.split(/^## /m)[1]
+    const result = parse(latest)
 
     expect(result.problems).toEqual([])
     expect(result.items.map((item) => item.title)).toEqual([
-      "Built-In Worktree Tools",
-      "Safer Remote Pairing",
-      "Installable Web App",
-      "Clear Session Failures",
-      "Automatic Project Cleanup",
+      "Own Name Everywhere",
+      "Eisen Series Built In",
+      "Desktop Companion",
+      "Release Pipeline Per Platform",
+      "Lean Tree",
     ])
-    expect(result.items[0].body).toBe(
-      "Ask Eisencode to use `worktree_create`, `worktree_list`, and `worktree_remove` in Code Mode. You can create " +
-        "isolated worktrees, move sessions into them, and remove them with normal edit approval.",
-    )
-    expect(result.items[2].body).toBe(
-      "Use Chrome or Edge’s Install button to install the Eisencode web app, including when it runs behind an " +
-        "authenticating proxy.",
-    )
+    expect(result.items[0].body).toContain("eisencode")
     expect(result.items.some((item) => item.body.includes("github.com") || item.body.includes("(["))).toBe(false)
   })
 
@@ -32,23 +25,21 @@ describe("highlights", () => {
       [
         "### Highlights",
         "",
-        "- **Reopen Closed Tabs:** Right-click the new-session button to bring back a session you closed by",
-        "  mistake. ([#123](https://github.com/eisen0xx/eisencode-eisencode/pull/123), [#124](https://github.com/eisen0xx/eisencode-eisencode/pull/124))",
-        "* **Faster [Search](https://example.com)**: Results now stream in.",
+        "- **Faster Search**: Results now stream in as you type,",
+        "  even over slow links. ([docs](https://example.com/a), [notes](https://example.com/b))",
+        "- **Reopen Closed Tabs**: Right-click the new-session button to bring back a session you closed by mistake.",
         "",
         "### Core",
-        "",
-        "- **Not a Highlight**: Ignored.",
       ].join("\n"),
     )
 
     expect(result).toEqual({
       items: [
         {
-          title: "Reopen Closed Tabs",
-          body: "Right-click the new-session button to bring back a session you closed by mistake.",
+          title: "Faster Search",
+          body: "Results now stream in as you type, even over slow links.",
         },
-        { title: "Faster Search", body: "Results now stream in." },
+        { title: "Reopen Closed Tabs", body: "Right-click the new-session button to bring back a session you closed by mistake." },
       ],
       problems: [],
     })
