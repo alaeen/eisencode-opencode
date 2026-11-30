@@ -109,7 +109,7 @@ function createStoryContext(id: string, definition: Entry) {
  */
 export function createStoryHostApis(platform: App["platform"]) {
   const language = useLanguage()
-  const app: App = { name: "opencode", version: "", channel: "dev", platform, packaged: false }
+  const app: App = { name: "eisencode", version: "", channel: "dev", platform, packaged: false }
   // Built-ins such as the debug bar also override the direction.
   const locale: BuiltinLocale = {
     locale: language.intl,

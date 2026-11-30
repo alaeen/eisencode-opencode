@@ -164,7 +164,7 @@ const provider = (options: Options): OAuthClientProvider => {
     state: () => redirect.state,
     clientMetadata: {
       redirect_uris: redirect.registered,
-      client_name: "opencode",
+      client_name: "eisencode",
       client_uri: "https://eisencode.waivy.dev",
       logo_uri: "https://eisencode.waivy.dev/web-app-manifest-512x512.png",
       grant_types: ["authorization_code", "refresh_token"],
@@ -513,7 +513,7 @@ export const authorize = (input: {
           jsonrpc: "2.0",
           id: 0,
           method: "initialize",
-          params: { protocolVersion: LATEST_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: "opencode" } },
+          params: { protocolVersion: LATEST_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: "eisencode" } },
         }),
         signal,
       }),

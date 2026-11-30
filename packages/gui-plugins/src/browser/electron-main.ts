@@ -22,7 +22,7 @@ export async function runBrowserMain() {
     id: "browser",
     signal: lifetime.signal,
     t: (key: string) => key,
-    app: { name: "opencode", version: "0.0.0", channel: "local", platform: "desktop", packaged: false },
+    app: { name: "eisencode", version: "0.0.0", channel: "local", platform: "desktop", packaged: false },
     log: { write: (_level: string, message: string) => void logged.push(message) },
     storage: {
       store: (key: string, options: { initial: unknown }) => ({

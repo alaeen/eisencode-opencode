@@ -312,7 +312,7 @@ function handle(
       return SimulationProtocol.Handshake.dispatch(
         {
           role: "backend",
-          server: { name: "opencode", version },
+          server: { name: "eisencode", version },
           capabilities: SimulationProtocol.Backend.Capabilities,
         },
         request.params,
