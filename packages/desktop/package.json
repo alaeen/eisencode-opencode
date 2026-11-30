@@ -4,7 +4,7 @@
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
-  "description": "eisencode — the coding agent with the eisen model series built in",
+  "description": "eisencode \u2014 the coding agent with the eisen model series built in",
   "homepage": "https://eisencode.waivy.dev",
   "author": {
     "name": "eisencode",
@@ -30,7 +30,6 @@
     "lighthouse": "13.4.1"
   },
   "devDependencies": {
-    "@brendonovich/vite-plugin-eisencode": "0.1.3",
     "@effect/platform-node": "catalog:",
     "@hona/strobe": "catalog:",
     "@lydell/node-pty": "catalog:",
@@ -55,7 +54,8 @@
     "magic-string": "0.30.21",
     "solid-js": "catalog:",
     "typescript": "catalog:",
-    "vite": "8.2.4"
+    "vite": "8.2.4",
+    "@brendonovich/vite-plugin-opencode": "0.1.3"
   },
   "optionalDependencies": {
     "@lydell/node-pty-darwin-arm64": "1.2.0-beta.12",
