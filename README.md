@@ -1,109 +1,58 @@
-<p align="center">
-  <img src=".github/assets/eisencode-logo.svg" alt="EISEN CODE" width="430">
-</p>
-<p align="center">eisencode — the branded build of the open source coding agent, with the eisen model series built in.</p>
-<p align="center">`E-1-Flash` is the default; upstream free models are not offered. See
-<a href="README.eisencode.md">README.eisencode.md</a> for install, auth and model usage.</p>
-<p align="center">
-  <a href="https://github.com/eisen0xx/eisencode-opencode/actions/workflows/eisen-release.yml"><img alt="release" src="https://img.shields.io/github/actions/workflow/status/eisen0xx/eisencode-opencode/eisen-release.yml?style=flat-square&label=release" /></a>
-  <a href="https://github.com/eisen0xx/eisencode-opencode/releases"><img alt="latest release" src="https://img.shields.io/github/v/release/eisen0xx/eisencode-opencode?style=flat-square" /></a>
-</p>
+# eisencode
 
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
-</p>
+<div align="center"><img src=".github/assets/eisencode-logo.svg" alt="EISEN CODE" width="430"></div>
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://eisencode.waivy.dev)
+eisencode is a coding agent for the terminal, the browser, and the desktop,
+built around the **eisen** model series served from `eisencode.waivy.dev`.
 
----
+The CLI (`eisencode`), the TUI, and the Electron desktop app all talk to the
+same local server. The `eisen` provider is wired in by default: with a key in
+`EISEN_API_KEY` (or `EISENCODE_API_KEY`) the eisen series is ready out of the
+box, led by `E-1-Flash`.
 
-### Installation
+## Install
+
+Binaries and desktop builds are published as GitHub release assets:
+
+- CLI: `cli-<platform>.tar.gz` (linux, macOS — amd64/arm64; windows zip)
+- Desktop: `eisencode-desktop-<platform>.zip` (unsigned `--dir` builds)
 
 ```bash
-# YOLO
-curl -fsSL https://eisencode.waivy.dev/v2/install | bash
-
-# Package managers
-npm i -g @eisencode/cli@latest      # or bun/pnpm/yarn
-brew install anomalyco/tap/opencode-v2 # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-beta              # Arch Linux (Latest from AUR)
-mise use -g opencode               # Any OS
-nix run github:anomalyco/opencode  # Nix
+# from a release page, or with a token for a private repo:
+curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" -o cli.tar.gz \
+  "https://github.com/eisen0xx/eisencode-opencode/releases/download/eisen-v2.4.1/cli-linux-x64.tar.gz"
+tar -xzf cli.tar.gz
+./bin/eisencode
 ```
 
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
-
-### Desktop App (BETA)
-
-OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://eisencode.waivy.dev/download).
-
-| Platform              | Download                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
-| Linux                 | `.deb`, `.rpm`, or `.AppImage`     |
+## Quick start
 
 ```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
+export EISEN_API_KEY=...   # or EISENCODE_API_KEY
+eisencode                  # start the TUI in the current project
+eisencode models           # list the eisen series
 ```
 
-#### Installation Directory
+## Configuration
 
-The install script installs OpenCode to `$HOME/.eisencode/bin`.
+eisencode reads `eisencode.json` / `eisencode.jsonc` from the project and
+`~/.config/eisencode/` from the home directory. The eisen provider points at
+`https://eisencode.waivy.dev/api/v1` by default and needs no manual setup —
+only the key.
 
-### Agents
+## Development
 
-OpenCode includes two built-in agents you can switch between with the `Tab` key.
+```bash
+bun install          # Bun 1.4+ required
+bun dev             # CLI + TUI from source
+bun run dev:desktop # desktop app
+```
 
-- **build** - Default, full-access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
+Verify from the affected package (never the repo root):
 
-Also included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
+```bash
+cd packages/core && bun typecheck && bun run test
+```
 
-Learn more about [agents](https://eisencode.waivy.dev/docs/agents).
-
-### Documentation
-
-For more info on how to configure OpenCode, [**head over to our docs**](https://eisencode.waivy.dev/docs).
-
-### Contributing
-
-If you're interested in contributing to OpenCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
-
-### Building on OpenCode
-
-If you are working on a project that's related to OpenCode and is using "eisencode" as part of its name, for example "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
-
----
-
-**Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+MIT licensed. Derived from an open-source project (v2.4.1); see LICENSE
+for the required attribution.
