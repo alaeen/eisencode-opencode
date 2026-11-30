@@ -175,7 +175,7 @@ export function provider(...models: ModelSeed[]) {
     all: [
       {
         id: "eisen",
-,
+        name: "eisencode",
         models: Object.fromEntries(all.map((model) => [model.id, { limit: { context: 200_000 }, ...model }])),
       },
     ],

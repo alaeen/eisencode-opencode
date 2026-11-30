@@ -26,7 +26,7 @@ test("creates a session in a new project and selects its model", async ({ page }
       all: [
         {
           id: "eisen",
-,
+          name: "eisencode",
           models: {
             "free-model": {
               id: "free-model",

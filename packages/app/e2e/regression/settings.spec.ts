@@ -2399,7 +2399,7 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
     integrations: () => [
       {
         id: "eisen",
-,
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "Eisencode account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
@@ -2456,7 +2456,7 @@ test("providers: adding a Console account keeps the Console row in place", async
     integrations: () => [
       {
         id: "eisen",
-,
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "Eisencode account" }],
         connections: [
           { type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" },
@@ -2536,7 +2536,7 @@ test("providers: switching Console accounts keeps the list until the new workspa
     integrations: () => [
       {
         id: "eisen",
-,
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "Eisencode account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
@@ -2592,7 +2592,7 @@ test("models: a Console provider picked on Providers opens its collapsed group, 
     integrations: [
       {
         id: "eisen",
-,
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "Eisencode account" }],
         connections: [{ type: "credential", id: "cred_anomaly", label: "Anomaly", method: "oauth" }],
       },
