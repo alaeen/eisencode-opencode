@@ -977,9 +977,9 @@ describe("FlowchartDiagram", () => {
                     │
                     │
                     ▼
-         ╭─────────────────────╮
-         │ Eisencode async task │
-         ╰──────────┬──────────╯
+        ╭──────────────────────╮
+        │ Eisencode async task │
+        ╰───────────┬──────────╯
                     │
                     │
                     │
@@ -1010,24 +1010,24 @@ describe("FlowchartDiagram", () => {
     )
 
     expectDiagram(output).toEqualDiagram(`
-                                      ╭──────────╮
-                                      │ Commands │
-                                      ╰─────┬────╯
-                                            │
-                                            │
-                                            │
-                                            ▼
-                               ╭────────────────────────╮
-                               │ AgentThread activation │◀───── observed output ─────╮
-                               ╰────────────┬───────────╯                            │
-                                            │                                        │
-                 ╭───── persist facts ──────┴── resume / steer / abort ──╮           │
-                 │                                                       │           │
-                 ▼                                                       │           │
-      ╭─────────────────────╮                                            ▼           │
-      ├─────────────────────┤                                  ╭──────────────────╮  │
+                                       ╭──────────╮
+                                       │ Commands │
+                                       ╰─────┬────╯
+                                             │
+                                             │
+                                             │
+                                             ▼
+                                ╭────────────────────────╮
+                                │ AgentThread activation │◀───── observed output ─────╮
+                                ╰────────────┬───────────╯                            │
+                                             │                                        │
+                 ╭────── persist facts ──────┴─ resume / steer / abort ──╮            │
+                 │                                                       │            │
+                 ▼                                                       │            │
+      ╭─────────────────────╮                                            ▼            │
+      ├─────────────────────┤                                  ╭───────────────────╮  │
       │ AgentThread journal │                                  │ Eisencode session ├──╯
-      ├─────────────────────┤                                  ╰──────────────────╯
+      ├─────────────────────┤                                  ╰───────────────────╯
       ╰──────────┬──────────╯
                  │
                  ╰ visible output requested ╮
