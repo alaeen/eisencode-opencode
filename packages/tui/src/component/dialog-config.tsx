@@ -57,6 +57,16 @@ export const settings: Setting[] = [
     keywords: ["motion", "effects"],
   },
   {
+    title: "Link opencode sessions",
+    category: "Session",
+    path: ["link_opencode"],
+    description: "Also list sessions made with the opencode CLI, tagged [by opencode]",
+    default: true,
+    values: [false, true],
+    labels: ["off", "on"],
+    keywords: ["opencode", "link", "sessions", "import"],
+  },
+  {
     title: "Sidebar",
     category: "Session",
     path: ["session", "sidebar"],

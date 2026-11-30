@@ -23,6 +23,7 @@ import { useConfig, useNewDesigns } from "../config"
 import { withTimestampedFallback } from "@eisencode/util/session-title-fallback"
 import { projectName } from "../util/project"
 import { useLocation } from "../context/location"
+import { readLinkedSessions, linkEnabled, byOpenCodeTag } from "../util/link-opencode"
 
 export function DialogSessionList() {
   const dialog = useDialog()
@@ -184,6 +185,18 @@ export function DialogSessionList() {
       }
     }
 
+    // Linked opencode CLI sessions (settings: Session > Link opencode sessions).
+    // Rows are read-only and tagged [by opencode] on the right of the title.
+    const linkedRows = linkEnabled(config as Record<string, unknown>)
+      ? readLinkedSessions()
+          .filter((s) => !sessionMap.has(s.id))
+          .map((s) => ({
+            title: s.title || "Untitled session",
+            value: s.id,
+            category: new Date(s.time_updated).toDateString(),
+            footer: byOpenCodeTag,
+          }))
+      : []
     const remaining = sessions()
       .filter((session) => !session.parentID && !pinnedSet.has(session.id))
       .map((session) => {
@@ -191,7 +204,7 @@ export function DialogSessionList() {
         return option(session, date === today ? "Today" : date)
       })
 
-    return [...pinned.map((sessionID) => option(sessionMap.get(sessionID)!, "Pinned")), ...remaining]
+    return [...pinned.map((sessionID) => option(sessionMap.get(sessionID)!, "Pinned")), ...remaining, ...linkedRows]
   })
 
   onMount(() => dialog.setSize("large"))
