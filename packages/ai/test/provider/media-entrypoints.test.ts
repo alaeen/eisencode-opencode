@@ -263,7 +263,7 @@ const decisions: ReadonlyArray<Case<DecisionModel>> = [
     url: "https://eisencode.waivy.dev/inference/systemone/v1/systemone",
     auth: ["authorization", "Bearer zen-key"],
     headers: { "typesafe-danger-zone-images": "true" },
-    provider: "eisen",
+    provider: "eisencode",
   },
   {
     name: "openrouter",
