@@ -1,11 +1,11 @@
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
-import { Divider } from "@opencode/ui/divider"
-import { TextInput } from "@opencode/ui/text-input"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { uuid } from "@opencode/util/uuid"
+import { Button } from "@eisencode/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@eisencode/ui/dialog"
+import { Divider } from "@eisencode/ui/divider"
+import { TextInput } from "@eisencode/ui/text-input"
+import { useDialog } from "@eisencode/ui/context/dialog"
+import { uuid } from "@eisencode/util/uuid"
 import { createMemo, createSignal, onCleanup, onMount, Show, untrack } from "solid-js"
-import { createKeyed, usePlugin } from "@opencode/plugin/gui"
+import { createKeyed, usePlugin } from "@eisencode/plugin/gui"
 import type { SshConfig } from "./contract"
 import {
   createSshDialogState,

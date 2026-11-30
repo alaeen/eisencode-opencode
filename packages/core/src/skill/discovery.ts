@@ -3,12 +3,12 @@ export * as SkillDiscovery from "./discovery.js"
 import path from "path"
 import { Context, Effect, Layer, Schedule, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
+import { FSUtil } from "@eisencode/util/fs-util"
+import { Global } from "@eisencode/util/global"
+import { makeGlobalNode } from "@eisencode/util/effect/app-node"
+import { httpClient } from "@eisencode/util/effect/app-node-platform"
 import { AbsolutePath } from "../schema.js"
-import { Hash } from "@opencode/util/hash"
+import { Hash } from "@eisencode/util/hash"
 
 const skillConcurrency = 4
 const fileConcurrency = 8

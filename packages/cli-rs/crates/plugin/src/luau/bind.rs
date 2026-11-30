@@ -30,7 +30,7 @@ pub(crate) struct Plugin {
     inputs: Rc<Inputs>,
 }
 
-/// The module `@opencode/plugin`: `plugin.define` and the node helpers, in Luau.
+/// The module `@eisencode/plugin`: `plugin.define` and the node helpers, in Luau.
 const MODULE: &str = include_str!("plugin.luau");
 
 /// [`MODULE`] compiled once a process, as `Lua::load` compiles a source (optimization and debug level 1): each VM
@@ -51,7 +51,7 @@ fn load_prelude(lua: &Lua) -> Result<Function, String> {
     #[allow(unsafe_code)]
     let loaded = unsafe {
         lua.exec_raw::<Value>((), |state| {
-            let name = c"=@opencode/plugin".as_ptr();
+            let name = c"=@eisencode/plugin".as_ptr();
             mlua::ffi::luau_loadlazy(state, name, code.as_ptr().cast(), code.len(), 0, std::ptr::null_mut(), None);
         })
     };
@@ -90,7 +90,7 @@ pub(crate) fn setup(
         .map_err(error)?;
     let native = natives(&vm.lua).map_err(error)?;
     let module: Table = prelude.call((fail, native)).map_err(error)?;
-    vm.lua.register_module("@opencode/plugin", &module).map_err(error)?;
+    vm.lua.register_module("@eisencode/plugin", &module).map_err(error)?;
     let lua = vm.lua.clone();
     let inputs = Inputs::new(&lua).map_err(error)?;
     let plugin = Rc::new(Plugin { vm: RefCell::new(Some(vm)), current, read, host, memo, inputs });

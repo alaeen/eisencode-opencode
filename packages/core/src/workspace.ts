@@ -1,7 +1,7 @@
 export * as Workspace from "./workspace.js"
 
-import { Workspace } from "@opencode/schema/workspace"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Workspace } from "@eisencode/schema/workspace"
+import { makeGlobalNode } from "@eisencode/util/effect/app-node"
 import { eq } from "drizzle-orm"
 import {
   Cause,

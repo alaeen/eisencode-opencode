@@ -1,5 +1,5 @@
-@import "@opencode/ui/text-input.css";
-@import "@opencode/ui/button.css";
+@import "@eisencode/ui/text-input.css";
+@import "@eisencode/ui/button.css";
 
 [data-component="tabs-v2"][data-variant="settings"] {
   height: 100%;

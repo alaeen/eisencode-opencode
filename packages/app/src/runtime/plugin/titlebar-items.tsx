@@ -1,7 +1,7 @@
 import { createMemo, For, Show } from "solid-js"
-import { syncSpinPhase } from "@opencode/ui/hooks"
-import { Icon } from "@opencode/ui/icon"
-import { TitlebarItem } from "@opencode/plugin/gui"
+import { syncSpinPhase } from "@eisencode/ui/hooks"
+import { Icon } from "@eisencode/ui/icon"
+import { TitlebarItem } from "@eisencode/plugin/gui"
 import { usePluginHost } from "./host"
 import "./titlebar-items.css"
 

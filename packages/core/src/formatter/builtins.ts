@@ -1,9 +1,9 @@
 import { Effect } from "effect"
 import { ChildProcess } from "effect/process"
-import { isRecord } from "@opencode/util/record"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Npm } from "@opencode/util/npm"
-import { AppProcess } from "@opencode/util/process"
+import { isRecord } from "@eisencode/util/record"
+import { FSUtil } from "@eisencode/util/fs-util"
+import { Npm } from "@eisencode/util/npm"
+import { AppProcess } from "@eisencode/util/process"
 import { which } from "../util/which.js"
 
 export interface Info {

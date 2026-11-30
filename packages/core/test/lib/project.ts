@@ -1,7 +1,7 @@
-import { Database } from "@opencode/core/database/database"
-import { Project } from "@opencode/core/project"
-import { upsertProject } from "@opencode/core/project/sql"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Database } from "@eisencode/core/database/database"
+import { Project } from "@eisencode/core/project"
+import { upsertProject } from "@eisencode/core/project/sql"
+import { makeGlobalNode } from "@eisencode/util/effect/app-node"
 import { Effect, Layer } from "effect"
 
 export const globalProjectNode = makeGlobalNode({

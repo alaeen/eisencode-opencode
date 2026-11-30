@@ -1,6 +1,6 @@
 export * as OpenCode from "./opencode"
 export * as Tool from "./tool"
 
-export { ClientError } from "@opencode/client"
-export type { OpenCodeEvent } from "@opencode/client"
+export { ClientError } from "@eisencode/client"
+export type { OpenCodeEvent } from "@eisencode/client"
 export * from "./contracts"

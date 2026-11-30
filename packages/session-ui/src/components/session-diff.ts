@@ -1,6 +1,6 @@
 import { parseDiffFromFile, parsePatchFiles, processFile, type FileDiffMetadata } from "@pierre/diffs"
-import { checksum } from "@opencode/util/encode"
-import type { FileDiffInfo } from "@opencode/client/promise"
+import { checksum } from "@eisencode/util/encode"
+import type { FileDiffInfo } from "@eisencode/client/promise"
 import type { PresentationFileDiff } from "../file-presentation"
 
 type LegacyDiff = {

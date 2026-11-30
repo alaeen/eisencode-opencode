@@ -1,9 +1,9 @@
 export * as FileWatch from "./file-watch.js"
 
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { FileSystem } from "@opencode/schema/filesystem"
-import type { Location } from "@opencode/schema/location"
+import { makeGlobalNode } from "@eisencode/util/effect/app-node"
+import { FSUtil } from "@eisencode/util/fs-util"
+import { FileSystem } from "@eisencode/schema/filesystem"
+import type { Location } from "@eisencode/schema/location"
 import {
   Cause,
   Clock,

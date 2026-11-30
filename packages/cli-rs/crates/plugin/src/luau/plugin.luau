@@ -1,5 +1,5 @@
 --!strict
--- `@opencode/plugin`: what every Luau plugin requires. `define` names the setup; the rest builds the contract's tables
+-- `@eisencode/plugin`: what every Luau plugin requires. `define` names the setup; the rest builds the contract's tables
 -- (`schema/v2.json`), which a plugin may also write by hand. Types: `opencode/plugin.luau`.
 --
 -- Each helper builds its table in one record literal. A literal with only named fields is a copy of a template made

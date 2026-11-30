@@ -1,5 +1,5 @@
-import type { ReferenceGitSource, ReferenceLocalSource } from "@opencode/client"
-import type { ReferenceApi } from "@opencode/client/effect/api"
+import type { ReferenceGitSource, ReferenceLocalSource } from "@eisencode/client"
+import type { ReferenceApi } from "@eisencode/client/effect/api"
 import type { Effect } from "effect"
 import type { Transform } from "./registration.js"
 

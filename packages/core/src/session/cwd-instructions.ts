@@ -1,7 +1,7 @@
 export * as SessionCwdInstructions from "./cwd-instructions.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { makeLocationNode } from "@eisencode/util/effect/app-node"
+import { FSUtil } from "@eisencode/util/fs-util"
 import { eq } from "drizzle-orm"
 import { Context, Effect, Layer, Option, Result, Schema } from "effect"
 import { join } from "path"

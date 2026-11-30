@@ -1,14 +1,14 @@
-import { createData } from "@opencode/client/solid"
-import { withMediaRefs, type LocationRef } from "@opencode/client"
-import type { Plugin } from "@opencode/plugin/tui"
+import { createData } from "@eisencode/client/solid"
+import { withMediaRefs, type LocationRef } from "@eisencode/client"
+import type { Plugin } from "@eisencode/plugin/tui"
 import { createEffect, on } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createSimpleContext } from "./helper"
 import { useClient } from "./client"
 import { useConfig } from "../config"
 
-export { locationKey } from "@opencode/client/solid"
-export type { FormWithLocation } from "@opencode/client/solid"
+export { locationKey } from "@eisencode/client/solid"
+export type { FormWithLocation } from "@eisencode/client/solid"
 
 export const { use: useData, provider: DataProvider } = createSimpleContext({
   name: "Data",

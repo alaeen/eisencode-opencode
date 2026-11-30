@@ -1,14 +1,14 @@
 import fs from "fs/promises"
 import path from "path"
 import { expect } from "bun:test"
-import { LanguageModel, LLMClient } from "@opencode/ai/effect"
-import { OpenAIChat } from "@opencode/ai/protocols"
-import { TestLLM } from "@opencode/ai/testing"
-import { llmClient } from "@opencode/core/effect/app-node-platform"
-import { makeMemoryDriver } from "@opencode/core/environment/index"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { Plugin } from "@opencode/plugin/effect"
+import { LanguageModel, LLMClient } from "@eisencode/ai/effect"
+import { OpenAIChat } from "@eisencode/ai/protocols"
+import { TestLLM } from "@eisencode/ai/testing"
+import { llmClient } from "@eisencode/core/effect/app-node-platform"
+import { makeMemoryDriver } from "@eisencode/core/environment/index"
+import { SessionRunnerModel } from "@eisencode/core/session/runner/model"
+import { WorkspaceDriver } from "@eisencode/core/workspace/driver"
+import { Plugin } from "@eisencode/plugin/effect"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { AbsolutePath, Identity, Location } from "../src/effect"
 import { OpenCodeWorkerd } from "../src/effect/workerd"
@@ -120,7 +120,7 @@ it.live("seeds host plugins from CreateOptions and loads delayed model plugins w
               providers.update(fixture.sdk.Provider.ID.make("seeded"), (provider) => {
                 provider.name = "Seeded Provider"
                 provider.activation = "enabled"
-                provider.package = "@opencode/ai/providers/openai-compatible"
+                provider.package = "@eisencode/ai/providers/openai-compatible"
                 provider.settings = { baseURL: "https://provider.example/v1", apiKey: "secret" }
               })
               providers.models.update(
@@ -185,7 +185,7 @@ it.live("OpenCodeWorkerd seeds plugins before cold model resolution", () =>
                   providers.update(fixture.sdk.Provider.ID.make("workerd-seeded"), (provider) => {
                     provider.name = "Workerd Seeded"
                     provider.activation = "enabled"
-                    provider.package = "@opencode/ai/providers/openai-compatible"
+                    provider.package = "@eisencode/ai/providers/openai-compatible"
                     provider.settings = { baseURL: "https://provider.example/v1", apiKey: "secret" }
                   })
                   providers.models.update(

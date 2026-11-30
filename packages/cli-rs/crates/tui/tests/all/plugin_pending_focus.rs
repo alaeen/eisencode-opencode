@@ -125,7 +125,7 @@ fn page(wide: bool, show: bool) -> v2::Node {
 }
 
 #[cfg(luau)]
-const LUAU: &str = r#"local plugin = require("@opencode/plugin")
+const LUAU: &str = r#"local plugin = require("@eisencode/plugin")
 local show = false
 local function text(text) return { type = "text", spans = { { text = text } } } end
 return plugin.define(function(setup)

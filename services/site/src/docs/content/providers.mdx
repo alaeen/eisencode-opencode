@@ -69,7 +69,7 @@ runtime package, endpoint, and first model together.
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@eisencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -215,7 +215,7 @@ implement the OpenAI request format.
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@eisencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -229,29 +229,29 @@ implement the OpenAI request format.
 
 Native package options include:
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@eisencode/ai/providers/openai`
+- `@eisencode/ai/providers/openai/chat`
+- `@eisencode/ai/providers/openai/responses`
+- `@eisencode/ai/providers/openai-compatible`
+- `@eisencode/ai/providers/openai-compatible/responses`
+- `@eisencode/ai/providers/anthropic`
+- `@eisencode/ai/providers/anthropic-compatible`
+- `@eisencode/ai/providers/google`
+- `@eisencode/ai/providers/google-vertex`
+- `@eisencode/ai/providers/google-vertex/gemini`
+- `@eisencode/ai/providers/google-vertex/chat`
+- `@eisencode/ai/providers/google-vertex/responses`
+- `@eisencode/ai/providers/google-vertex/messages`
+- `@eisencode/ai/providers/azure`
+- `@eisencode/ai/providers/azure/chat`
+- `@eisencode/ai/providers/azure/responses`
+- `@eisencode/ai/providers/amazon-bedrock`
+- `@eisencode/ai/providers/amazon-bedrock/mantle`
+- `@eisencode/ai/providers/amazon-bedrock/mantle/chat`
+- `@eisencode/ai/providers/amazon-bedrock/mantle/messages`
+- `@eisencode/ai/providers/amazon-bedrock/mantle/responses`
+- `@eisencode/ai/providers/openrouter`
+- `@eisencode/ai/providers/xai`
 
 You can also use an npm package such as `@acme/opencode-provider` or an absolute `file://` URL for a local package.
 
@@ -620,7 +620,7 @@ The configuration key becomes the provider prefix and each `models` key becomes 
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@eisencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },

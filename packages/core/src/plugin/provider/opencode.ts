@@ -1,8 +1,8 @@
 import { isDeepStrictEqual } from "node:util"
 import { Duration, Effect, Equal, FiberHandle, Option, Schema, Scope, Semaphore, Stream } from "effect"
-import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionHttpResponse } from "@opencode/plugin/effect/session"
+import type { IntegrationOAuthMethodRegistration } from "@eisencode/plugin/effect/integration"
+import { define } from "@eisencode/plugin/effect/plugin"
+import type { SessionHttpResponse } from "@eisencode/plugin/effect/session"
 import {
   FetchHttpClient,
   HttpBody,

@@ -5,7 +5,7 @@
 -- Luau budget), Life arm makes the next setup throw, Life dialog opens a prompt, Life confirm asks whether to flip the
 -- line, and Life alert flips it once it closes. With the option fail its setup throws, for the views machine.
 -- crates/tui/tests/all/plugin_machines.rs copies this directory and rewrites `BUILD` to reload it.
-local plugin = require("@opencode/plugin")
+local plugin = require("@eisencode/plugin")
 
 local BUILD = 1
 

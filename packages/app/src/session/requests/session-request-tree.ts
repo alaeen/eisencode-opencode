@@ -1,5 +1,5 @@
-import type { FormInfo, PermissionRequest, SessionInfo } from "@opencode/client/promise"
-import type { Data } from "@opencode/client/solid"
+import type { FormInfo, PermissionRequest, SessionInfo } from "@eisencode/client/promise"
+import type { Data } from "@eisencode/client/solid"
 
 function sessionTreeRequest<T>(
   session: SessionInfo[],

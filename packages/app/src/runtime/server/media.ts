@@ -1,4 +1,4 @@
-import { mediaHashFromUri, type OpenCodeClient } from "@opencode/client/promise"
+import { mediaHashFromUri, type OpenCodeClient } from "@eisencode/client/promise"
 
 export { mediaHashFromUri }
 

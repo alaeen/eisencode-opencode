@@ -1,7 +1,7 @@
 export * as CodeModeFetch from "./fetch.js"
 
-import { Extension } from "@opencode/codemode"
-import { isRecord } from "@opencode/util/record"
+import { Extension } from "@eisencode/codemode"
+import { isRecord } from "@eisencode/util/record"
 import { Effect, Option } from "effect"
 import { Location } from "../location.js"
 import { Permission } from "../permission.js"

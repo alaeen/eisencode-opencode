@@ -1,7 +1,7 @@
 export * as GrepTool from "./grep.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@eisencode/plugin/effect/plugin"
+import { ToolFailure } from "@eisencode/ai/effect"
 import { Effect, Schema } from "effect"
 import path from "path"
 import { FileSystem } from "../../filesystem.js"

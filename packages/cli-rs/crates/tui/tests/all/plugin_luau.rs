@@ -83,7 +83,7 @@ fn the_counter_asks_before_it_resets_and_its_answer_comes_back() {
 fn page(view: &str) -> Harness {
     let init = format!(
         r#"
-        local plugin = require("@opencode/plugin")
+        local plugin = require("@eisencode/plugin")
         local builds, views = 0, 0
         return plugin.define(function(setup)
             setup:command({{ name = "poke" }}, function() end)
@@ -141,7 +141,7 @@ fn a_refused_luau_tree_fails_the_plugin_the_second_time() {
 #[test]
 fn a_spinning_luau_plugin_is_failed_and_the_tui_keeps_drawing() {
     let init = r#"
-        local plugin = require("@opencode/plugin")
+        local plugin = require("@eisencode/plugin")
         return plugin.define(function(setup)
             setup:command({ name = "spin" }, function() while true do end end)
             setup:slot({ path = "home.footer" }, function() return plugin.show(plugin.text("spinner claim")) end)
@@ -207,7 +207,7 @@ fn a_configured_luau_plugin_does_not_load_with_no_plugins() {
 #[test]
 fn a_dialog_the_host_keeps_out_answers_its_task_nil() {
     let init = r#"
-        local plugin = require("@opencode/plugin")
+        local plugin = require("@eisencode/plugin")
         return plugin.define(function(setup)
             setup:command({ name = "ask" }, function(host)
                 local answer = host:confirm({ title = "Kept out?", message = "asked under the host's dialog" })

@@ -1,9 +1,9 @@
 export * as IdentityPlugin from "./identity.js"
 
-import { SystemPart } from "@opencode/ai/effect"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import { Model } from "@opencode/schema/model"
+import { SystemPart } from "@eisencode/ai/effect"
+import { define } from "@eisencode/plugin/effect/plugin"
+import type { SessionHooks } from "@eisencode/plugin/effect/session"
+import { Model } from "@eisencode/schema/model"
 import { Effect } from "effect"
 import { OptimizePlugin } from "./optimize.js"
 

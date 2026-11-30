@@ -74,7 +74,7 @@ jobs:
             exit 0
           fi
           # packages/stories hosts the component tests, but no app package depends on it.
-          bun x turbo@2.10.2 ls --affected --filter=@opencode/app --filter=@opencode/stories --output=json > affected.json
+          bun x turbo@2.10.2 ls --affected --filter=@eisencode/app --filter=@eisencode/stories --output=json > affected.json
           bun -e 'const result = await Bun.file("affected.json").json(); console.log(`app=${result.packages.count > 0}`)' >> "$GITHUB_OUTPUT"
 
   unit:
@@ -140,10 +140,10 @@ jobs:
         timeout-minutes: 15
         run: |
           if [ "$AFFECTED" = "true" ]; then
-            bun turbo verify:package --affected --filter=@opencode/sdk
+            bun turbo verify:package --affected --filter=@eisencode/sdk
             exit 0
           fi
-          bun turbo verify:package --filter=@opencode/sdk
+          bun turbo verify:package --filter=@eisencode/sdk
 
       - name: Check generated client
         if: runner.os == 'Linux'
@@ -198,10 +198,10 @@ jobs:
         timeout-minutes: 10
         run: |
           if [ "$AFFECTED" = "true" ]; then
-            bun turbo build --affected --concurrency=3 --filter='@opencode/cli^...' --filter='@opencode/app^...'
+            bun turbo build --affected --concurrency=3 --filter='@eisencode/cli^...' --filter='@eisencode/app^...'
             exit 0
           fi
-          bun turbo build --concurrency=3 --filter='@opencode/cli^...' --filter='@opencode/app^...'
+          bun turbo build --concurrency=3 --filter='@eisencode/cli^...' --filter='@eisencode/app^...'
 
       - name: Setup Node build runtime
         if: ${{ !cancelled() }}

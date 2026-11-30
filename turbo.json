@@ -23,20 +23,20 @@
     "typecheck:tsc": {
       "dependsOn": ["transit"]
     },
-    "@opencode/cli#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@eisencode/cli#typecheck:tsc": {
+      "dependsOn": ["transit", "@eisencode/core#typecheck:tsc"]
     },
-    "@opencode/sdk#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@eisencode/sdk#typecheck:tsc": {
+      "dependsOn": ["transit", "@eisencode/core#typecheck:tsc"]
     },
-    "@opencode/server#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@eisencode/server#typecheck:tsc": {
+      "dependsOn": ["transit", "@eisencode/core#typecheck:tsc"]
     },
-    "@opencode/simulation#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@eisencode/simulation#typecheck:tsc": {
+      "dependsOn": ["transit", "@eisencode/core#typecheck:tsc"]
     },
-    "@opencode/tui#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@eisencode/tui#typecheck:tsc": {
+      "dependsOn": ["transit", "@eisencode/core#typecheck:tsc"]
     },
     "test:components": {
       "outputs": [],
@@ -57,11 +57,11 @@
       "dependsOn": ["transit"],
       "outputs": []
     },
-    "@opencode/desktop#test": {
+    "@eisencode/desktop#test": {
       "outputs": [],
       "cache": false
     },
-    "@opencode/sdk#verify:package": {
+    "@eisencode/sdk#verify:package": {
       "outputs": []
     }
   }

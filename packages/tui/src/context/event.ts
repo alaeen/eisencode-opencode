@@ -1,4 +1,4 @@
-import type { OpenCodeEvent } from "@opencode/client"
+import type { OpenCodeEvent } from "@eisencode/client"
 import { useClient } from "./client"
 
 type EventMetadata = {

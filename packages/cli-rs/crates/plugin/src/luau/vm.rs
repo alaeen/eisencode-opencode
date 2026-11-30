@@ -352,7 +352,7 @@ impl Drop for Outer<'_> {
 
 /// What an author reads for Luau error `error` of plugin `id`: `<id>: <file>.luau:<line>: <message>`, then the
 /// traceback's frames in the plugin's own files. mlua's `runtime error:` prefix goes, and so do the frames of C
-/// functions, of mlua's `require` and of the host's `@opencode/plugin`, which say nothing about the plugin. An
+/// functions, of mlua's `require` and of the host's `@eisencode/plugin`, which say nothing about the plugin. An
 /// allocation over the heap's `cap` says so, with the cap.
 fn report(id: &str, error: &str, cap: usize) -> String {
     const FRAMES: usize = 10;
@@ -576,7 +576,7 @@ fn print(lua: &Lua, id: &str) -> mlua::Result<Function> {
 /// disk is never read again. `./x` is beside the requiring module and `@self/x` inside it, so in `init.luau`, which
 /// is the plugin's root module, `./x` is outside the plugin and `@self/x` is `x.luau`. Nothing above the root is
 /// reached, only a `.luaurc` inside the plugin is read, and `@opencode` is always the host's, whatever a `.luaurc`
-/// says: `@opencode/plugin` is registered (`Lua::register_module`), and anything else under it is not found.
+/// says: `@eisencode/plugin` is registered (`Lua::register_module`), and anything else under it is not found.
 struct Files {
     compiled: Rc<Compiled>,
     loading: Rc<RefCell<Vec<String>>>,

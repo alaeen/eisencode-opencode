@@ -1,9 +1,9 @@
-import type { OpenCodeClient } from "@opencode/client/effect"
-import { AbsolutePath } from "@opencode/schema/schema"
-import { Session } from "@opencode/schema/session"
-import { FSUtil } from "@opencode/util/fs-util"
+import type { OpenCodeClient } from "@eisencode/client/effect"
+import { AbsolutePath } from "@eisencode/schema/schema"
+import { Session } from "@eisencode/schema/session"
+import { FSUtil } from "@eisencode/util/fs-util"
 import { DateTime, Effect, Ref, Schema } from "effect"
-import { withTimestampedFallback } from "@opencode/util/session-title-fallback"
+import { withTimestampedFallback } from "@eisencode/util/session-title-fallback"
 import type {
   AuthenticateRequest,
   AuthenticateResponse,

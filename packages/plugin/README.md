@@ -1,16 +1,16 @@
-# `@opencode/plugin`
+# `@eisencode/plugin`
 
 Authoring interfaces and runtime loader support for OpenCode V2 plugins:
 
-- `@opencode/plugin` — [Promise plugin API](./src/README.md)
-- `@opencode/plugin/effect` — [Effect plugin API](./src/effect/README.md)
-- `@opencode/plugin/rpc` — portable RPC contract definitions
-- `@opencode/plugin/tui` - terminal UI plugin API
-- `@opencode/plugin/gui/browser` - desktop pane contract, including experimental scoped tab handles
+- `@eisencode/plugin` — [Promise plugin API](./src/README.md)
+- `@eisencode/plugin/effect` — [Effect plugin API](./src/effect/README.md)
+- `@eisencode/plugin/rpc` — portable RPC contract definitions
+- `@eisencode/plugin/tui` - terminal UI plugin API
+- `@eisencode/plugin/gui/browser` - desktop pane contract, including experimental scoped tab handles
 
 ## Packaging And Runtime `effect`
 
-When the OpenCode CLI loads server or TUI plugins, it resolves imports of `effect`, exported `effect/*` subpaths, and `@opencode/plugin` entrypoints (including imports from dependencies inside a plugin's `node_modules`) to the host's runtime module instances so fibers, loggers, and `Schema` parsers share one copy.
+When the OpenCode CLI loads server or TUI plugins, it resolves imports of `effect`, exported `effect/*` subpaths, and `@eisencode/plugin` entrypoints (including imports from dependencies inside a plugin's `node_modules`) to the host's runtime module instances so fibers, loggers, and `Schema` parsers share one copy.
 
 - Declare `"effect": "^4.0.0"` as a `peerDependency` (and `devDependency` for local type-checking and testing) rather than a bundled runtime dependency.
 - Do not bundle `effect` into published plugin files; if you build with a bundler, keep `effect` and `effect/*` external. Two copies of `effect` do not share fiber, logger, or `Schema` internals.

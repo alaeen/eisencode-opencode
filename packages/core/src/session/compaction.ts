@@ -13,11 +13,11 @@ import {
   type ToolEntry,
   UnknownProviderError,
   type Usage,
-} from "@opencode/ai/effect"
-import type { StreamOptions } from "@opencode/ai/route"
-import type { SessionCompactionResult } from "@opencode/plugin/effect/session"
-import type { SessionError } from "@opencode/schema/session-error"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+} from "@eisencode/ai/effect"
+import type { StreamOptions } from "@eisencode/ai/route"
+import type { SessionCompactionResult } from "@eisencode/plugin/effect/session"
+import type { SessionError } from "@eisencode/schema/session-error"
+import { makeLocationNode } from "@eisencode/util/effect/app-node"
 import { Cause, Clock, Context, DateTime, Effect, Exit, Fiber, Layer, Result, Scope, Stream } from "effect"
 import { Agent } from "../agent.js"
 import { Bus } from "../bus.js"

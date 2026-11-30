@@ -1,6 +1,6 @@
 --!strict
 -- The `shout` fence: each line of the block in capitals, bold. A module of its own, which `init.luau` requires.
-local plugin = require("@opencode/plugin")
+local plugin = require("@eisencode/plugin")
 
 return function(_read: plugin.Read, fence: plugin.Fence): plugin.Fenced
     local lines = {}

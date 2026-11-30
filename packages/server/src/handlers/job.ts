@@ -1,7 +1,7 @@
-import { Job } from "@opencode/core/job"
-import { Session } from "@opencode/core/session"
-import { SessionBackground } from "@opencode/core/session/background"
-import type { ListQuery } from "@opencode/protocol/groups/job"
+import { Job } from "@eisencode/core/job"
+import { Session } from "@eisencode/core/session"
+import { SessionBackground } from "@eisencode/core/session/background"
+import type { ListQuery } from "@eisencode/protocol/groups/job"
 import { Effect, Option } from "effect"
 import { missingSession } from "./session-error"
 

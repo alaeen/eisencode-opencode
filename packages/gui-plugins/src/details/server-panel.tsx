@@ -1,16 +1,16 @@
-import type { PluginInfo } from "@opencode/client"
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { ErrorDetails } from "@opencode/ui/error-details"
-import { Icon } from "@opencode/ui/icon"
-import { Loader } from "@opencode/ui/loader"
-import { createMcpSignIn, type McpSignInFailure } from "@opencode/ui/mcp-sign-in"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { RedirectPasteForm } from "@opencode/ui/redirect-paste"
-import { Switch } from "@opencode/ui/switch"
-import { showToast } from "@opencode/ui/toast"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { TruncatedText } from "@opencode/ui/truncated-text"
+import type { PluginInfo } from "@eisencode/client"
+import { Button } from "@eisencode/ui/button"
+import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@eisencode/ui/dialog"
+import { ErrorDetails } from "@eisencode/ui/error-details"
+import { Icon } from "@eisencode/ui/icon"
+import { Loader } from "@eisencode/ui/loader"
+import { createMcpSignIn, type McpSignInFailure } from "@eisencode/ui/mcp-sign-in"
+import { MenuScroll } from "@eisencode/ui/menu-scroll"
+import { RedirectPasteForm } from "@eisencode/ui/redirect-paste"
+import { Switch } from "@eisencode/ui/switch"
+import { showToast } from "@eisencode/ui/toast"
+import { Tooltip } from "@eisencode/ui/tooltip"
+import { TruncatedText } from "@eisencode/ui/truncated-text"
 import {
   children,
   createMemo,
@@ -26,9 +26,9 @@ import {
   type JSX,
 } from "solid-js"
 import { createStore } from "solid-js/store"
-import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@opencode/plugin/gui"
+import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@eisencode/plugin/gui"
 import { globalConfigDirectory, serviceConfigFile } from "./config-file"
-import { builtinContext } from "@opencode/plugin/gui/builtin"
+import { builtinContext } from "@eisencode/plugin/gui/builtin"
 import { createFlyoutMotion } from "./flyout-motion"
 import {
   configActionView,

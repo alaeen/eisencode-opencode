@@ -1,9 +1,9 @@
 import { createEffect, onCleanup, untrack } from "solid-js"
 import { createStore, produce } from "solid-js/store"
-import type { PermissionRequest } from "@opencode/client/promise"
-import type { Data } from "@opencode/client/solid"
-import { abort } from "@opencode/util/abort"
-import { uuid } from "@opencode/util/uuid"
+import type { PermissionRequest } from "@eisencode/client/promise"
+import type { Data } from "@eisencode/client/solid"
+import { abort } from "@eisencode/util/abort"
+import { uuid } from "@eisencode/util/uuid"
 import type { ServerSDK } from "@/runtime/server/client"
 import { projectSettingsKey, useSettings } from "@/settings/model"
 import {

@@ -1,3 +1,3 @@
-# @opencode/core
+# @eisencode/core
 
 Core runtime services for OpenCode.

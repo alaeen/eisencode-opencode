@@ -1,8 +1,8 @@
-import { Generate } from "@opencode/core/generate"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { AbsolutePath } from "@opencode/core/schema"
+import { Generate } from "@eisencode/core/generate"
+import { VideoGeneration } from "@eisencode/core/video-generation"
+import { Location } from "@eisencode/core/location"
+import { LocationServiceMap } from "@eisencode/core/location-services"
+import { AbsolutePath } from "@eisencode/core/schema"
 import {
   VideoNotFoundError,
   InvalidRequestError,
@@ -10,10 +10,10 @@ import {
   ProviderRequestError,
   ServiceUnavailableError,
   UnsupportedModelError,
-} from "@opencode/protocol/errors"
-import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@opencode/schema/generate"
-import { Global } from "@opencode/util/global"
-import { Model } from "@opencode/schema/model"
+} from "@eisencode/protocol/errors"
+import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@eisencode/schema/generate"
+import { Global } from "@eisencode/util/global"
+import { Model } from "@eisencode/schema/model"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

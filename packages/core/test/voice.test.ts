@@ -1,10 +1,10 @@
 import { expect } from "bun:test"
-import { RequestExecutor } from "@opencode/ai/route"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { Provider } from "@opencode/core/provider"
-import { Voice } from "@opencode/core/voice"
+import { RequestExecutor } from "@eisencode/ai/route"
+import { Credential } from "@eisencode/core/credential"
+import { Integration } from "@eisencode/core/integration"
+import { ModelsDev } from "@eisencode/core/models-dev"
+import { Provider } from "@eisencode/core/provider"
+import { Voice } from "@eisencode/core/voice"
 import { Effect, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
@@ -66,7 +66,7 @@ const modelsDev = Layer.mock(ModelsDev.Service, {
           id: Provider.ID.make(id),
           name: id,
           activation: "auto" as const,
-          package: "@opencode/ai/providers/openai",
+          package: "@eisencode/ai/providers/openai",
         },
         models: [],
         voices,

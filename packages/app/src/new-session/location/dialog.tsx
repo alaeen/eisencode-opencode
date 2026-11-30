@@ -1,21 +1,21 @@
-import { Badge } from "@opencode/ui/badge"
-import { Dialog, DialogBody } from "@opencode/ui/dialog"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Icon } from "@opencode/ui/icon"
-import { Keybind } from "@opencode/ui/keybind"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
+import { Badge } from "@eisencode/ui/badge"
+import { Dialog, DialogBody } from "@eisencode/ui/dialog"
+import { useDialog } from "@eisencode/ui/context/dialog"
+import { Icon } from "@eisencode/ui/icon"
+import { Keybind } from "@eisencode/ui/keybind"
+import { MenuScroll } from "@eisencode/ui/menu-scroll"
 import {
   displayName,
   getProjectAvatarGenerated,
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@opencode/ui/project-avatar"
-import { TextInput } from "@opencode/ui/text-input"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { createTypeahead } from "@opencode/ui/typeahead"
+} from "@eisencode/ui/project-avatar"
+import { TextInput } from "@eisencode/ui/text-input"
+import { Tooltip } from "@eisencode/ui/tooltip"
+import { createTypeahead } from "@eisencode/ui/typeahead"
 import { createEventListener } from "@solid-primitives/event-listener"
-import { getFilename, sameDirectory } from "@opencode/util/path"
+import { getFilename, sameDirectory } from "@eisencode/util/path"
 import { createEffect, createMemo, createResource, createSignal, For, Match, onCleanup, Show, Switch } from "solid-js"
 import type { PromptProject, PromptProjectController, PromptServer } from "@/new-session/project/selector"
 import type { NewSessionWorkspaceController } from "@/new-session/workspace/controller"

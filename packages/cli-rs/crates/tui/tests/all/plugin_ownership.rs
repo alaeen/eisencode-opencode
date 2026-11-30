@@ -307,7 +307,7 @@ fn parked_plugin(setup: &mut abi::Setup) -> Result<(), String> {
 fn parked_script() -> String {
     let page = luau_literal(&serde_json::to_value(page()).unwrap());
     format!(
-        r#"local plugin = require("@opencode/plugin")
+        r#"local plugin = require("@eisencode/plugin")
 local PAGE = {page}
 return plugin.define(function(setup)
     setup:storageKey("seen")
@@ -1127,7 +1127,7 @@ fn luau_script(row: Row, mark: &Path) -> String {
     let page = luau_literal(&serde_json::to_value(page()).unwrap());
     let args = luau_literal(&serde_json::json!(args));
     format!(
-        r#"local plugin = require("@opencode/plugin")
+        r#"local plugin = require("@eisencode/plugin")
 local KIND, ORIGIN, CLOSE, PLACE = {kind:?}, {origin:?}, {close:?}, {place:?}
 local function leave(host)
     if PLACE == "Dialog" then host:dialog({{ type = "close", key = "probe" }})

@@ -1,7 +1,7 @@
 export * as Environments from "./environments.js"
 
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { CrossSpawnSpawner } from "@eisencode/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@eisencode/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
 import { Machines } from "../machine/machines.js"

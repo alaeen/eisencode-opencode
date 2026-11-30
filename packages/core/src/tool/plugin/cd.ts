@@ -1,8 +1,8 @@
 export * as CdTool from "./cd.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { FSUtil } from "@opencode/util/fs-util"
+import { ToolFailure } from "@eisencode/ai/effect"
+import type { Context } from "@eisencode/plugin/effect/plugin"
+import { FSUtil } from "@eisencode/util/fs-util"
 import { Effect, Schema } from "effect"
 import { Environment } from "../../environment/index.js"
 import { FileAccess } from "../../file-access.js"

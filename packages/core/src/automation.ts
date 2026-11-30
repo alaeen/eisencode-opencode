@@ -23,9 +23,9 @@ import {
   Semaphore,
   Stream,
 } from "effect"
-import { Node, makeGlobalNode } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Node, makeGlobalNode } from "@eisencode/util/effect/app-node"
+import { LayerNode } from "@eisencode/util/effect/layer-node"
+import { FSUtil } from "@eisencode/util/fs-util"
 import {
   Action,
   ActionInput,
@@ -39,9 +39,9 @@ import {
   Status,
   Target,
   Trigger,
-} from "@opencode/schema/automation"
-import type { ProjectID } from "@opencode/schema/project-id"
-import { AbsolutePath } from "@opencode/schema/schema"
+} from "@eisencode/schema/automation"
+import type { ProjectID } from "@eisencode/schema/project-id"
+import { AbsolutePath } from "@eisencode/schema/schema"
 import { Agent } from "./agent.js"
 import { type Invocation, matchesAuthor } from "./automation/author.js"
 import { AutomationCode } from "./automation/code.js"

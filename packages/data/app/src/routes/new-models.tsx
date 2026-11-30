@@ -1,4 +1,4 @@
-import { ProviderIcon } from "@opencode/ui/provider-icon"
+import { ProviderIcon } from "@eisencode/ui/provider-icon"
 import { createMemo, For, Show } from "solid-js"
 import { ChartDataTable } from "../component/chart-data-table"
 import { useLanguage } from "../context/language"

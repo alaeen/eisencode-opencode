@@ -1,9 +1,9 @@
 export * as SessionMove from "./move.js"
 
-import type { Session } from "@opencode/schema/session"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import type { Session } from "@eisencode/schema/session"
+import { makeGlobalNode } from "@eisencode/util/effect/app-node"
+import { FSUtil } from "@eisencode/util/fs-util"
+import { Global } from "@eisencode/util/global"
 import { Cause, Context, Effect, Layer, Schema } from "effect"
 import path from "path"
 import { Bus } from "../bus.js"

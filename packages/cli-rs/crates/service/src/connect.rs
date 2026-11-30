@@ -511,7 +511,7 @@ mod tests {
         std::fs::write(&exe, "MZ").unwrap();
         std::fs::write(
             prefix.join("opencode"),
-            "#!/bin/sh\nexec \"$basedir/node_modules/@opencode/cli/bin/opencode.exe\" \"$@\"\n",
+            "#!/bin/sh\nexec \"$basedir/node_modules/@eisencode/cli/bin/opencode.exe\" \"$@\"\n",
         )
         .unwrap();
         std::fs::write(prefix.join("opencode.cmd"), "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\"%dp0%\\node_modules\\@opencode\\cli\\bin\\opencode.exe\"   %*\r\n").unwrap();

@@ -1,7 +1,7 @@
-import { Tool } from "@opencode/schema/tool"
-import type { Agent } from "@opencode/schema/agent"
-import type { Session } from "@opencode/schema/session"
-import type { SessionMessage } from "@opencode/schema/session-message"
+import { Tool } from "@eisencode/schema/tool"
+import type { Agent } from "@eisencode/schema/agent"
+import type { Session } from "@eisencode/schema/session"
+import type { SessionMessage } from "@eisencode/schema/session-message"
 import type { Effect, Types } from "effect"
 import type { Hooks, Transform } from "./registration.js"
 

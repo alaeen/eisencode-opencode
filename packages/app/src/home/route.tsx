@@ -1,4 +1,4 @@
-import { ScrollView } from "@opencode/ui/scroll-view"
+import { ScrollView } from "@eisencode/ui/scroll-view"
 import { createMediaQuery } from "@solid-primitives/media"
 import { createMemo, onMount, Show } from "solid-js"
 import { useLayout } from "@/shell/state/layout"

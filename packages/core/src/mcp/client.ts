@@ -49,9 +49,9 @@ import {
   Semaphore,
   Stream,
 } from "effect"
-import { ConfigMCP } from "@opencode/schema/config/mcp"
-import type { Session } from "@opencode/schema/session"
-import { isRecord } from "@opencode/util/record"
+import { ConfigMCP } from "@eisencode/schema/config/mcp"
+import type { Session } from "@eisencode/schema/session"
+import { isRecord } from "@eisencode/util/record"
 import { codecFor } from "../tool/runtime.js"
 import { McpStdio } from "./stdio.js"
 import { EventStreamRejectedError, EventStreamTerminatedError, reopen } from "./event-stream.js"

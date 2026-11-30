@@ -1,4 +1,4 @@
-import { Wordmark } from "@opencode/ui/wordmark"
+import { Wordmark } from "@eisencode/ui/wordmark"
 
 // The About page shows the house wordmark. The upstream animated "opencode"
 // letter shim is gone with the brand it spelled.

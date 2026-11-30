@@ -1,6 +1,6 @@
 export * as PermissionPolicy from "./policy.js"
 
-import type { Permission } from "@opencode/schema/permission"
+import type { Permission } from "@eisencode/schema/permission"
 import { Wildcard } from "../util/wildcard.js"
 
 /** Actions whose resources are file paths. */

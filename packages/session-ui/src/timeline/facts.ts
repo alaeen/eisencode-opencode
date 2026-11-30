@@ -1,5 +1,5 @@
-import type { SessionMessageAssistant } from "@opencode/client/promise"
-import { getFilename } from "@opencode/util/path"
+import type { SessionMessageAssistant } from "@eisencode/client/promise"
+import { getFilename } from "@eisencode/util/path"
 import { Option, Predicate, Schema } from "effect"
 import {
   currentToolFailed,

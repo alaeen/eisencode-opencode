@@ -1,12 +1,12 @@
 export * as SdkInstances from "./instances"
 
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import type { InstancePlugins } from "@opencode/core/plugin/instance"
-import type { Session } from "@opencode/schema/session"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
+import { Instance } from "@eisencode/core/instance"
+import { LocationServiceMap } from "@eisencode/core/location-service-map"
+import { Plugin } from "@eisencode/core/plugin"
+import type { InstancePlugins } from "@eisencode/core/plugin/instance"
+import type { Session } from "@eisencode/schema/session"
+import { makeGlobalNode } from "@eisencode/util/effect/app-node"
+import type { LayerNode } from "@eisencode/util/effect/layer-node"
 import { Context, Duration, Effect, Layer, LayerMap, RcMap, Scope } from "effect"
 
 export interface Configuration {

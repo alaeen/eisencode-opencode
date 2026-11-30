@@ -1,10 +1,10 @@
 export * as Skill from "./skill.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { makeLocationNode } from "@eisencode/util/effect/app-node"
+import { FSUtil } from "@eisencode/util/fs-util"
 import path from "path"
 import { Context, Effect, Layer, Schema, Types } from "effect"
-import { Skill } from "@opencode/schema/skill"
+import { Skill } from "@eisencode/schema/skill"
 import { Bus } from "./bus.js"
 import { PermissionPolicy } from "./permission/policy.js"
 import { State } from "./state.js"
@@ -28,7 +28,7 @@ export type ID = Skill.ID
 export const Name = Skill.Name
 export type Name = Skill.Name
 
-export { Event } from "@opencode/schema/skill"
+export { Event } from "@eisencode/schema/skill"
 
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Skill.NotFoundError", {
   skill: Schema.String,

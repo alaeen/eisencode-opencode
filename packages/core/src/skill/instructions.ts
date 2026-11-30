@@ -1,6 +1,6 @@
 export * as SkillInstructions from "./instructions.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@eisencode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import type { PermissionPolicy } from "../permission/policy.js"
 import { Skill } from "../skill.js"

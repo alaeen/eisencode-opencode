@@ -1,21 +1,21 @@
 export * as ServerWorkerd from "./workerd"
 
 import { Context, Effect, Layer } from "effect"
-import { BlobStore } from "@opencode/core/blob-store"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { Database } from "@opencode/core/database/database"
-import { sqliteLayer } from "@opencode/core/database/sqlite.workerd"
-import type { DurableObjectStorage } from "@opencode/core/database/sqlite.workerd"
-import { EnvironmentUnavailable } from "@opencode/core/environment/unavailable"
-import { Identity } from "@opencode/core/machine/identity"
-import { Pty } from "@opencode/core/pty"
-import { Snapshot } from "@opencode/core/snapshot"
-import { Vcs } from "@opencode/core/vcs"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Workspace } from "@opencode/core/workspace"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
-import { Npm } from "@opencode/util/npm"
+import { BlobStore } from "@eisencode/core/blob-store"
+import { ConfigPluginSource } from "@eisencode/core/config/plugin/source"
+import { Database } from "@eisencode/core/database/database"
+import { sqliteLayer } from "@eisencode/core/database/sqlite.workerd"
+import type { DurableObjectStorage } from "@eisencode/core/database/sqlite.workerd"
+import { EnvironmentUnavailable } from "@eisencode/core/environment/unavailable"
+import { Identity } from "@eisencode/core/machine/identity"
+import { Pty } from "@eisencode/core/pty"
+import { Snapshot } from "@eisencode/core/snapshot"
+import { Vcs } from "@eisencode/core/vcs"
+import { VideoGeneration } from "@eisencode/core/video-generation"
+import { Workspace } from "@eisencode/core/workspace"
+import { CrossSpawnSpawner } from "@eisencode/util/cross-spawn-spawner"
+import type { LayerNode } from "@eisencode/util/effect/layer-node"
+import { Npm } from "@eisencode/util/npm"
 import { ServerFetch } from "./fetch"
 import type { ServerOptions } from "./options"
 import { withoutParentSpan } from "./request-tracing"
@@ -29,7 +29,7 @@ import { withoutParentSpan } from "./request-tracing"
  * - `Workspace` is configured with `keepWarm: 0`, `pollInterval: null`, and
  *   `storage.setAlarm` scheduling so the Durable Object can hibernate at zero
  *   idle cost. Callers forward the Durable Object's `alarm()` method to
- *   `handler.alarm()` (or `opencode.alarm()` via `@opencode/sdk/workerd`).
+ *   `handler.alarm()` (or `opencode.alarm()` via `@eisencode/sdk/workerd`).
  * - Watcher and fff are disabled through their existing option flags; pty, fff,
  *   and photon native modules resolve to inert stubs under the `workerd` bundle
  *   condition.

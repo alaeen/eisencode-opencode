@@ -4,7 +4,7 @@ import type {
   IntegrationInfo,
   IntegrationMethod,
   IntegrationOauthConnectOutput,
-} from "@opencode/client/promise"
+} from "@eisencode/client/promise"
 import {
   createProviderFormState,
   selectProviderFormView,

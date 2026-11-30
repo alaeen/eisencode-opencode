@@ -1,5 +1,5 @@
 --!strict
--- OpenCode plugin contract 2.0: the types of a Luau plugin, as the module `@opencode/plugin`.
+-- OpenCode plugin contract 2.0: the types of a Luau plugin, as the module `@eisencode/plugin`.
 -- Generated from crates/plugin-abi/schema/v2.json by `bun run generate` (script/gen/plugin-types-luau.ts). Do not edit.
 --
 -- The host registers the real module; this file only types it for luau-analyze and luau-lsp. Point the alias
@@ -6112,7 +6112,7 @@ export type Client = {
     },
 }
 
---- `require("@opencode/plugin")`.
+--- `require("@eisencode/plugin")`.
 export type Plugin = {
     contract: string,
     client: Client,

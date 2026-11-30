@@ -209,7 +209,7 @@ impl Mention {
 const PREFIX: &str = "@session:";
 const ID_LEN: usize = 30;
 
-/// `sessionMentions` (`@opencode/util/session-mention`): complete generated IDs, optionally after `@session:`, not
+/// `sessionMentions` (`@eisencode/util/session-mention`): complete generated IDs, optionally after `@session:`, not
 /// inside a word, path or URL: `(?<![\w/:@-])(?:@session:)?(ses_[A-Za-z0-9]{26})(?![\w/-])`.
 pub fn mentions(text: &str) -> impl Iterator<Item = Mention> + '_ {
     let bytes = text.as_bytes();

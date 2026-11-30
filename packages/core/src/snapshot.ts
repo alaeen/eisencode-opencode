@@ -1,16 +1,16 @@
 export * as Snapshot from "./snapshot.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@eisencode/util/effect/app-node"
 import path from "path"
 import { Clock, Context, Effect, Fiber, Layer, Schema, Scope } from "effect"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { FSUtil } from "@opencode/util/fs-util"
+import { FileDiff } from "@eisencode/schema/file-diff"
+import { FSUtil } from "@eisencode/util/fs-util"
 import { Git } from "./git.js"
-import { Global } from "@opencode/util/global"
+import { Global } from "@eisencode/util/global"
 import { Location } from "./location.js"
 import { AbsolutePath, RelativePath } from "./schema.js"
-import { ID } from "@opencode/schema/snapshot"
-import { Hash } from "@opencode/util/hash"
+import { ID } from "@eisencode/schema/snapshot"
+import { Hash } from "@eisencode/util/hash"
 import { State } from "./state.js"
 
 export { ID }

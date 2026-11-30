@@ -32,7 +32,7 @@ fn ticking(setup: &mut abi::Setup) -> Result<(), String> {
 }
 
 #[cfg(luau)]
-const TICKING: &str = r#"local plugin = require("@opencode/plugin")
+const TICKING: &str = r#"local plugin = require("@eisencode/plugin")
 return plugin.define(function(setup)
     plugin.every(1000, function() end)
     setup:surface({ name = "tick", place = { type = "route", name = "tick" } }, function(view)
@@ -165,7 +165,7 @@ fn every_of_a_mount(setup: &mut abi::Setup) -> Result<(), String> {
 }
 
 #[cfg(luau)]
-const EVERY_OF_A_MOUNT: &str = r#"local plugin = require("@opencode/plugin")
+const EVERY_OF_A_MOUNT: &str = r#"local plugin = require("@eisencode/plugin")
 return plugin.define(function(setup)
     setup:storageKey("ticks")
     local layer = { scope = "global", keys = { { key = "x", name = "tick" } } }

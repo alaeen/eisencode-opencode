@@ -1,11 +1,11 @@
 import { Show, createMemo, type ComponentProps, type JSX } from "solid-js"
-import { ProgressCircle } from "@opencode/ui/progress-circle"
-import { Button } from "@opencode/ui/button"
-import { Menu } from "@opencode/ui/menu"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { useI18n } from "@opencode/ui/context/i18n"
-import { lastAssistantWithUsage } from "@opencode/client/solid"
-import { usePlugin, type MountedSession } from "@opencode/plugin/gui"
+import { ProgressCircle } from "@eisencode/ui/progress-circle"
+import { Button } from "@eisencode/ui/button"
+import { Menu } from "@eisencode/ui/menu"
+import { Tooltip } from "@eisencode/ui/tooltip"
+import { useI18n } from "@eisencode/ui/context/i18n"
+import { lastAssistantWithUsage } from "@eisencode/client/solid"
+import { usePlugin, type MountedSession } from "@eisencode/plugin/gui"
 import { catalogModel, syncCatalog } from "./catalog"
 
 export function SessionContextUsage(props: {

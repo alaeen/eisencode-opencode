@@ -1,15 +1,15 @@
 export * as FileSystem from "./filesystem.js"
 
 import path from "node:path"
-import { Entry, FileSystem, FindInput, Write } from "@opencode/schema/filesystem"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Entry, FileSystem, FindInput, Write } from "@eisencode/schema/filesystem"
+import { makeLocationNode } from "@eisencode/util/effect/app-node"
+import { FSUtil } from "@eisencode/util/fs-util"
 import { Context, Effect, Layer, Option, PlatformError, Schema, Stream } from "effect"
 import { Environment } from "./environment/index.js"
 import { FileSystemSearch } from "./filesystem/search.js"
 import { Location } from "./location.js"
 import { AbsolutePath, PositiveInt, RelativePath } from "./schema.js"
-export { Entry, Match, Submatch } from "@opencode/schema/filesystem"
+export { Entry, Match, Submatch } from "@eisencode/schema/filesystem"
 
 export interface ReadInput {
   readonly path: RelativePath

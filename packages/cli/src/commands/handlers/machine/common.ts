@@ -6,9 +6,9 @@ import {
   OpenCode,
   type MachineInfo,
   type MachineInvite,
-} from "@opencode/client/promise"
-import { Service } from "@opencode/client/effect/service"
-import { MACHINE_LINK_PATH, type MachineReach } from "@opencode/protocol/groups/machine"
+} from "@eisencode/client/promise"
+import { Service } from "@eisencode/client/effect/service"
+import { MACHINE_LINK_PATH, type MachineReach } from "@eisencode/protocol/groups/machine"
 import { Effect, Option } from "effect"
 import { EOL } from "node:os"
 import { Server, Standalone } from "../../commands"

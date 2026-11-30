@@ -1,4 +1,4 @@
-import type { OpenCodeEvent } from "@opencode/client/promise"
+import type { OpenCodeEvent } from "@eisencode/client/promise"
 import { expect, test, type Page } from "@playwright/test"
 import {
   expectPath,

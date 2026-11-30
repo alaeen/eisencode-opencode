@@ -1,16 +1,16 @@
 import { describe, expect, test } from "bun:test"
-import { ai, AIError, Message } from "@opencode/ai/effect"
+import { ai, AIError, Message } from "@eisencode/ai/effect"
 import {
   LLMClient,
   RequestExecutor,
   WebSocketTransport,
   type ChannelObservation,
   type WebSocketChannelExchange,
-} from "@opencode/ai/route"
-import { configure } from "@opencode/ai/providers/openai"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { WebSocketConstructor } from "@opencode/core/effect/websocket-constructor"
-import { Session } from "@opencode/schema/session"
+} from "@eisencode/ai/route"
+import { configure } from "@eisencode/ai/providers/openai"
+import { SessionModelTransport } from "@eisencode/core/session/model-transport"
+import { WebSocketConstructor } from "@eisencode/core/effect/websocket-constructor"
+import { Session } from "@eisencode/schema/session"
 import { Effect, Fiber, Layer, Stream } from "effect"
 import { Headers } from "effect/http"
 import { Socket } from "effect/socket"

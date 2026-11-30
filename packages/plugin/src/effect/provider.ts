@@ -1,7 +1,7 @@
-import type { ProviderApi } from "@opencode/client/effect/api"
-import type { Model } from "@opencode/schema/model"
-import type { Provider } from "@opencode/schema/provider"
-import type { ConnectionInfo } from "@opencode/client"
+import type { ProviderApi } from "@eisencode/client/effect/api"
+import type { Model } from "@eisencode/schema/model"
+import type { Provider } from "@eisencode/schema/provider"
+import type { ConnectionInfo } from "@eisencode/client"
 import type { Effect, Types } from "effect"
 import type { Transform } from "./registration.js"
 

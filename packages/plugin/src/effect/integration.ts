@@ -1,8 +1,8 @@
-import type { ConnectionInfo } from "@opencode/client"
-import type { IntegrationApi } from "@opencode/client/effect/api"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { Form } from "@opencode/schema/form"
+import type { ConnectionInfo } from "@eisencode/client"
+import type { IntegrationApi } from "@eisencode/client/effect/api"
+import { Connection } from "@eisencode/schema/connection"
+import { Credential } from "@eisencode/schema/credential"
+import { Form } from "@eisencode/schema/form"
 import type { Effect, Scope } from "effect"
 import type { Transform } from "./registration.js"
 

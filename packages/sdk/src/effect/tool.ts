@@ -1,3 +1,3 @@
-export { RegistrationError } from "@opencode/core/tool"
-export { Error } from "@opencode/schema/tool"
-export type { Context, Info } from "@opencode/schema/tool"
+export { RegistrationError } from "@eisencode/core/tool"
+export { Error } from "@eisencode/schema/tool"
+export type { Context, Info } from "@eisencode/schema/tool"

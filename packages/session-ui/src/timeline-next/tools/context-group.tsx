@@ -1,8 +1,8 @@
-import type { SessionMessageAssistantTool } from "@opencode/client/promise"
-import { AnimatedNumber } from "@opencode/ui/animated-number"
-import { Badge } from "@opencode/ui/badge"
-import { type UiI18n, useI18n } from "@opencode/ui/context/i18n"
-import { TextShimmer } from "@opencode/ui/text-shimmer"
+import type { SessionMessageAssistantTool } from "@eisencode/client/promise"
+import { AnimatedNumber } from "@eisencode/ui/animated-number"
+import { Badge } from "@eisencode/ui/badge"
+import { type UiI18n, useI18n } from "@eisencode/ui/context/i18n"
+import { TextShimmer } from "@eisencode/ui/text-shimmer"
 import { createMemo, For, Index, Match, Show, Switch } from "solid-js"
 import { BasicTool } from "../../components/basic-tool"
 import {

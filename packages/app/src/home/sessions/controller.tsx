@@ -1,8 +1,8 @@
-import type { SessionInfo } from "@opencode/client/promise"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Button } from "@opencode/ui/button"
-import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@opencode/ui/dialog"
-import { prefersReducedMotion } from "@opencode/ui/motion"
+import type { SessionInfo } from "@eisencode/client/promise"
+import { useDialog } from "@eisencode/ui/context/dialog"
+import { Button } from "@eisencode/ui/button"
+import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@eisencode/ui/dialog"
+import { prefersReducedMotion } from "@eisencode/ui/motion"
 import { hashKey, onlineManager, useQuery, useQueryClient } from "@tanstack/solid-query"
 import {
   type Accessor,

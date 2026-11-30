@@ -1431,7 +1431,7 @@ fn dialog_probe(setup: &mut abi::Setup) -> Result<(), String> {
 
 /// [`dialog_probe`] in Luau, which records in its storage.
 #[cfg(luau)]
-const DIALOG_LUAU: &str = r#"local plugin = require("@opencode/plugin")
+const DIALOG_LUAU: &str = r#"local plugin = require("@eisencode/plugin")
 local function text(text) return { type = "text", spans = { { text = text } } } end
 local function record(host, line)
     local seen = host:storageGet("seen") or {}

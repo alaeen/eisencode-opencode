@@ -1,7 +1,7 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { Tabs } from "@opencode/ui/tabs"
+import { Button } from "@eisencode/ui/button"
+import { Icon } from "@eisencode/ui/icon"
+import { Menu } from "@eisencode/ui/menu"
+import { Tabs } from "@eisencode/ui/tabs"
 import {
   createEffect,
   ErrorBoundary,
