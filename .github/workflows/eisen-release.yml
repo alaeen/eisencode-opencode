@@ -1,7 +1,7 @@
 name: eisen-release
 run-name: "eisencode build ${{ inputs.version || github.ref_name }}"
 
-# eisencode release: builds the opencode CLI for every platform with Bun's
+# eisencode release: builds the eisencode CLI for every platform with Bun's
 # cross-compile targets and publishes the archives to a GitHub release.
 # Upstream's release.yml is disabled on forks; this is the eisen one.
 #
@@ -118,9 +118,9 @@ jobs:
           gh release create "$TAG" release/*.tar.gz \
             --target "$GITHUB_SHA" \
             --title "eisencode $TAG" \
-            --notes "eisencode — opencode fork with the eisen provider built in.
+            --notes "eisencode — the eisen-series CLI with the eisen provider built in.
 
-          Install: extract the archive for your platform and put \`opencode\` on PATH.
-          Then run \`opencode auth login\` (integration: eisen) and paste your \`sk_eis_\` key.
-          \`opencode models\` then lists the eisen series; E-1 Flash is the default." \
+          Install: extract the archive for your platform and put \`eisencode\` on PATH.
+          Then run \`eisencode auth login\` (integration: eisen) and paste your \`sk_eis_\` key.
+          \`eisencode models\` then lists the eisen series; E-1 Flash is the default." \
             || gh release upload "$TAG" release/*.tar.gz --clobber

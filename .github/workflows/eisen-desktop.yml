@@ -155,5 +155,5 @@ jobs:
           gh release create "$TAG" desktop/* \
             --target "$GITHUB_SHA" \
             --title "eisencode $TAG" \
-            --notes "eisencode — opencode fork with the eisen provider built in." \
+            --notes "eisencode — the eisen-series CLI with the eisen provider built in." \
             || gh release upload "$TAG" desktop/* --clobber
