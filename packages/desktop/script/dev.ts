@@ -215,7 +215,7 @@ function cloneLockedDevProfile() {
     }
   }
 
-  const isolatedServiceFile = join(sourceDir, "opencode", "service-local.json")
+  const isolatedServiceFile = join(sourceDir, "eisencode", "service-local.json")
 
   if (hasLiveRegisteredService(isolatedServiceFile)) {
     process.env.XDG_STATE_HOME = sourceDir

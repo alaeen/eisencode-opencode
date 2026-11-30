@@ -276,7 +276,7 @@ export function mainConfig(input: NodeBuildInput): UserConfig {
     esbuild: { jsx: "automatic" },
     define: {
       EISENCODE_VERSION: JSON.stringify(input.version),
-      EISENCODE_CLI_NAME: JSON.stringify("opencode2-node"),
+      EISENCODE_CLI_NAME: JSON.stringify("eisencode-node"),
       EISENCODE_CHANNEL: JSON.stringify(input.channel),
       EISENCODE_ARTIFACT: JSON.stringify("cli-node"),
       ...(input.highlights ? { EISENCODE_RELEASE_HIGHLIGHTS: JSON.stringify(input.highlights) } : {}),

@@ -80,7 +80,7 @@ jobs:
       - name: Smoke-test the CLI
         run: |
           set -euo pipefail
-          exe="packages/cli/dist/cli-${{ matrix.cli_target }}/bin/opencode"
+          exe="packages/cli/dist/cli-${{ matrix.cli_target }}/bin/eisencode"
           if [ -f "$exe.exe" ]; then exe="$exe.exe"; fi
           "$exe" --version
           "$exe" --standalone models | tee /tmp/eisen-models.txt

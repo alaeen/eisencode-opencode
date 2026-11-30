@@ -79,10 +79,10 @@ jobs:
 
           d="dist/cli-${{ matrix.target }}"
           mkdir -p ../../release
-          if [ -f "$d/bin/opencode" ]; then
-            tar -czf "../../release/cli-${{ matrix.target }}.tar.gz" -C "$d/bin" opencode
-          elif [ -f "$d/bin/opencode.exe" ]; then
-            tar -czf "../../release/cli-${{ matrix.target }}.tar.gz" -C "$d/bin" opencode.exe
+          if [ -f "$d/bin/eisencode" ]; then
+            tar -czf "../../release/cli-${{ matrix.target }}.tar.gz" -C "$d/bin" eisencode
+          elif [ -f "$d/bin/eisencode.exe" ]; then
+            tar -czf "../../release/cli-${{ matrix.target }}.tar.gz" -C "$d/bin" eisencode.exe
           else
             echo "no binary produced for ${{ matrix.target }}"
             ls -R dist | head -50

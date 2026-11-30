@@ -18,19 +18,19 @@ await mkdir(archiveDir, { recursive: true })
 await packDistribution({
   root,
   name: pkg.name,
-  command: "opencode",
-  legacyCommand: "opencode2",
-  binary: "opencode",
-  packagePrefix: "@opencode/cli-",
+  command: "eisencode",
+  legacyCommand: "eisencode2",
+  binary: "eisencode",
+  packagePrefix: "@eisencode/cli-",
   archive: (target) => target.startsWith("linux-"),
 })
 if (existsSync(path.join(root, "node"))) {
   await packDistribution({
     root: path.join(root, "node"),
-    name: "@opencode/cli-node",
-    command: "opencode2-node",
-    binary: "opencode2-node",
-    packagePrefix: "@opencode/cli-node-",
+    name: "@eisencode/cli-node",
+    command: "eisencode-node",
+    binary: "eisencode-node",
+    packagePrefix: "@eisencode/cli-node-",
     archive: () => true,
   })
 }
