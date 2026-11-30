@@ -12,9 +12,9 @@ const resetsAt = Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1)
 
 const hour = 3_600_000
 
-const opus = { providerID: "eisencode", modelID: "claude-opus-5", name: "Claude Opus 5" }
+const opus = { providerID: "eisen", modelID: "claude-opus-5", name: "Claude Opus 5" }
 
-const sonnet = { providerID: "eisencode", modelID: "claude-sonnet-5", name: "Claude Sonnet 5" }
+const sonnet = { providerID: "eisen", modelID: "claude-sonnet-5", name: "Claude Sonnet 5" }
 
 const budget = (input: Partial<UsageLimitsBudget> & Pick<UsageLimitsBudget, "id">): UsageLimitsBudget => ({
   limit: 150,

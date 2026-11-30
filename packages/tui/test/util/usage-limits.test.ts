@@ -33,8 +33,8 @@ const info = (...budgets: UsageLimitsBudget[]): UsageLimitsInfo => ({
 })
 
 // One request that fills Sol's context costs $4, so $12 covers three.
-const sol = { id: "gpt-5.6-sol", providerID: "eisencode", cost: [{ input: 4 }], limit: { context: 1_000_000 } }
-const served = { id: "eisencode", integrationID: "eisen" }
+const sol = { id: "gpt-5.6-sol", providerID: "eisen", cost: [{ input: 4 }], limit: { context: 1_000_000 } }
+const served = { id: "eisen", integrationID: "eisen" }
 
 afterEach(() => setSystemTime())
 
@@ -49,8 +49,8 @@ describe("util.usage-limits", () => {
         limit: 50,
         spent: 50,
         models: [
-          { providerID: "eisencode", modelID: "gpt-5.6-sol", name: "GPT 5.6 Sol", spent: 20 },
-          { providerID: "eisencode", modelID: "claude-opus-5", name: "Claude Opus 5", spent: 50 },
+          { providerID: "eisen", modelID: "gpt-5.6-sol", name: "GPT 5.6 Sol", spent: 20 },
+          { providerID: "eisen", modelID: "claude-opus-5", name: "Claude Opus 5", spent: 50 },
         ],
       }),
     )
@@ -107,7 +107,7 @@ describe("util.usage-limits", () => {
           id: "d",
           coverage: "models",
           picked: true,
-          models: ["A", "B", "C", "D"].map((name) => ({ providerID: "eisencode", modelID: name, name })),
+          models: ["A", "B", "C", "D"].map((name) => ({ providerID: "eisen", modelID: name, name })),
         }),
         "Acme",
       ),

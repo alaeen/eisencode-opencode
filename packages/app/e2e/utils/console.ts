@@ -16,8 +16,8 @@ export function consoleGateway(slug: string, options: { workspace?: string; prot
 
 // The Eisencode Console integration with a saved sign-in.
 export const consoleSignIn = {
-  id: "eisencode",
-  name: "eisencode",
+  id: "eisen",
+,
   methods: [{ id: "oauth", type: "oauth" }],
   connections: [{ type: "credential", id: "cred_console", label: "Acme", method: "oauth" }],
 }

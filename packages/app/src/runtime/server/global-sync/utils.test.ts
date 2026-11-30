@@ -101,14 +101,14 @@ describe("normalizeProviderList", () => {
     ["disabled-only none variant", [{ id: "none" }], undefined, false],
   ] as const)("derives reasoning capability from %s", (_, variants, compatibility, expected) => {
     const providers: ProviderListOutput["data"] = [
-      { id: "eisencode", name: "eisencode", activation: "auto", package: "@eisencode/ai/providers/openai-compatible" },
+      { id: "eisen", name: "eisencode", activation: "auto", package: "@eisencode/ai/providers/openai-compatible" },
     ]
 
     const models: ModelListOutput["data"] = [
       {
         id: "model",
         modelID: "model",
-        providerID: "eisencode",
+        providerID: "eisen",
         name: "Model",
         compatibility,
         capabilities: { tools: true, input: ["text"], output: ["text"] },

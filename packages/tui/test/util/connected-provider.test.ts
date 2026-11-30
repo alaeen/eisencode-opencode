@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import { hasConnectedProvider } from "../../src/util/connected-provider"
 
-const eisencode = { providerID: "eisencode", status: "active" } as const
+const eisencode = { providerID: "eisen", status: "active" } as const
 const ollama = { providerID: "ollama", status: "active" } as const
-const providers = [{ id: "eisencode" }, { id: "ollama" }]
+const providers = [{ id: "eisen" }, { id: "ollama" }]
 
 describe("hasConnectedProvider", () => {
   test.each<[string, Parameters<typeof hasConnectedProvider>[0], boolean]>([
@@ -50,7 +50,7 @@ describe("hasConnectedProvider", () => {
     ],
     [
       "models of a provider that is not listed",
-      { integrations: [], providers: [{ id: "eisencode" }], models: [ollama] },
+      { integrations: [], providers: [{ id: "eisen" }], models: [ollama] },
       false,
     ],
   ])("%s", (_, input, expected) => {

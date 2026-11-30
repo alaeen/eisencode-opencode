@@ -27,7 +27,7 @@ describe("sortModelOptions", () => {
   test.each(["browse", "search", "provider"])("orders %s results free-first, keeping the given order", (mode) => {
     const options = [
       { providerID: "anthropic", title: "Claude Haiku 4.5" },
-      { providerID: "eisencode", title: "Claude Haiku 3" },
+      { providerID: "eisen", title: "Claude Haiku 3" },
       { providerID: "anthropic", title: "Claude Haiku Free", free: true },
     ].map((item) => ({ ...item, providerID: mode === "provider" ? "anthropic" : item.providerID }))
     const matches = mode === "search" ? go("haik", options, { key: "title" }).map((item) => item.obj) : options
@@ -40,7 +40,7 @@ describe("sortModelOptions", () => {
   test("orders Eisencode Go before Zen and other providers", () => {
     const sorted = sortModelOptions([
       { providerID: "openai", providerName: "OpenAI", title: "GPT 5" },
-      { providerID: "eisencode", providerName: "Eisencode Zen", title: "Claude Sonnet 4" },
+      { providerID: "eisen", providerName: "Eisencode Zen", title: "Claude Sonnet 4" },
       { providerID: "anthropic", providerName: "Anthropic", title: "Claude Opus 4" },
       { providerID: "eisencode-go", providerName: "Eisencode Go", title: "Kimi K3" },
     ])
@@ -52,7 +52,7 @@ describe("sortModelOptions", () => {
     const sorted = sortModelOptions(
       [
         { providerID: "eisencode-go", title: "Go model" },
-        { providerID: "eisencode", title: "Free Zen model", free: true },
+        { providerID: "eisen", title: "Free Zen model", free: true },
         { providerID: "anthropic", title: "Anthropic model" },
       ],
       false,
@@ -91,8 +91,8 @@ describe("sortModelOptions", () => {
       "Nemotron 3.5 Super VL Free",
     ]
     const options = serverOrder.map((title, index) => ({
-      value: { providerID: "eisencode", modelID: title.toLowerCase().replaceAll(" ", "-") },
-      providerID: "eisencode",
+      value: { providerID: "eisen", modelID: title.toLowerCase().replaceAll(" ", "-") },
+      providerID: "eisen",
       providerName: "Eisencode Zen",
       releaseDate: index === 0 ? 1000 : 5000 - index,
       title,

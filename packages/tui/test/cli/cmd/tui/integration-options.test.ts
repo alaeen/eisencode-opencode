@@ -21,7 +21,7 @@ describe("integrationOptions", () => {
         integration({ id: "openai", name: "OpenAI" }),
         integration({ id: "custom-z", name: "Zebra" }),
         integration({ id: "anthropic", name: "Anthropic" }),
-        integration({ id: "eisencode", name: "Eisencode Zen" }),
+        integration({ id: "eisen", name: "Eisencode Zen" }),
         integration({
           id: "eisencode-go",
           name: "Eisencode Go",
@@ -34,7 +34,7 @@ describe("integrationOptions", () => {
   test("hides Eisencode Go until a Go key is saved", () => {
     expect(
       integrationOptions([
-        integration({ id: "eisencode", name: "Eisencode Zen" }),
+        integration({ id: "eisen", name: "Eisencode Zen" }),
         integration({
           id: "eisencode-go",
           name: "Eisencode Go",

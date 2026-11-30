@@ -23,8 +23,8 @@ const info = (...budgets: UsageLimitsBudget[]): UsageLimitsInfo => ({
   budgets,
 })
 
-const opus = { providerID: "eisencode", modelID: "claude-opus-5", name: "Claude Opus 5" }
-const sonnet = { providerID: "eisencode", modelID: "claude-sonnet-5", name: "Claude Sonnet 5" }
+const opus = { providerID: "eisen", modelID: "claude-opus-5", name: "Claude Opus 5" }
+const sonnet = { providerID: "eisen", modelID: "claude-sonnet-5", name: "Claude Sonnet 5" }
 const served = (id: string, provider = "eisencode") => ({ id, provider: { id: provider, integrationID: "eisen" } })
 
 describe("modelUsage", () => {

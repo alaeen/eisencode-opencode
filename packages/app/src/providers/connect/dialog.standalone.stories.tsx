@@ -98,7 +98,7 @@ export const ConsoleRemote = { render: renderConnection("eisencode", { servers: 
 // Console with only its browser sign-in, so the story starts on the device code.
 const consoleAccountOnly: IntegrationInfo[] = [
   {
-    id: "eisencode",
+    id: "eisen",
     name: "Eisencode Console",
     methods: [{ type: "oauth", id: "console", label: "Eisencode Console account" }],
     connections: [],

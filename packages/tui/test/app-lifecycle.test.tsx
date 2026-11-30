@@ -1837,10 +1837,10 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "eisencode" }
+  const model = { id: "big-pickle", providerID: "eisen" }
   const freeModel = {
     id: "big-pickle",
-    providerID: "eisencode",
+    providerID: "eisen",
     name: "Big Pickle",
     status: "active",
     cost: [{ input: 0, output: 0, cache: { read: 0, write: 0 } }],
@@ -1890,7 +1890,7 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
         return json({
           location,
           data: [
-            { id: "eisencode", name: "Eisencode Zen" },
+            { id: "eisen", name: "Eisencode Zen" },
             ...(authorized ? [{ id: "eisencode-go", integrationID: "eisen", name: "Eisencode Go" }] : []),
           ],
         })
@@ -1904,7 +1904,7 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
           location,
           data: [
             {
-              id: "eisencode",
+              id: "eisen",
               name: "Eisencode Console",
               methods: [
                 {
@@ -2137,10 +2137,10 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "eisencode" }
+  const model = { id: "big-pickle", providerID: "eisen" }
   const freeModel = {
     id: "big-pickle",
-    providerID: "eisencode",
+    providerID: "eisen",
     name: "Big Pickle",
     status: "active",
     cost: [{ input: 0, output: 0, cache: { read: 0, write: 0 } }],
@@ -2196,7 +2196,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
         return json({
           location,
           data: [
-            { id: "eisencode", name: "Eisencode Zen" },
+            { id: "eisen", name: "Eisencode Zen" },
             ...(goEntitled ? [{ id: "eisencode-go", integrationID: "eisen", name: "Eisencode Go" }] : []),
           ],
         })
@@ -2212,7 +2212,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           location,
           data: [
             {
-              id: "eisencode",
+              id: "eisen",
               name: "Eisencode Console",
               methods: [
                 { id: "device", type: "oauth", label: "Eisencode Console account" },
@@ -2558,7 +2558,7 @@ test("free usage limit claims suppression atomically across two TUI instances an
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "eisencode" }
+  const model = { id: "big-pickle", providerID: "eisen" }
   const error = {
     type: "provider.free-limit",
     message: "Free usage limit reached.",
@@ -2750,7 +2750,7 @@ test("free usage limit modal manages animation FPS and adapts to 44x24 and 60x12
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "eisencode" }
+  const model = { id: "big-pickle", providerID: "eisen" }
   const error = {
     type: "provider.free-limit",
     message: "Free usage limit reached.",

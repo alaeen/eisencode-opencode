@@ -204,8 +204,8 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
     provider: () => ({
       all: [
         {
-          id: "eisencode",
-          name: "eisencode",
+          id: "eisen",
+,
           models: {
             "big-pickle": {
               id: "big-pickle",
@@ -238,8 +238,8 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
     }),
     integrations: () => [
       {
-        id: "eisencode",
-        name: "eisencode",
+        id: "eisen",
+,
         methods: [
           { id: "device", type: "oauth", label: "Eisencode account" },
           { type: "key", label: "API key (service account)" },
@@ -395,8 +395,8 @@ for (const action of ["tray", "picker"] as const) {
       provider: () => ({
         all: [
           {
-            id: "eisencode",
-            name: "eisencode",
+            id: "eisen",
+,
             models: {
               "big-pickle": {
                 id: "big-pickle",

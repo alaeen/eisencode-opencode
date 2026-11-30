@@ -16,7 +16,7 @@ type Item = { readonly id: string }
 
 const openai = { id: "openai" }
 
-const eisencode = { id: "eisencode" }
+const eisencode = { id: "eisen" }
 
 const consoleGoogle = { id: "console-google" }
 
@@ -150,7 +150,7 @@ test("reconnecting the Console clears its providers only", () => {
     disconnectConsole,
     { type: "disconnect.succeeded", attempt: 1 },
     disconnectOpenAI,
-    { type: "provider.reconnected", providerID: "eisencode" },
+    { type: "provider.reconnected", providerID: "eisen" },
   ])
 
   expect(connectedProviders(result.state, [eisencode, consoleGoogle, openai])).toEqual([eisencode, consoleGoogle])

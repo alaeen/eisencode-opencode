@@ -389,8 +389,8 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
     provider: {
       all: [
         {
-          id: "eisencode",
-          name: "eisencode",
+          id: "eisen",
+,
           models: Object.fromEntries(
             ["a", "b", "c"].map((id) => [
               `mobile-${id}`,

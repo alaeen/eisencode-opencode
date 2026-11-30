@@ -114,7 +114,7 @@ export const STORY_PROJECTS = [
 
 const defaultProviders = [
   { id: "eisencode-go", name: "Eisencode Go", package: "eisencode-go", activation: "enabled" },
-  { id: "eisencode", name: "Eisencode Zen", package: "eisencode", activation: "enabled" },
+  { id: "eisen", name: "Eisencode Zen", package: "eisencode", activation: "enabled" },
   { id: "anthropic", name: "Anthropic", package: "anthropic", activation: "enabled" },
 ]
 
@@ -173,14 +173,14 @@ const defaultModels = [
   }),
   modelRecord({
     id: "big-pickle",
-    providerID: "eisencode",
+    providerID: "eisen",
     name: "Big Pickle",
     inputCost: 0,
     outputCost: 0,
   }),
   modelRecord({
     id: "claude-opus-5-5",
-    providerID: "eisencode",
+    providerID: "eisen",
     name: "Claude Opus 5.5",
     inputCost: 5,
     outputCost: 25,
@@ -188,7 +188,7 @@ const defaultModels = [
   }),
   modelRecord({
     id: "gpt-5-6",
-    providerID: "eisencode",
+    providerID: "eisen",
     name: "GPT-5.6",
     inputCost: 2.5,
     outputCost: 10,
@@ -219,7 +219,7 @@ const fixtureIntegrations = [
     ],
   },
   {
-    id: "eisencode",
+    id: "eisen",
     name: "Eisencode Console",
     methods: [
       { type: "oauth", id: "console", label: "Eisencode Console account" },

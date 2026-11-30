@@ -34,8 +34,8 @@ test("groups free models apart from their paid twin", () => {
   const paid = { ...model("eisencode", "x", "2026-01-01", "x"), cost: { input: 1 } }
 
   expect(latestModels([free, paid])).toEqual([
-    { providerID: "eisencode", modelID: "x-free" },
-    { providerID: "eisencode", modelID: "x" },
+    { providerID: "eisen", modelID: "x-free" },
+    { providerID: "eisen", modelID: "x" },
   ])
 })
 

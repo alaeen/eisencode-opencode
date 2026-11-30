@@ -561,7 +561,7 @@ test("confirming a model closes once and keeps the outcome through disposal", ()
     refreshing.state,
   )
 
-  const selection = { providerID: "eisencode", modelID: "small" }
+  const selection = { providerID: "eisen", modelID: "small" }
 
   const confirmed = replay([{ type: "model.confirmed", selection }], models.state)
   expect(confirmed.effects).toEqual([{ type: "dialog.close" }, { type: "model.apply", selection }])

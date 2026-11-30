@@ -9,7 +9,7 @@ test("lists models of a provider declared only in config", async () => {
     models: [
       {
         ...model("free"),
-        providerID: "eisencode",
+        providerID: "eisen",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -33,7 +33,7 @@ test("lists models of a provider declared only in config", async () => {
           location: { directory },
           data: [
             {
-              id: "eisencode",
+              id: "eisen",
               name: "eisencode",
               activation: "auto",
               package: "eisencode",
@@ -61,7 +61,7 @@ test("opens the free models list without a connection or a configured provider",
     models: [
       {
         ...model("free"),
-        providerID: "eisencode",
+        providerID: "eisen",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -72,7 +72,7 @@ test("opens the free models list without a connection or a configured provider",
           location: { directory },
           data: [
             {
-              id: "eisencode",
+              id: "eisen",
               name: "eisencode",
               activation: "auto",
               package: "eisencode",
@@ -90,7 +90,7 @@ test("lists every provider of the integration just connected", async () => {
   await using setup = await renderLocal({
     config: { experimental: { "new-designs": true } },
     models: [
-      { ...model("zen"), providerID: "eisencode", name: "Zen Model" },
+      { ...model("zen"), providerID: "eisen", name: "Zen Model" },
       { ...model("go"), providerID: "eisencode-go", name: "Go Model" },
       { ...model("local"), providerID: "ollama", name: "Local Model" },
     ],
@@ -100,7 +100,7 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "eisencode",
+              id: "eisen",
               name: "eisencode",
               methods: [{ type: "oauth", label: "Eisencode account" }],
               connections: [{ type: "credential", id: "cred_1", label: "Personal", active: true }],
@@ -112,7 +112,7 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "eisencode",
+              id: "eisen",
               name: "Personal / Eisencode",
               integrationID: "eisen",
               activation: "enabled",
