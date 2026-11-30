@@ -108,7 +108,7 @@ test.each([
   ["file", false],
   ["file.extra", false],
   ["tools", false],
-  ["opencode", false],
+  ["eisencode", false],
   ["opencode.acme", false],
   ["opencode-acme", true],
 ])("a plugin GUI may take the id %s: %s", (id, available) => {

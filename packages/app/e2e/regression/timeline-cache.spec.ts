@@ -112,7 +112,7 @@ test("reloads a transcript only after inline file links have their final styling
           id: "answer_cold_paths",
           type: "assistant",
           agent: "build",
-          model: { id: "test", providerID: "opencode" },
+          model: { id: "test", providerID: "eisencode" },
           time: { created: 2, completed: 3 },
           content: [
             {
@@ -193,7 +193,7 @@ test("keeps verified inline paths across a workspace tab switch", async ({ page 
           id: `answer_${id}`,
           type: "assistant",
           agent: "build",
-          model: { id: "test", providerID: "opencode" },
+          model: { id: "test", providerID: "eisencode" },
           time: { created: 2, completed: 3 },
           content: [{ type: "text", text: "Inspect `src/file.ts`." }],
         },
@@ -385,7 +385,7 @@ test("keeps the old workspace's shell on its own Location while destination hist
                   id: "msg_workspace_shell",
                   type: "assistant",
                   agent: "build",
-                  model: { id: "claude-opus-4-6", providerID: "opencode" },
+                  model: { id: "claude-opus-4-6", providerID: "eisencode" },
                   time: { created: 2 },
                   content: [
                     {
@@ -515,7 +515,7 @@ for (const grouped of [true, false]) {
             id: `msg_assistant_${id}`,
             type: "assistant",
             agent: "build",
-            model: { id: "claude-opus-4-6", providerID: "opencode" },
+            model: { id: "claude-opus-4-6", providerID: "eisencode" },
             time: { created: 2, completed: 3 },
             content: [
               {

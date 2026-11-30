@@ -6,7 +6,7 @@ import { rankSettings } from "./search-results"
 
 const strings = new Map(Object.entries({ ...dict, ...en }))
 
-const project = { id: "proj_opencode", name: "OpenCode", worktree: "/projects/opencode" }
+const project = { id: "proj_opencode", name: "eisencode", worktree: "/projects/opencode" }
 
 const servers: SettingsSearchServer[] = [
   { key: "local", name: "Local server", connected: true, projects: [project] },
@@ -93,7 +93,7 @@ describe("settings search index", () => {
   test("retains project avatars and excludes color when a custom icon owns its appearance", () => {
     const withIcon = { ...project, icon: { color: "orange", override: "data:image/png;base64,example" } }
     const items = index({ servers: [{ ...servers[0], projects: [withIcon] }] })
-    expect(rankSettings("opencode", items)[0].projectInfo).toEqual(withIcon)
+    expect(rankSettings("eisencode", items)[0].projectInfo).toEqual(withIcon)
     expect(rankSettings("opencode color", items)).toEqual([])
   })
 })
@@ -126,7 +126,7 @@ describe("settings search ranking", () => {
         .filter((item) => item.project)
         .map((item) => item.entity),
     ).toEqual([true])
-    expect(rankSettings("opencode", index()).map((item) => item.entity)).toEqual([true])
+    expect(rankSettings("eisencode", index()).map((item) => item.entity)).toEqual([true])
   })
 
   test("normalizes whitespace, case, and Unicode in qualified names", () => {

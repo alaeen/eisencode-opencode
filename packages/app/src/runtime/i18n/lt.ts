@@ -1,7 +1,7 @@
 import { DESKTOP_NATIVE_KEYS } from "./desktop-native"
 
 const desktop = [
-  "OpenCode",
+  "eisencode",
   "Failas",
   "Taisa",
   "Rodymas",
@@ -141,8 +141,8 @@ export const dict = {
   "dialog.provider.empty": "Teikėjų nerasta",
   "dialog.provider.group.popular": "Populiarus",
   "dialog.provider.tag.recommended": "Rekomenduojama",
-  "dialog.provider.opencode.note": "Kuruojami modeliai, įskaitant Claude, GPT, Gemini ir kt.",
-  "dialog.provider.opencode.tagline": "Patikimi optimizuoti modeliai",
+  "dialog.provider.eisen.note": "Kuruojami modeliai, įskaitant Claude, GPT, Gemini ir kt.",
+  "dialog.provider.eisen.tagline": "Patikimi optimizuoti modeliai",
   "dialog.provider.opencodeGo.tagline": "Mažos kainos abonementas visiems",
   "dialog.provider.copilot.note": "AI modeliai, skirti kodavimo pagalbai per GitHub Copilot",
   "dialog.provider.openai.note": "GPT modeliai, skirti greitoms, bendroms AI užduotims atlikti",
@@ -686,7 +686,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} kitų",
   "settings.about.firstPublished": "Pirmą kartą išleista Misūrio valstijoje, JAV",
   "settings.about.firstIllustrated": "Pirmą kartą iliustruotas Londone, Anglijoje",
-  "settings.about.website": "www.opencode.ai",
+  "settings.about.website": "www.eisencode.waivy.dev",
   "settings.about.description": "OpenCode, atvirojo kodo kodavimo agentas",
   "settings.about.trademark": "OpenCode yra registruotasis Anomaly Innovations, Inc. prekės ženklas.",
   "settings.about.typeset": "Rinkinys „Inter“ ir „IBM Plex Mono“.",
@@ -943,8 +943,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Prijungti",
   "provider.connect.breadcrumb.label": "Prijungimo žingsniai",
   "provider.connect.methods.description": "Pasirinkite, kaip prijungti {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "Bandyti dar kartą",
   "provider.connect.console.serviceKeyDescription":
     "Prisijunkite naudodami paslaugos paskyros API raktą iš OpenCode Console.",

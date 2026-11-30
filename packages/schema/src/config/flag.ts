@@ -22,8 +22,8 @@ export const registry = {
     "Give sessions in the home folder a persistent memory/, docs/ and scripts/ workspace the agent can use freely, tidied by a daily maintenance session that reads the day's home-folder conversations.",
   project_overlay:
     "Load a personal config dir for each project from ~/.config/opencode/project/<project-id>/, read like an extra .opencode dir that ranks above the repo's own, and let home memory keep the skills it builds for the user there.",
-  opencode_api:
-    'Let Code Mode scripts call the OpenCode HTTP API with fetch("opencode:///api/..."), in-process and already signed in, with no permission checks. Only in local and dev builds, and off there until you opt in with EISENCODE_FLAGS=opencode_api or experimental.opencode_api: true.',
+  eisencode_api:
+    'Let Code Mode scripts call the OpenCode HTTP API with fetch("eisencode:///api/..."), in-process and already signed in, with no permission checks. Only in local and dev builds, and off there until you opt in with EISENCODE_FLAGS=eisencode_api or experimental.eisencode_api: true.',
   mcp_skills:
     "Load skills from MCP servers that offer them (the io.modelcontextprotocol/skills extension), named <server>:<skill>. A server that offers skills no longer has its instructions included.",
   compaction_jobs:
@@ -33,7 +33,7 @@ export const registry = {
 } as const satisfies Record<string, string>
 export type Key = keyof typeof registry
 
-export const optInOnly: ReadonlySet<Key> = new Set(["todo", "opencode_api"])
+export const optInOnly: ReadonlySet<Key> = new Set(["todo", "eisencode_api"])
 
 /** Flags that stay off outside local and dev builds, whatever `EISENCODE_FLAGS` or config say. */
-export const localOnly: ReadonlySet<Key> = new Set(["opencode_api"])
+export const localOnly: ReadonlySet<Key> = new Set(["eisencode_api"])

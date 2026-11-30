@@ -16,7 +16,7 @@ import { LocationProvider } from "@/workspaces/location"
 
 const STORY_SERVER_URL = "http://localhost:0"
 
-const STORY_UNAUTHORIZED_URL = "http://locked.opencode.local:4096"
+const STORY_UNAUTHORIZED_URL = "http://locked.eisencode.local:4096"
 
 const STORY_HOME = "/Users/alex"
 
@@ -47,7 +47,7 @@ const directoryTree = {
     { name: "notes", type: "directory" },
   ],
   "/Users/alex/work": [
-    { name: "opencode", type: "directory" },
+    { name: "eisencode", type: "directory" },
     { name: "docs", type: "directory" },
     { name: "website", type: "directory" },
   ],
@@ -87,7 +87,7 @@ export const STORY_PROJECTS = [
     id: "prj_opencode",
     worktree: STORY_DIRECTORY,
     canonical: STORY_DIRECTORY,
-    name: "opencode",
+    name: "eisencode",
     vcs: "git" as const,
     sandboxes: ["/Users/alex/work/opencode-dialogs"],
     time: { created: Date.UTC(2026, 8, 1), updated: Date.UTC(2026, 9, 28), active: Date.UTC(2026, 9, 28) },
@@ -114,7 +114,7 @@ export const STORY_PROJECTS = [
 
 const defaultProviders = [
   { id: "opencode-go", name: "OpenCode Go", package: "opencode-go", activation: "enabled" },
-  { id: "opencode", name: "OpenCode Zen", package: "opencode", activation: "enabled" },
+  { id: "eisencode", name: "OpenCode Zen", package: "eisencode", activation: "enabled" },
   { id: "anthropic", name: "Anthropic", package: "anthropic", activation: "enabled" },
 ]
 
@@ -173,14 +173,14 @@ const defaultModels = [
   }),
   modelRecord({
     id: "big-pickle",
-    providerID: "opencode",
+    providerID: "eisencode",
     name: "Big Pickle",
     inputCost: 0,
     outputCost: 0,
   }),
   modelRecord({
     id: "claude-opus-5-5",
-    providerID: "opencode",
+    providerID: "eisencode",
     name: "Claude Opus 5.5",
     inputCost: 5,
     outputCost: 25,
@@ -188,7 +188,7 @@ const defaultModels = [
   }),
   modelRecord({
     id: "gpt-5-6",
-    providerID: "opencode",
+    providerID: "eisencode",
     name: "GPT-5.6",
     inputCost: 2.5,
     outputCost: 10,
@@ -219,7 +219,7 @@ const fixtureIntegrations = [
     ],
   },
   {
-    id: "opencode",
+    id: "eisencode",
     name: "OpenCode Console",
     methods: [
       { type: "oauth", id: "console", label: "OpenCode Console account" },
@@ -657,7 +657,7 @@ export function createStoryFetch(overrides: IntegrationInfo[] = []): typeof fetc
             url:
               integrationID === "github-copilot" || integrationID === "xai"
                 ? "https://example.test/device?user_code=KBSC-TK37"
-                : integrationID === "opencode"
+                : integrationID === "eisencode"
                   ? "https://eisencode.waivy.dev/auth/device?user_code=WXYZ-2345"
                   : "https://eisencode.waivy.dev/auth/authorize",
             instructions: "",

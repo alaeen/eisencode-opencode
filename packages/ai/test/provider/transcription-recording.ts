@@ -13,7 +13,7 @@ export const audio = fixture("hello.mp3")
 /** "Did the release ship?" (`aura-2-thalia-en`), then "Yes, it shipped this morning." (`aura-2-orion-en`). */
 export const dialog = fixture("dialog.mp3")
 
-/** Providers disagree on "OpenCode" versus "Open Code" and on the final punctuation. */
+/** Providers disagree on "eisencode" versus "Open Code" and on the final punctuation. */
 export const TRANSCRIPT = /^hello,? from open ?code[.!]?$/i
 
 /**

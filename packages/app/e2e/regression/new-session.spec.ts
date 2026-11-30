@@ -1304,7 +1304,7 @@ test("the location dialog separates added projects from server projects and tags
   const local = entry("proj_opencode", "C:/work/opencode", 2)
 
   await openDraft(page, {
-    name: "opencode",
+    name: "eisencode",
     hostname: "hailmary",
     directory: local.worktree,
     project: { time: local.time },
@@ -1326,15 +1326,15 @@ test("the location dialog separates added projects from server projects and tags
   const leading = dialog.locator("[data-slot='text-input-v2-leading-icon']")
   const input = dialog.locator("[data-slot='text-input-v2-input']")
   // Only the projects added to this client open expanded; other ready-server projects remain discoverable.
-  await expect(names).toHaveText(["opencodeapollo", "opencode"])
+  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
   await expect(paths).toHaveText(["/home/dax/opencode", "C:/work/opencode"])
   const others = options.filter({ hasText: "Other projects" })
   await expect(others).toBeVisible()
   await expect(others.locator(".new-session-location-count")).toHaveText("2")
   await expect(dialog.locator(".command-palette-group-title")).toHaveCount(0)
   await expect(options.locator(".command-palette-title")).toHaveText([
-    "opencode",
-    "opencode",
+    "eisencode",
+    "eisencode",
     "Other projects",
     "Add project",
   ])
@@ -1376,7 +1376,7 @@ test("the location dialog separates added projects from server projects and tags
   expect(await leading.boundingBox()).toEqual(leadingBox)
   expect(await input.boundingBox()).toEqual(inputBox)
   await arrow.click()
-  await expect(names).toHaveText(["opencodeapollo", "opencode"])
+  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
   await expect(search).toBeFocused()
   await others.click()
   await expect(names).toHaveText(["console", "sstapollo"])
@@ -1385,21 +1385,21 @@ test("the location dialog separates added projects from server projects and tags
   await search.fill("")
   await expect(names).toHaveText(["console", "sstapollo"])
   await search.press("ArrowLeft")
-  await expect(names).toHaveText(["opencodeapollo", "opencode"])
+  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
   await search.press("ArrowRight")
   await expect(names).toHaveText(["console", "sstapollo"])
   await search.press("Backspace")
   await search.press("Enter")
   await expect(names).toHaveText(["console", "sstapollo"])
   await search.press("Escape")
-  await expect(names).toHaveText(["opencodeapollo", "opencode"])
+  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
 
   await search.fill("apollo")
   await expect(names).toHaveText(["opencodeapollo", "sstapollo"])
   await expect(dialog.locator(".command-palette-group-title")).toHaveText("Other projects")
 
   // The worktree step keeps the project's avatar and server tag in its main-checkout row.
-  await search.fill("opencode")
+  await search.fill("eisencode")
   await expect(paths).toHaveText(["/home/dax/opencode", "C:/work/opencode"])
   await expect(rows.nth(0)).toHaveAttribute("aria-selected", "true")
   await page.keyboard.press("ArrowRight")
@@ -1412,7 +1412,7 @@ test("the location dialog separates added projects from server projects and tags
   await search.fill("apollo-release")
   await expect(options).toHaveText([/opencode.*apollo-release.*\/home\/dax\/opencode/])
   await search.fill("")
-  await expect(options.locator(".command-palette-title")).toHaveText(["opencode", "New worktree", "opencode-beta"])
+  await expect(options.locator(".command-palette-title")).toHaveText(["eisencode", "New worktree", "opencode-beta"])
   await expect(dialog.getByRole("separator")).toHaveCount(1)
   await search.fill("opencode-beta")
   await expect(options).toHaveCount(1)
@@ -1430,12 +1430,12 @@ test("the location dialog separates added projects from server projects and tags
   await page.keyboard.press("Escape")
   await expect(heading).toBeVisible()
   await expect(search).toHaveValue("open")
-  await expect(options.locator(".command-palette-title")).toHaveText(["opencode", "New worktree", "opencode-beta"])
+  await expect(options.locator(".command-palette-title")).toHaveText(["eisencode", "New worktree", "opencode-beta"])
   await expect(options.nth(0)).toHaveAttribute("data-active")
   await search.fill("")
   await expect(options.nth(0)).toHaveAttribute("data-active")
   await page.keyboard.press("Backspace")
-  await expect(search).toHaveValue("opencode")
+  await expect(search).toHaveValue("eisencode")
   await expect(rows.nth(0)).toHaveAttribute("aria-selected", "true")
 
   // Adding a project picks one of the ready servers first, then browses that server.
@@ -1515,7 +1515,7 @@ for (const row of [
         {
           id: "ses_workspace_accent",
           title: "Workspace accent",
-          model: { id: "accent-model", providerID: "opencode" },
+          model: { id: "accent-model", providerID: "eisencode" },
         },
       ],
       pageMessages: () => ({

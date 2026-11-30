@@ -25,20 +25,20 @@ const REPORT_DESCRIPTION =
   "Use when the user wants to report an opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
 
 export const Plugin = define({
-  id: "opencode.skill",
+  id: "eisencode.skill",
   effect: Effect.fn(function* (ctx) {
     const reportContent = yield* reportContentWithDiagnostics(ctx.app)
-    const api = yield* Flag.enabled("opencode_api")
+    const api = yield* Flag.enabled("eisencode_api")
     const skills = yield* Skill.Service
     // Skill.Service rather than ctx.skill, whose editor can't add a skill's files.
     yield* skills.transform((editor) => {
       editor.add(
         Skill.Info.make({
-          id: Skill.ID.make("opencode"),
-          name: Skill.Name.make("OpenCode"),
+          id: Skill.ID.make("eisencode"),
+          name: Skill.Name.make("eisencode"),
           description: OpencodeDescription,
-          path: AbsolutePath.make("skill://opencode/SKILL.md"),
-          // With opencode:// fetch, its API section points there instead of the `opencode api` command.
+          path: AbsolutePath.make("skill://eisencode/SKILL.md"),
+          // With eisencode:// fetch, its API section points there instead of the `opencode api` command.
           content: api ? OpencodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`) : OpencodeContent,
         }),
         api ? apiFiles : undefined,

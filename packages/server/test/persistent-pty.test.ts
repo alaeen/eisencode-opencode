@@ -418,7 +418,7 @@ smoke(
         `/api/experimental/persistent-pty/${first.id}/connect-token`,
         undefined,
         {
-          "x-opencode-ticket": "1",
+          "x-eisencode-ticket": "1",
         },
       )
       if (!isRecord(ticket.data) || typeof ticket.data.ticket !== "string") throw new Error("Invalid connect ticket")
@@ -747,7 +747,7 @@ function attachAndExit(base: string, ptyID: string) {
     try: async () => {
       const response = await Effect.runPromise(
         request(base, "POST", `/api/experimental/persistent-pty/${ptyID}/connect-token`, undefined, {
-          "x-opencode-ticket": "1",
+          "x-eisencode-ticket": "1",
         }),
       )
       if (!isRecord(response.data) || typeof response.data.ticket !== "string")
@@ -850,7 +850,7 @@ async function openTerminalSocket(
 ) {
   const response = await Effect.runPromise(
     request(base, "POST", `/api/experimental/persistent-pty/${ptyID}/connect-token`, undefined, {
-      "x-opencode-ticket": "1",
+      "x-eisencode-ticket": "1",
     }),
   )
   if (!isRecord(response.data) || typeof response.data.ticket !== "string")

@@ -34,7 +34,7 @@ const request = (get: UsageLimits.Interface["get"]) =>
         ],
       },
     )
-    const url = new URL("/api/experimental/usage/limits", "http://opencode.local")
+    const url = new URL("/api/experimental/usage/limits", "http://eisencode.local")
     url.searchParams.set("location[directory]", tmp.path)
     const response = yield* Effect.promise(() => handler(new Request(url)))
     return { status: response.status, body: yield* Effect.promise(() => response.json()) }
@@ -83,6 +83,6 @@ it.live("reports usage limits Console can't provide as unavailable", () =>
     )
 
     expect(result.status).toBe(503)
-    expect(result.body).toMatchObject({ message: "OpenCode Console budgets are unavailable", service: "opencode" })
+    expect(result.body).toMatchObject({ message: "OpenCode Console budgets are unavailable", service: "eisencode" })
   }),
 )

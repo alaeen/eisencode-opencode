@@ -2,7 +2,7 @@ import { Effect } from "effect"
 import { define } from "@eisencode/plugin/effect/plugin"
 
 export const NvidiaPlugin = define({
-  id: "opencode.provider.nvidia",
+  id: "eisencode.provider.nvidia",
   effect: Effect.fn(function* (ctx) {
     yield* ctx.provider.transform((evt) => {
       for (const item of evt.list()) {
@@ -12,8 +12,8 @@ export const NvidiaPlugin = define({
           provider.headers = {
             ...provider.headers,
             "HTTP-Referer": "https://eisencode.waivy.dev/",
-            "X-Title": "opencode",
-            "X-BILLING-INVOKE-ORIGIN": provider.headers?.["X-BILLING-INVOKE-ORIGIN"] ?? "OpenCode",
+            "X-Title": "eisencode",
+            "X-BILLING-INVOKE-ORIGIN": provider.headers?.["X-BILLING-INVOKE-ORIGIN"] ?? "eisencode",
           }
         })
       }

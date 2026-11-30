@@ -352,7 +352,7 @@ export function createHostApis() {
           }
         : undefined,
     app: () => ({
-      name: "opencode",
+      name: "eisencode",
       version: platform.version ?? "",
       // SAFETY: the build sets VITE_EISENCODE_CHANNEL to one of the release channels, or leaves it unset locally.
       channel: (import.meta.env.VITE_EISENCODE_CHANNEL ?? "local") as App["channel"],

@@ -10,7 +10,7 @@ describe("normalizeBasePath", () => {
 
   test("has a leading slash and no trailing slash", () => {
     expect(normalizeBasePath("/opencode/")).toBe("/opencode")
-    expect(normalizeBasePath("opencode")).toBe("/opencode")
+    expect(normalizeBasePath("eisencode")).toBe("/opencode")
     expect(normalizeBasePath("//a/b//")).toBe("/a/b")
   })
 })

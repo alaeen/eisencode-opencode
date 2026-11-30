@@ -629,7 +629,7 @@ const surfaces: Surface[] = [
           </ScrollView>
         ),
       },
-      ...(["Projects", "opencode"] as const).map(
+      ...(["Projects", "eisencode"] as const).map(
         (label): Case => ({
           name: `Side tabs: ${label === "Projects" ? "Projects heading" : "project row"} has only a background change`,
           failure: "Inconsistent",

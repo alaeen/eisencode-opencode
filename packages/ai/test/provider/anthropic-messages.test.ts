@@ -1090,7 +1090,7 @@ describe("Anthropic Messages route", () => {
       const codingPrepared = yield* compileUnsignedReasoning(coding.model({ id: "k3" }))
       const moonshotPrepared = yield* compileUnsignedReasoning(moonshot)
       const qwenPrepared = yield* compileUnsignedReasoning(
-        coding.with({ provider: "opencode" }).model({ id: "qwen3.8-flash" }),
+        coding.with({ provider: "eisencode" }).model({ id: "qwen3.8-flash" }),
       )
       const minimaxPrepared = yield* compileUnsignedReasoning(
         coding.with({ provider: "opencode-go" }).model({ id: "minimax-m3" }),

@@ -26,7 +26,7 @@ const server = Effect.fnUntraced(function* (root: string) {
     Effect.promise(() =>
       handler(
         new Request(
-          `http://opencode.local/api/debug/heap-dump${directory === undefined ? "" : `?directory=${encodeURIComponent(directory)}`}`,
+          `http://eisencode.local/api/debug/heap-dump${directory === undefined ? "" : `?directory=${encodeURIComponent(directory)}`}`,
           {
             method: "POST",
             headers,

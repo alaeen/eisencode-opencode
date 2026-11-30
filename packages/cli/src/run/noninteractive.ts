@@ -126,7 +126,7 @@ export async function runNonInteractivePrompt(input: Input) {
         { sessionID: form.sessionID, formID: form.id, ...(question ? { message: QUESTION_CANCELLED_FEEDBACK } : {}) },
         // A global form is found through its location.
         ...(form.sessionID === "global"
-          ? [{ headers: { "x-opencode-directory": encodeURIComponent(input.location.directory) } }]
+          ? [{ headers: { "x-eisencode-directory": encodeURIComponent(input.location.directory) } }]
           : []),
       )
       .catch((error) => {

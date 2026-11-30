@@ -1292,9 +1292,9 @@ describe("HttpApiCodegen.generate", () => {
       },
     })
 
-    await client.session.configure({ payload: { type: "local", command: ["opencode"] } })
+    await client.session.configure({ payload: { type: "local", command: ["eisencode"] } })
 
-    expect(await request?.json()).toEqual({ type: "local", command: ["opencode"] })
+    expect(await request?.json()).toEqual({ type: "local", command: ["eisencode"] })
   })
 
   test("serializes explicit null query values", async () => {

@@ -39,7 +39,7 @@ test("encodes provider-neutral partial tool input as OpenAI deltas", async () =>
       Stream.make(
         { type: "toolInputStart", index: 0, id: "call_lookup", name: "lookup" },
         { type: "toolInputDelta", index: 0, text: '{"query":' },
-        { type: "toolInputDelta", index: 0, text: '"OpenCode"}' },
+        { type: "toolInputDelta", index: 0, text: '"eisencode"}' },
         { type: "finish", reason: "tool-calls" },
       ),
   }

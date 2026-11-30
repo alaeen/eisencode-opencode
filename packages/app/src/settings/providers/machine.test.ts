@@ -16,7 +16,7 @@ type Item = { readonly id: string }
 
 const openai = { id: "openai" }
 
-const opencode = { id: "opencode" }
+const opencode = { id: "eisencode" }
 
 const consoleGoogle = { id: "console-google" }
 
@@ -29,9 +29,9 @@ const disconnectOpenAI: SettingsProvidersEvent<Item> = {
 
 const disconnectConsole: SettingsProvidersEvent<Item> = {
   type: "disconnect.requested",
-  providerIDs: ["opencode", "console-google"],
-  integrationID: "opencode",
-  providerName: "OpenCode",
+  providerIDs: ["eisencode", "console-google"],
+  integrationID: "eisencode",
+  providerName: "eisencode",
 }
 
 const work: ProviderAccount = { type: "credential", id: "cred_work", label: "Work", method: "oauth" }
@@ -45,8 +45,8 @@ const transient = [openai]
 
 const activate = (catalog: readonly Item[], account = personal): SettingsProvidersEvent<Item> => ({
   type: "account.activate.requested",
-  integrationID: "opencode",
-  providerName: "OpenCode",
+  integrationID: "eisencode",
+  providerName: "eisencode",
   account,
   activeCredentialID: work.id,
   catalog,
@@ -54,8 +54,8 @@ const activate = (catalog: readonly Item[], account = personal): SettingsProvide
 
 const remove = (catalog: readonly Item[]): SettingsProvidersEvent<Item> => ({
   type: "account.remove.requested",
-  integrationID: "opencode",
-  providerName: "OpenCode",
+  integrationID: "eisencode",
+  providerName: "eisencode",
   account: work,
   final: false,
   catalog,
@@ -102,7 +102,7 @@ test("a failed request restores every Console provider with one toast", () => {
 
   expect(connectedProviders(result.state, [opencode, consoleGoogle])).toEqual([opencode, consoleGoogle])
   expect(result.effects.filter((effect) => effect.type === "toast.failed")).toEqual([
-    { type: "toast.failed", providerName: "OpenCode", reason: { kind: "request", error } },
+    { type: "toast.failed", providerName: "eisencode", reason: { kind: "request", error } },
   ])
 })
 
@@ -150,7 +150,7 @@ test("reconnecting the Console clears its providers only", () => {
     disconnectConsole,
     { type: "disconnect.succeeded", attempt: 1 },
     disconnectOpenAI,
-    { type: "provider.reconnected", providerID: "opencode" },
+    { type: "provider.reconnected", providerID: "eisencode" },
   ])
 
   expect(connectedProviders(result.state, [opencode, consoleGoogle, openai])).toEqual([opencode, consoleGoogle])
@@ -177,8 +177,8 @@ test("the dialog's late catalog refresh does not unfreeze the list while an acco
     {
       type: "account.activate.run",
       attempt: 2,
-      integrationID: "opencode",
-      providerName: "OpenCode",
+      integrationID: "eisencode",
+      providerName: "eisencode",
       account: personal,
     },
   ])
@@ -244,8 +244,8 @@ test("an account action closes a rename and blocks renames and other account act
     {
       type: "account.remove.run",
       attempt: 2,
-      integrationID: "opencode",
-      providerName: "OpenCode",
+      integrationID: "eisencode",
+      providerName: "eisencode",
       account: work,
       final: false,
     },

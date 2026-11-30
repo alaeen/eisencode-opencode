@@ -16,8 +16,8 @@ export function consoleGateway(slug: string, options: { workspace?: string; prot
 
 // The OpenCode Console integration with a saved sign-in.
 export const consoleSignIn = {
-  id: "opencode",
-  name: "OpenCode",
+  id: "eisencode",
+  name: "eisencode",
   methods: [{ id: "oauth", type: "oauth" }],
   connections: [{ type: "credential", id: "cred_console", label: "Acme", method: "oauth" }],
 }

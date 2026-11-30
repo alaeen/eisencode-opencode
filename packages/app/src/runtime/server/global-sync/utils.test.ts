@@ -101,14 +101,14 @@ describe("normalizeProviderList", () => {
     ["disabled-only none variant", [{ id: "none" }], undefined, false],
   ] as const)("derives reasoning capability from %s", (_, variants, compatibility, expected) => {
     const providers: ProviderListOutput["data"] = [
-      { id: "opencode", name: "OpenCode", activation: "auto", package: "@eisencode/ai/providers/openai-compatible" },
+      { id: "eisencode", name: "eisencode", activation: "auto", package: "@eisencode/ai/providers/openai-compatible" },
     ]
 
     const models: ModelListOutput["data"] = [
       {
         id: "model",
         modelID: "model",
-        providerID: "opencode",
+        providerID: "eisencode",
         name: "Model",
         compatibility,
         capabilities: { tools: true, input: ["text"], output: ["text"] },
@@ -123,7 +123,7 @@ describe("normalizeProviderList", () => {
 
     const result = normalizeProviderList(providers, models)
 
-    expect(result.all.get("opencode")?.models.model?.capabilities.reasoning).toBe(expected)
+    expect(result.all.get("eisencode")?.models.model?.capabilities.reasoning).toBe(expected)
   })
 })
 

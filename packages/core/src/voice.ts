@@ -164,7 +164,7 @@ export const node = makeLocationNode({
 })
 
 /** OpenCode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
-const openCodeLive = { provider: "opencode", baseURL: "https://eisencode.waivy.dev/inference/openai/v1" } as const
+const openCodeLive = { provider: "eisencode", baseURL: "https://eisencode.waivy.dev/inference/openai/v1" } as const
 
 /**
  * What a credential starts a session with: a provider's API key on its own API, or an OpenCode Console API key or
@@ -178,7 +178,7 @@ const sessionAccess = (provider: string, credential: Credential.Value) => {
   return {
     apiKey: Redacted.make(credential.type === "oauth" ? credential.access : credential.key),
     baseURL: openCodeLive.baseURL,
-    ...(typeof orgID === "string" ? { headers: { "x-opencode-org-id": orgID } } : {}),
+    ...(typeof orgID === "string" ? { headers: { "x-eisencode-org-id": orgID } } : {}),
   }
 }
 

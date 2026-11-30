@@ -27,7 +27,7 @@ const environment = {
   XDG_DATA_HOME: path.join(home, ".local", "share"),
   XDG_CACHE_HOME: path.join(home, ".cache"),
   XDG_STATE_HOME: path.join(home, ".local", "state"),
-  EISENCODE_CONFIG_DIR: path.join(home, ".config", "opencode"),
+  EISENCODE_CONFIG_DIR: path.join(home, ".config", "eisencode"),
   EISENCODE_CONFIG: undefined,
   EISENCODE_CONFIG_CONTENT: undefined,
   TMPDIR: temporary,

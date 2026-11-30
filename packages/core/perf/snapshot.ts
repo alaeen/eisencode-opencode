@@ -351,7 +351,7 @@ if (import.meta.main) {
   await fs.mkdir(root, { recursive: true })
   for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["medium"]) {
     const started = performance.now()
-    const dir = name === "opencode" ? await cloneOpencode() : await generate(name)
+    const dir = name === "eisencode" ? await cloneOpencode() : await generate(name)
     console.log(`${name}: ${dir} (${((performance.now() - started) / 1000).toFixed(0)} s)`)
   }
 }
@@ -386,7 +386,7 @@ async function generate(name: string) {
 
 // This repository, cloned, with a realistic ignored dependency tree instead of a full install.
 async function cloneOpencode() {
-  const dir = path.join(root, "fixtures", "opencode")
+  const dir = path.join(root, "fixtures", "eisencode")
   if (await Bun.file(path.join(dir, ".bench-ready")).exists()) return dir
   await fs.rm(dir, { recursive: true, force: true })
   const source = (await $`git rev-parse --show-toplevel`.cwd(import.meta.dir).text()).trim()

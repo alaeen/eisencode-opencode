@@ -56,7 +56,7 @@ export async function createWithHost(
       embed,
     ),
   )
-  const client = OpenCode.make({ baseUrl: "http://opencode.local", fetch: host.fetch })
+  const client = OpenCode.make({ baseUrl: "http://eisencode.local", fetch: host.fetch })
   const register = async (plugin: Plugin.Plugin) => {
     const { PluginPromise } = await import("@eisencode/core/plugin/promise")
     return host.runtime.runPromise(host.plugins.register(PluginPromise.fromPromise(plugin)))

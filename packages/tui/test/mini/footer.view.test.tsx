@@ -111,8 +111,8 @@ function model(input: {
 
 function provider() {
   return {
-    id: "opencode",
-    name: "opencode",
+    id: "eisencode",
+    name: "eisencode",
     models: {
       "gpt-5": model({ id: "gpt-5", name: "GPT-5", variants: { high: {}, minimal: {} } }),
       "gpt-free": model({ id: "gpt-free", name: "GPT Free", cost: 0 }),
@@ -568,7 +568,7 @@ test("direct footer leads with the active agent and default model", async () => 
 test("direct footer describes commands and context and shows the model provider", async () => {
   const app = await renderFooter({
     providers: [provider()],
-    currentModel: { providerID: "opencode", modelID: "gpt-5" },
+    currentModel: { providerID: "eisencode", modelID: "gpt-5" },
     state: { first: true },
   })
   try {
@@ -585,7 +585,7 @@ test.each([56, 160])("exit confirmation replaces routine footer details at %i co
     width,
     currentAgent: "Build",
     providers: [provider()],
-    currentModel: { providerID: "opencode", modelID: "gpt-5" },
+    currentModel: { providerID: "eisencode", modelID: "gpt-5" },
     currentVariant: "high",
     state: { usage: { tokens: 12000, percent: 10 } },
     queuedPrompts: [{ messageID: "queued", prompt: { text: "later", parts: [] }, delivery: "queue" }],
@@ -599,7 +599,7 @@ test.each([56, 160])("exit confirmation replaces routine footer details at %i co
     await app.renderOnce()
     const frame = app.captureCharFrame()
     expect(frame).toContain("Press ctrl+c again to exit")
-    for (const text of ["Build", "GPT-5", "opencode", "high", "12.0K", "queued", "menu"])
+    for (const text of ["Build", "GPT-5", "eisencode", "high", "12.0K", "queued", "menu"])
       expect(frame).not.toContain(text)
     app.setState((state) => ({ ...state, exit: 0 }))
     await app.renderOnce()
@@ -1784,7 +1784,7 @@ test("direct footer counts queued and steering work while running", async () => 
   const app = await renderFooter({
     width: 160,
     state: { phase: "running" },
-    currentModel: { providerID: "opencode", modelID: "a-model-name-long-enough-to-force-responsive-truncation" },
+    currentModel: { providerID: "eisencode", modelID: "a-model-name-long-enough-to-force-responsive-truncation" },
     subagents: {
       tabs: [subagent({ sessionID: "s-1", label: "Explore", description: "Inspect auth flow" })],
       details: {},
@@ -1845,7 +1845,7 @@ test.each([16, 20, 24, 32])("status takeovers retain complete instructions at %i
       mono,
       currentVariant: "high",
       providers: [provider()],
-      currentModel: { providerID: "opencode", modelID: "gpt-5" },
+      currentModel: { providerID: "eisencode", modelID: "gpt-5" },
       state: { exit: 1, usage: { tokens: 12000, percent: 10 } },
       queuedPrompts: [{ messageID: "queued", prompt: { text: "later", parts: [] }, delivery: "queue" }],
     })
@@ -1871,7 +1871,7 @@ test.each([16, 20, 24, 32])("status takeovers retain complete instructions at %i
           expect(text).toMatch(state.action ? /exit/ : /stop|interrupt/)
           expect(statusline.height).toBe(1)
         }
-        for (const value of ["Build", "GPT-5", "opencode", "high", "12.0K", "queued", "menu", "..."])
+        for (const value of ["Build", "GPT-5", "eisencode", "high", "12.0K", "queued", "menu", "..."])
           expect(text).not.toContain(value)
         expect(!!statusline.findDescendantById("mini-work-spinner")).toBe(state.phase === "running")
       }
@@ -1894,11 +1894,11 @@ test.each([
     width: 80,
     currentAgent: field === "agent" ? long : "Build",
     currentVariant: "high",
-    currentModel: { providerID: "opencode", modelID: "gpt-5" },
+    currentModel: { providerID: "eisencode", modelID: "gpt-5" },
     providers: [
       {
         ...provider(),
-        name: field === "provider" ? long : "opencode",
+        name: field === "provider" ? long : "eisencode",
         models: { "gpt-5": model({ id: "gpt-5", name: field === "model" ? long : "GPT-5" }) },
       },
     ],
@@ -2062,7 +2062,7 @@ test("identity and context precede the provider and a non-fitting provider block
   const app = await renderFooter({
     width: 56,
     providers: [{ ...provider(), name: "Long provider display name" }],
-    currentModel: { providerID: "opencode", modelID: "gpt-5" },
+    currentModel: { providerID: "eisencode", modelID: "gpt-5" },
     currentVariant: "high",
     state: { usage: { tokens: 12000, percent: 10 } },
   })
@@ -2434,7 +2434,7 @@ test("direct model panel keeps native V2 light search and options readable on a 
     provider(),
     { id: "openai", name: "OpenAI", models: { "gpt-5": model({ id: "gpt-5", name: "GPT-5" }) } },
   ])
-  const [current] = createSignal<RunInput["model"]>({ providerID: "opencode", modelID: "gpt-5" })
+  const [current] = createSignal<RunInput["model"]>({ providerID: "eisencode", modelID: "gpt-5" })
 
   const app = await testRender(
     () => (
@@ -2461,7 +2461,7 @@ test("direct model panel keeps native V2 light search and options readable on a 
 
     expect(frame).toContain("Select model")
     expect(frame).toContain("Search")
-    expect(frame).toContain("opencode")
+    expect(frame).toContain("eisencode")
     expect(frame).toContain("GPT-5")
     expect(frame).toContain("current")
     expect(frame).toContain("GPT Free")
@@ -2485,7 +2485,7 @@ test("direct model panel keeps native V2 light search and options readable on a 
     const search = app.captureCharFrame()
 
     expect(search.match(/GPT-5/g)).toHaveLength(2)
-    expect(search).toContain("opencode")
+    expect(search).toContain("eisencode")
     expect(search).toContain("OpenAI")
     const spans = app.captureSpans().lines.flatMap((line) => line.spans)
     const query = spans.find((span) => span.text.includes("gpt-5"))!

@@ -42,7 +42,7 @@ export const IDInput = Schema.Struct({
 const RemoveOutput = Schema.Struct({ id: Automation.ID, removed: Schema.Boolean })
 
 export const Plugin = {
-  id: "opencode.tool.automation",
+  id: "eisencode.tool.automation",
   effect: Effect.fn("AutomationTools.Plugin")(function* (ctx: Context) {
     const config = yield* Config.Service
     const automations = yield* Automation.Service

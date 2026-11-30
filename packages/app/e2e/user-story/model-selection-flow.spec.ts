@@ -25,8 +25,8 @@ test("creates a session in a new project and selects its model", async ({ page }
     provider: () => ({
       all: [
         {
-          id: "opencode",
-          name: "OpenCode",
+          id: "eisencode",
+          name: "eisencode",
           models: {
             "free-model": {
               id: "free-model",
@@ -49,8 +49,8 @@ test("creates a session in a new project and selects its model", async ({ page }
           },
         },
       ],
-      connected: ["opencode", "opencode-go"],
-      default: { providerID: "opencode", modelID: "free-model" },
+      connected: ["eisencode", "opencode-go"],
+      default: { providerID: "eisencode", modelID: "free-model" },
     }),
     sessions: [],
     pageMessages: () => ({ items: [] }),
@@ -62,7 +62,7 @@ test("creates a session in a new project and selects its model", async ({ page }
       "opencode.global.dat:model",
       JSON.stringify({
         user: [
-          { providerID: "opencode", modelID: "free-model", visibility: "show" },
+          { providerID: "eisencode", modelID: "free-model", visibility: "show" },
           { providerID: "opencode-go", modelID: "go-model-1", visibility: "show" },
         ],
         recent: [{ providerID: "opencode-go", modelID: "go-model-1" }],
@@ -86,7 +86,7 @@ test("creates a session in a new project and selects its model", async ({ page }
 
   await picker
     .getByRole("navigation", { name: "Folder path", exact: true })
-    .getByRole("button", { name: "OpenCode", exact: true })
+    .getByRole("button", { name: "eisencode", exact: true })
     .click()
   expect(new URL((await listing).url()).searchParams.get("location[directory]")).toBe(directory)
   const directoryItem = picker.getByRole("treeitem", { name: "NewProject", exact: true })
@@ -122,7 +122,7 @@ test("restores each existing session's model and variant when switching tabs", a
   const sessions = ["A", "B"].map((name) => ({
     id: `ses_model_${name}`,
     title: `Model ${name}`,
-    model: { id: `model-${name}`, providerID: "opencode", variant: "balanced" },
+    model: { id: `model-${name}`, providerID: "eisencode", variant: "balanced" },
   }))
 
   await openSession(page, {
@@ -177,7 +177,7 @@ test("keeps a variant picked in another directory's session with that session ac
     id: `ses_model_${item.name.toLowerCase()}`,
     title: `${item.name} session`,
     directory: item.directory,
-    model: { id: `model-${item.name.toLowerCase()}`, providerID: "opencode", variant: "balanced" },
+    model: { id: `model-${item.name.toLowerCase()}`, providerID: "eisencode", variant: "balanced" },
   }))
 
   await openSession(page, {

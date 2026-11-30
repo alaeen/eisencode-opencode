@@ -1,5 +1,5 @@
 export const dict = {
-  "desktop.menu.app": "OpenCode",
+  "desktop.menu.app": "eisencode",
   "desktop.menu.file": "Skrá",
   "desktop.menu.edit": "Rætta",
   "desktop.menu.view": "Vís",
@@ -128,8 +128,8 @@ export const dict = {
   "dialog.provider.empty": "Eingin veitari funnin",
   "dialog.provider.group.popular": "Vælumtókt",
   "dialog.provider.tag.recommended": "Viðmælt",
-  "dialog.provider.opencode.note": "Kuraterað modell íroknað Claude, GPT, Gemini og fleiri",
-  "dialog.provider.opencode.tagline": "Álítandi optimerað modell",
+  "dialog.provider.eisen.note": "Kuraterað modell íroknað Claude, GPT, Gemini og fleiri",
+  "dialog.provider.eisen.tagline": "Álítandi optimerað modell",
   "dialog.provider.opencodeGo.tagline": "Lágkostnaðarhald fyri øll",
   "dialog.provider.copilot.note": "AI modellir til koduhjálp umvegis GitHub Copilot",
   "dialog.provider.openai.note": "GPT modellir til skjótar, førar almennar AI uppgávur",
@@ -912,8 +912,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Samband",
   "provider.connect.breadcrumb.label": "Sambandsstig",
   "provider.connect.methods.description": "Vel hvussu {{provider}} skal knýtast saman.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "Royn aftur",
   "provider.connect.console.serviceKeyDescription":
     "Set samband við einum API-lykli til tænastukontu úr OpenCode Console.",

@@ -85,7 +85,7 @@ describe("OpenAI Chat route", () => {
       expect(prepared.body.messages[0]).toMatchObject({
         role: "assistant",
         tool_calls: [
-          { id: "call_1", function: { name: "opencode_session_search" } },
+          { id: "call_1", function: { name: "eisencode_session_search" } },
           { id: "call_2", function: { name: "weather.get" } },
         ],
       })

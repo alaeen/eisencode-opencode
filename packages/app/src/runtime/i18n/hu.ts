@@ -1,7 +1,7 @@
 import { DESKTOP_NATIVE_KEYS } from "./desktop-native"
 
 const desktop = [
-  "OpenCode",
+  "eisencode",
   "Fájl",
   "Szerkesztés",
   "Nézet",
@@ -141,8 +141,8 @@ export const dict = {
   "dialog.provider.empty": "Nem található szolgáltató",
   "dialog.provider.group.popular": "Népszerű",
   "dialog.provider.tag.recommended": "Ajánlott",
-  "dialog.provider.opencode.note": "Összeválogatott modellek, köztük Claude, GPT, Gemini és még sok más",
-  "dialog.provider.opencode.tagline": "Megbízható optimalizált modellek",
+  "dialog.provider.eisen.note": "Összeválogatott modellek, köztük Claude, GPT, Gemini és még sok más",
+  "dialog.provider.eisen.tagline": "Megbízható optimalizált modellek",
   "dialog.provider.opencodeGo.tagline": "Olcsó előfizetés mindenki számára",
   "dialog.provider.copilot.note": "AI modellek a kódoláshoz a GitHub Copilot segítségével",
   "dialog.provider.openai.note": "GPT modellek a gyors, általános AI-feladatokhoz",
@@ -679,7 +679,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} egyebek",
   "settings.about.firstPublished": "Először az Egyesült Államokban, Missouriban jelent meg",
   "settings.about.firstIllustrated": "Először Londonban, Angliában illusztrálták",
-  "settings.about.website": "www.opencode.ai",
+  "settings.about.website": "www.eisencode.waivy.dev",
   "settings.about.description": "OpenCode, a nyílt forráskódú kódoló ügynök",
   "settings.about.trademark": "A OpenCode a Anomaly Innovations, Inc. bejegyzett védjegye.",
   "settings.about.typeset": "Betűkészlet Inter és IBM Plex Mono nyelven",
@@ -923,8 +923,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Csatlakozás",
   "provider.connect.breadcrumb.label": "Csatlakozás lépései",
   "provider.connect.methods.description": "Válassza ki a(z) {{provider}} csatlakoztatásának módját.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "Próbálja újra",
   "provider.connect.console.serviceKeyDescription":
     "Csatlakozás az OpenCode Console-ból származó szolgáltatásfiók API-kulccsal.",

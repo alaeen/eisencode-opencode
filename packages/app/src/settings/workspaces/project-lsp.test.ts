@@ -18,7 +18,7 @@ describe("configuredLanguageServers", () => {
     expect(
       configuredLanguageServers([
         global,
-        { type: "directory", path: "/project/.opencode" },
+        { type: "directory", path: "/project/.eisencode" },
         {
           type: "document",
           path: "/project/opencode.jsonc",

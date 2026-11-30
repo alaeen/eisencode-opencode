@@ -35,7 +35,7 @@ describe("Config.Entry", () => {
     const input = {
       policies: [
         { action: "websearch.use", resource: "*", effect: "deny" },
-        { action: "websearch.use", resource: "opencode", effect: "allow" },
+        { action: "websearch.use", resource: "eisencode", effect: "allow" },
       ],
     } as const
     expect(Schema.encodeSync(Config.Info)(Schema.decodeUnknownSync(Config.Info)(input))).toEqual(input)
@@ -131,7 +131,7 @@ describe("Config.Entry", () => {
         }),
       }),
       new Config.Document({ type: "document", info: new Config.Info({ shell: "/bin/zsh" }) }),
-      new Config.Directory({ type: "directory", path: AbsolutePath.make("/project/.opencode") }),
+      new Config.Directory({ type: "directory", path: AbsolutePath.make("/project/.eisencode") }),
     ]
 
     const encoded = Schema.encodeSync(Schema.Array(Config.Entry))(entries)

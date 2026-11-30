@@ -304,7 +304,7 @@ export const reattach = Effect.fnUntraced(function* (input: {
 })
 
 export const Plugin = {
-  id: "opencode.tool.shell",
+  id: "eisencode.tool.shell",
   effect: Effect.fn("ShellTool.Plugin")(function* (ctx: Context) {
     const sessions = yield* Session.Service
     const agents = yield* Agent.Service
@@ -495,7 +495,7 @@ export const Plugin = {
                       Effect.gen(function* () {
                         invocation.env.AGENT = "1"
                         invocation.env.OPENCODE = "1"
-                        invocation.env.AI_AGENT ||= "opencode"
+                        invocation.env.AI_AGENT ||= "eisencode"
                         invocation.env.EISENCODE_SESSION_ID = context.sessionID
                         // Asking for permission can take a while; a stop then ends the call before any command starts.
                         finalTimeout = yield* restore(

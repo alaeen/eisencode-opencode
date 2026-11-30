@@ -10,7 +10,7 @@ import { AuthOptions, type ProviderAuthOption } from "../route/auth-options.js"
 import { SystemOne } from "../protocols/system-one.js"
 import { toConfig } from "./settings.js"
 
-export const id = ProviderID.make("opencode")
+export const id = ProviderID.make("eisencode")
 const baseURL = "https://eisencode.waivy.dev/inference/systemone/v1"
 
 export type Config = TransportOptions &
@@ -23,7 +23,7 @@ export type Settings = ProviderPackage.Settings & { readonly apiKey?: string | f
 export const configure = (input: Config = {}) => {
   const route = SystemOne.route.with({
     provider: id,
-    providerMetadataKey: "opencode",
+    providerMetadataKey: "eisencode",
     endpoint: { baseURL: input.baseURL ?? baseURL },
     auth: AuthOptions.bearer(input, "EISENCODE_API_KEY"),
     // Zen forwards TypeSafe's image opt-in header; text-only requests are unchanged with it.

@@ -99,7 +99,7 @@ export const DialogConnectProvider: Component<{
   const holdFocus = () => focusHost?.focus({ preventScroll: true })
 
   const providerName = () =>
-    consoleSelected() ? language.t("provider.connect.opencode.name") : controller.providerName()
+    consoleSelected() ? language.t("provider.connect.eisen.name") : controller.providerName()
 
   // A Console sign-in through another server is stored on that server, so the header names it.
   const sdk = useServerSDK()

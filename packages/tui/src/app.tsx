@@ -373,7 +373,7 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
                                   initialRoute: process.env.EISENCODE_STORY
                                     ? {
                                         type: "plugin",
-                                        id: "opencode.storybook",
+                                        id: "eisencode.storybook",
                                         name: "storybook",
                                         // EISENCODE_STORY=1 opens the index; any other value opens that story.
                                         data:
@@ -660,14 +660,14 @@ function App() {
     if (!terminalTitleEnabled()) return
 
     if (route.data.type === "home") {
-      setTerminalTitle(renderer, "OpenCode")
+      setTerminalTitle(renderer, "eisencode")
       return
     }
 
     if (route.data.type === "session") {
       const title = session?.title
       if (!title || isFallbackTitle(title)) {
-        setTerminalTitle(renderer, "OpenCode")
+        setTerminalTitle(renderer, "eisencode")
         return
       }
 

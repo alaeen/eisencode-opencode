@@ -206,7 +206,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
   const newDesigns = useNewDesigns()
   const theme = useTheme().surface("dialog")
   const [attempt, setAttempt] = createSignal<IntegrationAttempt>()
-  const integration = createMemo(() => data.location.integration.list(location)?.find((item) => item.id === "opencode"))
+  const integration = createMemo(() => data.location.integration.list(location)?.find((item) => item.id === "eisencode"))
   const method = createMemo(() =>
     integration()?.methods.find((item): item is IntegrationOAuthMethod => item.type === "oauth" && item.id === "device"),
   )
@@ -218,7 +218,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
   let pendingAttemptID: string | undefined
 
   const valid = () => {
-    const current = data.location.integration.list(location)?.find((item) => item.id === "opencode")
+    const current = data.location.integration.list(location)?.find((item) => item.id === "eisencode")
     const active = current ? credentialConnections(current)[0] : undefined
     return Boolean(active && !active.status)
   }
@@ -270,7 +270,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
       (async () => {
         try {
           const result = await client.api.integration.oauth.status({
-            integrationID: "opencode",
+            integrationID: "eisencode",
             attemptID: current.attemptID,
             location: { directory: location.directory },
           })
@@ -312,7 +312,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
       (async () => {
         try {
           const base = {
-            integrationID: "opencode",
+            integrationID: "eisencode",
             location: { directory: location.directory },
             methodID: oauthMethod.id,
           }
@@ -321,7 +321,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
           )
           if (closed) {
             void client.api.integration.oauth.cancel({
-              integrationID: "opencode",
+              integrationID: "eisencode",
               attemptID: result.data.attemptID,
               location: { directory: location.directory },
             })
@@ -362,7 +362,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
     if (timer) clearTimeout(timer)
     if (settled || !pendingAttemptID) return
     void client.api.integration.oauth.cancel({
-      integrationID: "opencode",
+      integrationID: "eisencode",
       attemptID: pendingAttemptID,
       location: { directory: location.directory },
     })

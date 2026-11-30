@@ -249,7 +249,7 @@ function formRequestOptions(sessionID: string, ref?: LocationRef) {
   if (sessionID !== "global" || !ref) return undefined
   return {
     headers: {
-      "x-opencode-directory": encodeURIComponent(ref.directory),
+      "x-eisencode-directory": encodeURIComponent(ref.directory),
     },
   }
 }

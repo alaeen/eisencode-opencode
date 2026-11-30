@@ -571,7 +571,7 @@ for (const server of [
 }
 
 test("project list menus rename, edit, add, and stay inside the scrollport", async ({ page }) => {
-  const projects = ["rebase", "dinocms", "opencode", "Playground"].map((name, index) =>
+  const projects = ["rebase", "dinocms", "eisencode", "Playground"].map((name, index) =>
     project({ id: `project-${index}`, directory: `/projects/${name}`, name }),
   )
 
@@ -1201,7 +1201,7 @@ test.describe("pages open before slow data", () => {
     const { settings } = await open(page, {
       mcp: [{ name: "demo-mcp", status: { status: "connected" } }],
       skills: [
-        { id: "opencode", name: "OpenCode", path: "skill://opencode/SKILL.md", content: "OpenCode help" },
+        { id: "eisencode", name: "eisencode", path: "skill://eisencode/SKILL.md", content: "OpenCode help" },
         { id: "plugin-skill", name: "Plugin skill", path: "skill://plugin-skill/SKILL.md", content: "Plugin help" },
       ],
     })
@@ -1216,7 +1216,7 @@ test.describe("pages open before slow data", () => {
     await expect(settings.getByRole("switch", { name: "demo-mcp" })).toBeChecked()
     // Without a Console sign-in, a virtual skill is never linked to Console.
     await settings.getByRole("tab", { name: "Skills", exact: true }).click()
-    await expect(settings.getByText("OpenCode", { exact: true })).toBeVisible()
+    await expect(settings.getByText("eisencode", { exact: true })).toBeVisible()
     await expect(settings.getByText("Plugin skill", { exact: true })).toBeVisible()
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(0)
   })
@@ -1310,7 +1310,7 @@ test.describe("pages open before slow data", () => {
           path: "/home/test/.config/opencode/skills/review/SKILL.md",
           content: "Review code",
         },
-        { id: "opencode", name: "OpenCode", path: "skill://opencode/SKILL.md", content: "OpenCode help" },
+        { id: "eisencode", name: "eisencode", path: "skill://eisencode/SKILL.md", content: "OpenCode help" },
         { id: "report", name: "Report", path: "skill://report/SKILL.md", content: "Report bugs" },
         { id: "browser", name: "Browser", path: "skill://browser/SKILL.md", content: "Browser help" },
         { id: "funnel", name: "Funnel analytics", path: "skill://funnel/SKILL.md", content: "Analyze the funnel" },
@@ -1359,7 +1359,7 @@ test.describe("pages open before slow data", () => {
       "Browser",
       "Code review",
       "Funnel analytics",
-      "OpenCode",
+      "eisencode",
       "Report",
     ])
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(1)
@@ -1395,7 +1395,7 @@ test.describe("pages open before slow data", () => {
       await expect(settings.getByRole("link", { name: "935 others", exact: true })).toBeVisible()
       await expect(settings.getByRole("button", { name: "Back to app" })).toBeVisible()
 
-      const website = settings.getByRole("link", { name: "www.opencode.ai", exact: true })
+      const website = settings.getByRole("link", { name: "www.eisencode.waivy.dev", exact: true })
       await website.focus()
 
       const settled = fails
@@ -1779,7 +1779,7 @@ for (const row of [
       provider: {
         all: [
           {
-            id: "opencode",
+            id: "eisencode",
             name: "OpenCode Zen",
             models: {
               "claude-sonnet-4-6": {
@@ -1790,12 +1790,12 @@ for (const row of [
             },
           },
         ],
-        connected: ["opencode"],
+        connected: ["eisencode"],
         default: {},
       },
       integrations: [
         {
-          id: "opencode",
+          id: "eisencode",
           name: "OpenCode Console",
           methods: [
             { id: "device", type: "oauth", label: "OpenCode Console account" },
@@ -1828,8 +1828,8 @@ const connectDialog = (page: Page) =>
 
 const consoleIntegrations = [
   {
-    id: "opencode",
-    name: "OpenCode",
+    id: "eisencode",
+    name: "eisencode",
     methods: [
       { id: "device", type: "oauth", label: "OpenCode account" },
       { type: "key", label: "API key (service account)" },
@@ -2234,10 +2234,10 @@ test("providers: Back from a Console connection without models returns to its si
       state.authorized
         ? {
             all: [
-              { id: "opencode", integrationID: "opencode", name: "Anomaly / OpenCode", models: {} },
-              { id: "console-google", integrationID: "opencode", name: "Anomaly / Google", models: {} },
+              { id: "eisencode", integrationID: "eisencode", name: "Anomaly / OpenCode", models: {} },
+              { id: "console-google", integrationID: "eisencode", name: "Anomaly / Google", models: {} },
             ],
-            connected: ["opencode", "console-google"],
+            connected: ["eisencode", "console-google"],
             default: {},
           }
         : NO_PROVIDER,
@@ -2262,7 +2262,7 @@ test("providers: Back from a Console connection without models returns to its si
   await popup
   await expect(page.getByRole("dialog").getByText("OpenCode connected", { exact: true })).toBeVisible()
 
-  await dialog.getByRole("navigation").getByRole("button", { name: "OpenCode", exact: true }).click()
+  await dialog.getByRole("navigation").getByRole("button", { name: "eisencode", exact: true }).click()
   await expect(dialog.locator('[data-action="provider-connect-method"]')).toHaveText([
     "OpenCode account",
     "API key (service account)",
@@ -2379,27 +2379,27 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
       state.active === "cred_console"
         ? {
             all: [
-              { id: "opencode", integrationID: "opencode", name: "Anomaly / OpenCode", models: {} },
-              { id: "console-google", integrationID: "opencode", name: "Anomaly / Google", models: {} },
+              { id: "eisencode", integrationID: "eisencode", name: "Anomaly / OpenCode", models: {} },
+              { id: "console-google", integrationID: "eisencode", name: "Anomaly / Google", models: {} },
             ],
-            connected: ["opencode", "console-google"],
+            connected: ["eisencode", "console-google"],
             default: {},
           }
         : {
             all: [
               {
-                id: "opencode",
+                id: "eisencode",
                 name: "OpenCode Zen",
                 models: { paid: { id: "paid", name: "Paid", cost: { input: 3 } } },
               },
             ],
-            connected: ["opencode"],
+            connected: ["eisencode"],
             default: {},
           },
     integrations: () => [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
@@ -2434,10 +2434,10 @@ test("providers: adding a Console account keeps the Console row in place", async
 
   const workspace = {
     all: [
-      { id: "opencode", integrationID: "opencode", name: "Anomaly / OpenCode", models: {} },
-      { id: "console-google", integrationID: "opencode", name: "Anomaly / Google", models: {} },
+      { id: "eisencode", integrationID: "eisencode", name: "Anomaly / OpenCode", models: {} },
+      { id: "console-google", integrationID: "eisencode", name: "Anomaly / Google", models: {} },
     ],
-    connected: ["opencode", "console-google"],
+    connected: ["eisencode", "console-google"],
     default: {},
   }
 
@@ -2445,7 +2445,7 @@ test("providers: adding a Console account keeps the Console row in place", async
     if (state.pendingReads > 0) {
       state.pendingReads--
 
-      return { all: [{ id: "opencode", name: "OpenCode", models: {} }], connected: ["opencode"], default: {} }
+      return { all: [{ id: "eisencode", name: "eisencode", models: {} }], connected: ["eisencode"], default: {} }
     }
 
     return workspace
@@ -2455,8 +2455,8 @@ test("providers: adding a Console account keeps the Console row in place", async
     provider: catalog,
     integrations: () => [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
         connections: [
           { type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" },
@@ -2479,7 +2479,7 @@ test("providers: adding a Console account keeps the Console row in place", async
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   const connected = settings.locator('[data-component="connected-providers-section"]')
   const consoleRow = connected.locator(".settings-provider-console")
-  await expect(consoleRow.getByText("OpenCode", { exact: true })).toBeVisible()
+  await expect(consoleRow.getByText("eisencode", { exact: true })).toBeVisible()
   await connected.evaluate((element) => {
     new MutationObserver(() => {
       if (!element.querySelector(".settings-provider-console")) element.dataset.flashed = ""
@@ -2488,7 +2488,7 @@ test("providers: adding a Console account keeps the Console row in place", async
 
   await settings.getByRole("button", { name: "Show more providers", exact: true }).click()
   const dialog = page.getByRole("dialog")
-  await dialog.locator('[data-provider-id="opencode"]').click()
+  await dialog.locator('[data-provider-id="eisencode"]').click()
   const popup = page.waitForEvent("popup")
   await dialog.getByRole("button", { name: "Add account", exact: true }).click()
   await popup
@@ -2496,7 +2496,7 @@ test("providers: adding a Console account keeps the Console row in place", async
     page.getByRole("region", { name: /^Notifications/ }).getByText("OpenCode connected", { exact: true }),
   ).toBeVisible()
 
-  await expect(consoleRow.getByText("OpenCode", { exact: true })).toBeVisible()
+  await expect(consoleRow.getByText("eisencode", { exact: true })).toBeVisible()
   await expect(connected).not.toHaveAttribute("data-flashed")
 })
 
@@ -2515,18 +2515,18 @@ test("providers: switching Console accounts keeps the list until the new workspa
       state.pendingReads--
 
       return {
-        all: [{ id: "opencode", name: "OpenCode", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
-        connected: ["opencode"],
+        all: [{ id: "eisencode", name: "eisencode", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
+        connected: ["eisencode"],
         default: {},
       }
     }
 
     return {
       all: [
-        { id: "opencode", integrationID: "opencode", name: `${workspace()} / OpenCode`, models: {} },
-        { id: "console-google", integrationID: "opencode", name: `${workspace()} / Google`, models: {} },
+        { id: "eisencode", integrationID: "eisencode", name: `${workspace()} / OpenCode`, models: {} },
+        { id: "console-google", integrationID: "eisencode", name: `${workspace()} / Google`, models: {} },
       ],
-      connected: ["opencode", "console-google"],
+      connected: ["eisencode", "console-google"],
       default: {},
     }
   }
@@ -2535,8 +2535,8 @@ test("providers: switching Console accounts keeps the list until the new workspa
     provider: catalog,
     integrations: () => [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
@@ -2573,26 +2573,26 @@ test("models: a Console provider picked on Providers opens its collapsed group, 
     provider: {
       all: [
         {
-          id: "opencode",
-          integrationID: "opencode",
+          id: "eisencode",
+          integrationID: "eisencode",
           name: "Anomaly / OpenCode",
           models: model("console-model", "Console Model"),
         },
         {
           id: "console-google",
           canonical: "google",
-          integrationID: "opencode",
+          integrationID: "eisencode",
           name: "Anomaly / Google",
           models: model("managed-gemini", "Managed Gemini"),
         },
       ],
-      connected: ["opencode", "console-google"],
+      connected: ["eisencode", "console-google"],
       default: {},
     },
     integrations: [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
         connections: [{ type: "credential", id: "cred_anomaly", label: "Anomaly", method: "oauth" }],
       },

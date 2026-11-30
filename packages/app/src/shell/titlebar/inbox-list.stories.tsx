@@ -106,7 +106,7 @@ function SessionListStory(props: {
         <InboxSessionCard
           project={{
             id: session.index % 3 === 2 ? "lab-port-ui" : "lab-opencode",
-            name: session.index % 3 === 2 ? "port-ui" : "opencode",
+            name: session.index % 3 === 2 ? "port-ui" : "eisencode",
             worktree: "/workspace/opencode",
             icon: { color: session.index % 3 === 2 ? "purple" : "blue" },
           }}

@@ -44,7 +44,7 @@ const layer = Layer.effectDiscard(
         id: sessionID,
         type: "session.idle",
         sessionID,
-        title: session.title || "OpenCode",
+        title: session.title || "eisencode",
         body: bodies[outcome],
         data: { outcome },
         attention: false,
@@ -62,7 +62,7 @@ const layer = Layer.effectDiscard(
         id: form.id,
         type: "question",
         sessionID: session.id,
-        title: session.title || "OpenCode",
+        title: session.title || "eisencode",
         body: field.description || field.title || form.title,
         // The top-level session is the one to open and the one bells apply to; the form belongs to this one.
         data: { formID: form.id, sessionID: sessionID.value },
@@ -78,7 +78,7 @@ const layer = Layer.effectDiscard(
         id: request.id,
         type: "permission",
         sessionID: session.id,
-        title: session.title || "OpenCode",
+        title: session.title || "eisencode",
         body: `Needs permission: ${request.action}`,
         // A reply has to name the session that asked, which may be a subagent's.
         data: { requestID: request.id, sessionID: request.sessionID, action: request.action },

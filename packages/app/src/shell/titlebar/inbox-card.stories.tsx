@@ -116,7 +116,7 @@ export default {
     remote: false,
     branch: "dev",
     title: "Tooltip status on latest dev",
-    project: "opencode",
+    project: "eisencode",
     projectKnown: true,
     ageMinutes: 41,
     ageSeconds: 0,

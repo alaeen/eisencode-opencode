@@ -2,7 +2,7 @@ import { Effect } from "effect"
 import { define } from "@eisencode/plugin/effect/plugin"
 
 export const ZenmuxPlugin = define({
-  id: "opencode.provider.zenmux",
+  id: "eisencode.provider.zenmux",
   effect: Effect.fn(function* (ctx) {
     yield* ctx.provider.transform((evt) => {
       for (const item of evt.list()) {
@@ -11,7 +11,7 @@ export const ZenmuxPlugin = define({
         evt.update(item.provider.id, (provider) => {
           provider.headers = {
             "HTTP-Referer": "https://eisencode.waivy.dev/",
-            "X-Title": "opencode",
+            "X-Title": "eisencode",
             ...provider.headers,
           }
         })

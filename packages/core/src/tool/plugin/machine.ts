@@ -8,7 +8,7 @@ import { Machines } from "../../machine/machines.js"
 const ListOutput = Schema.Struct({ machines: Schema.Array(Machines.Info) })
 
 export const Plugin = {
-  id: "opencode.tool.machine",
+  id: "eisencode.tool.machine",
   effect: Effect.fn("MachineTools.Plugin")(function* (ctx: Context) {
     const machines = yield* Machines.Service
     if (!(yield* Flag.enabled("machines"))) return

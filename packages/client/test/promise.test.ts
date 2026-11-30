@@ -394,7 +394,7 @@ test("websearch.query uses the public HTTP contract", async () => {
   })
 
   const result = await client.websearch.query({
-    query: "opencode",
+    query: "eisencode",
     providerID: "exa",
     location: { directory: "/tmp/project" },
   })
@@ -405,7 +405,7 @@ test("websearch.query uses the public HTTP contract", async () => {
   })
   expect(request?.method).toBe("POST")
   expect(request?.url).toBe("http://localhost:3000/api/websearch?location%5Bdirectory%5D=%2Ftmp%2Fproject")
-  expect(await request?.json()).toEqual({ query: "opencode", providerID: "exa" })
+  expect(await request?.json()).toEqual({ query: "eisencode", providerID: "exa" })
 })
 
 test("server.info uses the public HTTP contract", async () => {
@@ -607,7 +607,7 @@ test("worktree operations use the explicit project even with default location he
   const requests: Request[] = []
   const client = OpenCode.make({
     baseUrl: "http://localhost:3000",
-    headers: { "x-opencode-directory": "/unrelated" },
+    headers: { "x-eisencode-directory": "/unrelated" },
     fetch: async (input, init) => {
       const request = new Request(input, init)
       requests.push(request)

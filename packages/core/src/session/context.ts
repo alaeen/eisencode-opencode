@@ -171,7 +171,7 @@ const layer = Layer.effect(
           models.select(session, model.available).pipe(Effect.orElseSucceed(() => undefined)),
           websearch.available(),
           flags.enabled("full_codemode"),
-          flags.enabled("opencode_api"),
+          flags.enabled("eisencode_api"),
         ],
         { concurrency: "unbounded" },
       )

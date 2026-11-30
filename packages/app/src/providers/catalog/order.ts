@@ -1,6 +1,6 @@
 export const popularProviders = [
   "opencode-go",
-  "opencode",
+  "eisencode",
   "anthropic",
   "github-copilot",
   "openai",

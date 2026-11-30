@@ -174,13 +174,13 @@ export function provider(...models: ModelSeed[]) {
   return {
     all: [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         models: Object.fromEntries(all.map((model) => [model.id, { limit: { context: 200_000 }, ...model }])),
       },
     ],
-    connected: ["opencode"],
-    default: { providerID: "opencode", modelID: all[0]!.id },
+    connected: ["eisencode"],
+    default: { providerID: "eisencode", modelID: all[0]!.id },
   }
 }
 

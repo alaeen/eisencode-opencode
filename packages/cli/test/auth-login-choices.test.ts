@@ -15,7 +15,7 @@ test("groups the CLI choices like /connect while keeping stable login IDs", () =
       integration({ id: "openai", name: "OpenAI" }),
       integration({ id: "linear", name: "Linear", metadata: { source: "mcp" } }),
       integration({ id: "github", name: "GitHub", metadata: { source: "mcp" } }),
-      integration({ id: "opencode", name: "OpenCode Console" }),
+      integration({ id: "eisencode", name: "OpenCode Console" }),
       integration({
         id: "opencode-go",
         name: "OpenCode Go",
@@ -27,7 +27,7 @@ test("groups the CLI choices like /connect while keeping stable login IDs", () =
     { value: "github", label: "GitHub", category: "MCP", connected: false },
     { value: "linear", label: "Linear", category: "MCP", connected: false },
     { value: "opencode-go", label: "OpenCode Go", category: "Popular", connected: true },
-    { value: "opencode", label: "OpenCode Console", category: "Popular", connected: false },
+    { value: "eisencode", label: "OpenCode Console", category: "Popular", connected: false },
     { value: "openai", label: "OpenAI", category: "Popular", connected: false },
     { value: "mistral", label: "Mistral", category: "Services", connected: false },
   ])
@@ -36,8 +36,8 @@ test("groups the CLI choices like /connect while keeping stable login IDs", () =
 test("hides OpenCode Go until a Go key is saved", () => {
   expect(
     loginChoices([
-      integration({ id: "opencode", name: "OpenCode Console" }),
+      integration({ id: "eisencode", name: "OpenCode Console" }),
       integration({ id: "opencode-go", name: "OpenCode Go", connections: [{ type: "env", name: "EISENCODE_API_KEY" }] }),
     ]).map((choice) => choice.value),
-  ).toEqual(["opencode"])
+  ).toEqual(["eisencode"])
 })

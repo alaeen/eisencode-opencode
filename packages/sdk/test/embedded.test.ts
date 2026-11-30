@@ -356,7 +356,7 @@ it.live("embedded client exposes plugin-backed web search", () =>
       )
 
       const result = yield* opencode.websearch.query({
-        query: "opencode",
+        query: "eisencode",
         providerID,
         location: location(fixture),
       })

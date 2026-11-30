@@ -40,7 +40,7 @@ const directory = "C:/OpenCode/SmokeProject"
 
 const projectID = "proj_smoke_timeline"
 
-const model = { providerID: "opencode", modelID: "claude-opus-4-6", variant: "max" }
+const model = { providerID: "eisencode", modelID: "claude-opus-4-6", variant: "max" }
 
 type MessagePart =
   | { id: string; type: "text"; text: string }
@@ -347,13 +347,13 @@ export const fixture = {
   provider: {
     all: [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         models: { "claude-opus-4-6": { id: "claude-opus-4-6", name: "Claude Opus 4.6", limit: { context: 200_000 } } },
       },
     ],
-    connected: ["opencode"],
-    default: { providerID: "opencode", modelID: "claude-opus-4-6" },
+    connected: ["eisencode"],
+    default: { providerID: "eisencode", modelID: "claude-opus-4-6" },
   },
   sessions: [
     {

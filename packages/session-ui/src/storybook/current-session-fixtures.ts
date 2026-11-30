@@ -525,7 +525,7 @@ export const expandedShellDocument = document([
             "opencode api get /openapi.json > /private/var/folders/j/gd69b2|16y91666jzf3p9g22asdasc0000gn/T/opencode/temp/tes",
         },
         output:
-          '{"location":{"directory":"/Users/usrnk1","project":{"id":"global","directory":"/","canonical":"/"}},"data":[{"id":"opencode","name":"OpenCode","description":"Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase."}]}',
+          '{"location":{"directory":"/Users/usrnk1","project":{"id":"global","directory":"/","canonical":"/"}},"data":[{"id":"eisencode","name":"eisencode","description":"Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase."}]}',
         metadata: { exit: 0 },
       }),
     ],
@@ -643,7 +643,7 @@ export const executeLongDetailsDocument = document([
             "];",
             "",
             "const results = await Promise.allSettled(",
-            "  names.map((name) => tools.opencode.worktree_create({ name }))",
+            "  names.map((name) => tools.eisencode.worktree_create({ name }))",
             ");",
             "",
             "return names.map((name, i) => ({",

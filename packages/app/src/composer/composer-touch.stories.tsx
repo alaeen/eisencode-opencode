@@ -63,7 +63,7 @@ const selectedModel = {
   headers: {},
   release_date: "2026-05-22",
   variants: { medium: {}, high: {} },
-  provider: { id: STORY_MODEL.providerID, name: "OpenCode", source: "custom", env: [], options: {}, models: {} },
+  provider: { id: STORY_MODEL.providerID, name: "eisencode", source: "custom", env: [], options: {}, models: {} },
   latest: true,
 } satisfies NonNullable<ReturnType<ModelSelection["current"]>>
 

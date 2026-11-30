@@ -37,7 +37,7 @@ describe("ZenmuxPlugin", () => {
       })
       yield* addPlugin()
       const result = required(yield* catalog.get(Provider.ID.make("zenmux")))
-      expect(result.headers).toEqual({ "HTTP-Referer": "https://eisencode.waivy.dev/", "X-Title": "opencode" })
+      expect(result.headers).toEqual({ "HTTP-Referer": "https://eisencode.waivy.dev/", "X-Title": "eisencode" })
       expect(Object.keys(required(result.headers)).sort()).toEqual(["HTTP-Referer", "X-Title"])
     }),
   )
@@ -57,7 +57,7 @@ describe("ZenmuxPlugin", () => {
       expect(required(yield* catalog.get(Provider.ID.make("zenmux"))).headers).toEqual({
         Existing: "value",
         "HTTP-Referer": "https://eisencode.waivy.dev/",
-        "X-Title": "opencode",
+        "X-Title": "eisencode",
       })
     }),
   )

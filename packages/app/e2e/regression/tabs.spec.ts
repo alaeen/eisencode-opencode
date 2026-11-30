@@ -276,7 +276,7 @@ test("the browser title names the open session and resets after leaving it", asy
 
   await page.getByRole("button", { name: "Home", exact: true }).click()
   await expectPath(page, "/")
-  await expect(page).toHaveTitle("OpenCode")
+  await expect(page).toHaveTitle("eisencode")
 })
 
 for (const [tabLayout, direction, label] of [
@@ -1645,7 +1645,7 @@ test("inactive tabs load attention and inbox, but read the transcript only on se
           id: `msg_${id}_assistant`,
           type: "assistant",
           agent: "build",
-          model: { id: "claude-opus-4-6", providerID: "opencode" },
+          model: { id: "claude-opus-4-6", providerID: "eisencode" },
           content: [{ type: "text", text: state.text }],
           time: { created: 2, completed: 3 },
         },
@@ -1717,7 +1717,7 @@ test("five loaded workspace tabs stay rendered and reactive through repeated swi
           id: `msg_assistant_${id}`,
           type: "assistant",
           agent: "build",
-          model: { id: "claude-opus-4-6", providerID: "opencode" },
+          model: { id: "claude-opus-4-6", providerID: "eisencode" },
           time: { created: 2, completed: 3 },
           content: [{ type: "text", text: `Answer for ${id}` }],
         },
@@ -3099,7 +3099,7 @@ test("tab groups reorder without color drift, collapse and auto-expand on naviga
     [SERVER]: {
       hostname: "local",
       directory: dirA,
-      project: project({ id: "proj_tg_a", directory: dirA, name: "opencode" }),
+      project: project({ id: "proj_tg_a", directory: dirA, name: "eisencode" }),
       provider: NO_PROVIDER,
       sessions: [localOne, localTwo, localThree],
       pageMessages: () => ({ items: [] }),
@@ -3244,7 +3244,7 @@ test("closing the current tab in server groups selects the next visible row and 
     [SERVER]: {
       hostname: "local",
       directory: dirA,
-      project: project({ id: "proj_tgc_a", directory: dirA, name: "opencode" }),
+      project: project({ id: "proj_tgc_a", directory: dirA, name: "eisencode" }),
       provider: NO_PROVIDER,
       sessions: [localOne, localTwo],
       pageMessages: () => ({ items: [] }),

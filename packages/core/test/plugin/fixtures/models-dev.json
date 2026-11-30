@@ -50,9 +50,9 @@
     "env": [],
     "models": {}
   },
-  "opencode": {
-    "id": "opencode",
-    "name": "OpenCode",
+  "eisencode": {
+    "id": "eisencode",
+    "name": "eisencode",
     "env": [],
     "models": {
       "gpt-5.5": {

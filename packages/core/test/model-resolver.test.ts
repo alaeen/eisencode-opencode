@@ -1259,7 +1259,7 @@ describe("ModelResolver", () => {
     ModelResolver.fromCatalogModel(
       model(Provider.aisdk("@openrouter/ai-sdk-provider"), {
         settings: {
-          appName: "OpenCode",
+          appName: "eisencode",
           appUrl: "https://eisencode.waivy.dev",
           extraBody: { transforms: ["middle-out"], provider: { sort: "price" } },
         },

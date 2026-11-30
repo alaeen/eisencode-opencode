@@ -16,7 +16,7 @@ const parentID = "ses_subagent_pill_parent"
 
 const assistantMessageID = "msg_assistant_subagents"
 
-const model = { providerID: "opencode", modelID: "claude-opus-4-6", variant: "max" }
+const model = { providerID: "eisencode", modelID: "claude-opus-4-6", variant: "max" }
 
 const chip = '[data-slot="session-activity-chip"]'
 
@@ -70,7 +70,7 @@ let seq = 0
 export default bench({
   targets: {
     web: web({
-      expect: { title: "OpenCode" },
+      expect: { title: "eisencode" },
       viewport: { width: 1366, height: 768 },
       prepare: async (ctx) => {
         const now = Date.now()
@@ -194,15 +194,15 @@ export default bench({
           provider: {
             all: [
               {
-                id: "opencode",
-                name: "OpenCode",
+                id: "eisencode",
+                name: "eisencode",
                 models: {
                   "claude-opus-4-6": { id: "claude-opus-4-6", name: "Claude Opus 4.6", limit: { context: 200_000 } },
                 },
               },
             ],
-            connected: ["opencode"],
-            default: { providerID: "opencode", modelID: "claude-opus-4-6" },
+            connected: ["eisencode"],
+            default: { providerID: "eisencode", modelID: "claude-opus-4-6" },
           },
           sessions: [parentSession, ...children, ...extra],
           sessionStatus,

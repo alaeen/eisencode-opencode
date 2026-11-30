@@ -33,7 +33,7 @@ export const layer = Layer.effect(
     const http = yield* HttpClient.HttpClient
 
     const get = Effect.fn("UsageLimits.get")(function* () {
-      const connection = yield* integrations.connection.active(Integration.ID.make("opencode"))
+      const connection = yield* integrations.connection.active(Integration.ID.make("eisencode"))
       if (!connection) return undefined
       const credential = yield* integrations.connection
         .resolve(connection)
@@ -164,7 +164,7 @@ function readGo(
       HttpClientRequest.get(`${new URL(server).origin}/zen/go/v1/usage`).pipe(
         HttpClientRequest.acceptJson,
         HttpClientRequest.bearerToken(credential.type === "oauth" ? credential.access : credential.key),
-        HttpClientRequest.setHeader("x-opencode-org-id", workspaceID),
+        HttpClientRequest.setHeader("x-eisencode-org-id", workspaceID),
       ),
     )
     .pipe(

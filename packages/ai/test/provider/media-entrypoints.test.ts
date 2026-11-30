@@ -255,7 +255,7 @@ const decisions: ReadonlyArray<Case<DecisionModel>> = [
     provider: "typesafe-ai",
   },
   {
-    name: "opencode",
+    name: "eisencode",
     load: async () => {
       const { model } = await import("@eisencode/ai/providers/opencode/decisions")
       return model("jev", { ...shared, apiKey: "zen-key", baseURL: "https://eisencode.waivy.dev/inference/systemone/v1" })
@@ -263,7 +263,7 @@ const decisions: ReadonlyArray<Case<DecisionModel>> = [
     url: "https://eisencode.waivy.dev/inference/systemone/v1/systemone",
     auth: ["authorization", "Bearer zen-key"],
     headers: { "typesafe-danger-zone-images": "true" },
-    provider: "opencode",
+    provider: "eisencode",
   },
   {
     name: "openrouter",

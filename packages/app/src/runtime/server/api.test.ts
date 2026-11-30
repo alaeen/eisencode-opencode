@@ -49,7 +49,7 @@ test("only message and inbox reads ask for media refs, so other cross-origin req
   expect(
     requests.map((request) => [
       request.path,
-      request.headers.get("x-opencode-capabilities"),
+      request.headers.get("x-eisencode-capabilities"),
       request.headers.get("authorization"),
     ]),
   ).toEqual([

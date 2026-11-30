@@ -194,7 +194,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
   await page.clock.setFixedTime(T0)
   await context.route("https://**", (route) => route.fulfill({ body: "Sign in" }))
   const sessionID = "ses_free_limit"
-  const model = { id: "big-pickle", providerID: "opencode" }
+  const model = { id: "big-pickle", providerID: "eisencode" }
   const state = { authorized: false }
 
   const view = await openSession(page, {
@@ -204,8 +204,8 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
     provider: () => ({
       all: [
         {
-          id: "opencode",
-          name: "OpenCode",
+          id: "eisencode",
+          name: "eisencode",
           models: {
             "big-pickle": {
               id: "big-pickle",
@@ -219,7 +219,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
           ? [
               {
                 id: "opencode-go",
-                integrationID: "opencode",
+                integrationID: "eisencode",
                 name: "Anomaly / OpenCode Go",
                 models: {
                   "glm-5-go": {
@@ -233,13 +233,13 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
             ]
           : []),
       ],
-      connected: state.authorized ? ["opencode", "opencode-go"] : ["opencode"],
+      connected: state.authorized ? ["eisencode", "opencode-go"] : ["eisencode"],
       default: { build: "opencode/big-pickle" },
     }),
     integrations: () => [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         methods: [
           { id: "device", type: "oauth", label: "OpenCode account" },
           { type: "key", label: "API key (service account)" },
@@ -395,8 +395,8 @@ for (const action of ["tray", "picker"] as const) {
       provider: () => ({
         all: [
           {
-            id: "opencode",
-            name: "OpenCode",
+            id: "eisencode",
+            name: "eisencode",
             models: {
               "big-pickle": {
                 id: "big-pickle",
@@ -419,7 +419,7 @@ for (const action of ["tray", "picker"] as const) {
             },
           },
         ],
-        connected: ["opencode", "opencode-go"],
+        connected: ["eisencode", "opencode-go"],
         default: { build: "opencode-go/glm-5-go" },
       }),
       pageMessages: () => ({
@@ -554,10 +554,10 @@ test("a catalog refresh cannot replace an existing session's model", async ({ pa
 
   const view = await openSession(page, {
     name: "CatalogSelection",
-    sessions: [{ id: sessionID, agent: "build", model: { id: "alpha", providerID: "opencode", variant: "high" } }],
+    sessions: [{ id: sessionID, agent: "build", model: { id: "alpha", providerID: "eisencode", variant: "high" } }],
     provider: () => catalog.current,
     onPrompt: (input) => void prompts.push(input.body),
-    seed: { storage: { "opencode.global.dat:model": { recent: [{ providerID: "opencode", modelID: "beta" }] } } },
+    seed: { storage: { "opencode.global.dat:model": { recent: [{ providerID: "eisencode", modelID: "beta" }] } } },
   })
 
   const control = page.locator('[data-action="composer-model"]')
@@ -618,16 +618,16 @@ test("a catalog refresh cannot replace an existing session's model", async ({ pa
   await view.editor.fill("Use the replacement I chose")
   await view.editor.press("Enter")
   await expect.poll(() => prompts.length).toBe(2)
-  expect(switches).toEqual([{ model: { id: "beta", providerID: "opencode" } }])
+  expect(switches).toEqual([{ model: { id: "beta", providerID: "eisencode" } }])
 })
 
 test("an existing session's model never shows a fallback while its agent loads", async ({ page }) => {
   const sessionID = "ses_agent_pending"
   await mockWorkspace(page, {
     name: "AgentPending",
-    sessions: [{ id: sessionID, agent: "build", model: { id: "alpha", providerID: "opencode" } }],
+    sessions: [{ id: sessionID, agent: "build", model: { id: "alpha", providerID: "eisencode" } }],
     provider: provider({ id: "alpha", name: "Alpha" }, { id: "beta", name: "Beta" }),
-    seed: { storage: { "opencode.global.dat:model": { recent: [{ providerID: "opencode", modelID: "beta" }] } } },
+    seed: { storage: { "opencode.global.dat:model": { recent: [{ providerID: "eisencode", modelID: "beta" }] } } },
   })
   const agents = Promise.withResolvers<void>()
   await page.route(/\/api\/agent(\?|$)/, async (route) => {
@@ -677,7 +677,7 @@ test("a send pressed while the Location's plugins activate waits, Esc cancels it
   const prompts: Parameters<NonNullable<MockServerConfig["onPrompt"]>>[0]["body"][] = []
   await mockWorkspace(page, {
     name: "PluginsBooting",
-    sessions: [{ id: sessionID, agent: "build", model: { id: "alpha", providerID: "opencode" } }],
+    sessions: [{ id: sessionID, agent: "build", model: { id: "alpha", providerID: "eisencode" } }],
     provider: provider({ id: "alpha", name: "Alpha" }),
     onPrompt: (input) => void prompts.push(input.body),
   })
@@ -722,14 +722,14 @@ test("an opened session in another Location names its model from a loaded catalo
   await mockWorkspace(page, {
     name: "WarmOpen",
     sessions: [
-      { id: "ses_warm_here", title: "Here", agent: "build", model: { id: "alpha", providerID: "opencode" } },
+      { id: "ses_warm_here", title: "Here", agent: "build", model: { id: "alpha", providerID: "eisencode" } },
       {
         id: "ses_warm_there",
         title: "There",
         directory: other,
         location: { directory: other },
         agent: "build",
-        model: { id: "beta", providerID: "opencode", variant: "high" },
+        model: { id: "beta", providerID: "eisencode", variant: "high" },
       },
     ],
     provider: provider({ id: "alpha", name: "Alpha" }, { id: "beta", name: "Beta (latest)", variants: { high: {} } }),
@@ -805,15 +805,15 @@ test("a managed composer label follows direct connections, not picker filtering 
     provider: () => ({
       all: [
         {
-          id: "opencode",
-          integrationID: "opencode",
+          id: "eisencode",
+          integrationID: "eisencode",
           name: "Anomaly / OpenCode",
           models: {},
         },
         {
           id: "console-openai",
           canonical: "openai",
-          integrationID: "opencode",
+          integrationID: "eisencode",
           name: "Anomaly / OpenAI",
           models: { gpt: { id: "gpt", name: "GPT" } },
         },
@@ -827,7 +827,7 @@ test("a managed composer label follows direct connections, not picker filtering 
             ]
           : []),
       ],
-      connected: ["opencode", "console-openai", ...(connected.direct ? ["openai"] : [])],
+      connected: ["eisencode", "console-openai", ...(connected.direct ? ["openai"] : [])],
       default: {},
     }),
     onPrompt: (input) => void prompts.push(input.body),
@@ -1595,7 +1595,7 @@ test("marks a Console provider with its workspace only when it is also connected
   const managed = (id: string, canonical: string, name: string, models: ReturnType<typeof model>) => ({
     id,
     canonical,
-    integrationID: "opencode",
+    integrationID: "eisencode",
     name: `Anomaly / ${name}`,
     models,
   })
@@ -1604,19 +1604,19 @@ test("marks a Console provider with its workspace only when it is also connected
     name: "ComposerConsoleProviders",
     provider: {
       all: [
-        managed("opencode", "opencode", "OpenCode", model("console-model", "Console Model")),
+        managed("eisencode", "eisencode", "eisencode", model("console-model", "Console Model")),
         managed("console-google", "google", "Google", model("managed-gemini", "Managed Gemini")),
         managed("console-openai", "openai", "OpenAI", model("managed-gpt", "Managed GPT")),
         { id: "google", canonical: "google", name: "Google", models: model("direct-gemini", "Direct Gemini") },
       ],
-      connected: ["opencode", "console-google", "console-openai", "google"],
-      default: { providerID: "opencode", modelID: "console-model" },
+      connected: ["eisencode", "console-google", "console-openai", "google"],
+      default: { providerID: "eisencode", modelID: "console-model" },
     },
     seed: {
       storage: {
         "opencode.global.dat:model": {
           user: [
-            ["opencode", "console-model"],
+            ["eisencode", "console-model"],
             ["console-google", "managed-gemini"],
             ["console-openai", "managed-gpt"],
             ["google", "direct-gemini"],

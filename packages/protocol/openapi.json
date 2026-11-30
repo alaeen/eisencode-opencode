@@ -8029,7 +8029,7 @@
         "operationId": "experimental.mcp.client.token",
         "parameters": [
           {
-            "name": "x-opencode-ticket",
+            "name": "x-eisencode-ticket",
             "in": "header",
             "schema": {
               "type": "string"
@@ -11387,7 +11387,7 @@
             "required": true
           },
           {
-            "name": "x-opencode-ticket",
+            "name": "x-eisencode-ticket",
             "in": "header",
             "schema": {
               "type": "string"
@@ -12253,7 +12253,7 @@
             "required": true
           },
           {
-            "name": "x-opencode-ticket",
+            "name": "x-eisencode-ticket",
             "in": "header",
             "schema": {
               "type": "string"
@@ -18561,7 +18561,7 @@
               "project_overlay": {
                 "type": "boolean"
               },
-              "opencode_api": {
+              "eisencode_api": {
                 "type": "boolean"
               },
               "mcp_skills": {

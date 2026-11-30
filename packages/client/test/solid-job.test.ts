@@ -18,7 +18,7 @@ function setup() {
   const waiting: ((list: PromiseWithResolvers<JobInfo[]>) => void)[] = []
   let requests = 0
   const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+    baseUrl: "http://eisencode.local",
     fetch: async (input, init) => {
       const url = new URL((input instanceof Request ? input : new Request(input, init)).url)
       if (!url.pathname.includes("/job")) return Response.json({ data: [] })

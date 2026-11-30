@@ -15,7 +15,7 @@
   node_modules ? callPackage ./node_modules.nix { },
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "opencode";
+  pname = "eisencode";
   inherit (node_modules) version src;
   inherit node_modules;
 
@@ -127,7 +127,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "The open source coding agent";
     homepage = "https://eisencode.waivy.dev";
     license = lib.licenses.mit;
-    mainProgram = "opencode";
+    mainProgram = "eisencode";
     inherit (node_modules.meta) platforms;
   };
 })

@@ -8,7 +8,7 @@ const location = { directory, project: { id: "proj_test", directory, canonical: 
 const model = (id: string, name: string, input: number) => ({
   id,
   modelID: id,
-  providerID: "opencode",
+  providerID: "eisencode",
   name,
   status: "active",
   enabled: true,
@@ -27,7 +27,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
     location: { directory },
     title: "Usage limits",
     agent: "build",
-    model: { providerID: "opencode", id: "gpt-5.6-sol" },
+    model: { providerID: "eisencode", id: "gpt-5.6-sol" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
@@ -45,8 +45,8 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
         per: "set",
         coverage: "models",
         models: [
-          { providerID: "opencode", modelID: "gpt-5.6-sol", name: "GPT 5.6 Sol" },
-          { providerID: "opencode", modelID: "claude-opus-5", name: "Claude Opus 5" },
+          { providerID: "eisencode", modelID: "gpt-5.6-sol", name: "GPT 5.6 Sol" },
+          { providerID: "eisencode", modelID: "claude-opus-5", name: "Claude Opus 5" },
         ],
         vendors: [],
         picked: true,
@@ -97,7 +97,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "OpenCode" }] })
+        return json({ location, data: [{ id: "eisencode", integrationID: "eisencode", name: "eisencode" }] })
       if (url.pathname === "/api/model")
         return json({
           location,
@@ -108,7 +108,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
           location,
           data: [
             {
-              id: "opencode",
+              id: "eisencode",
               name: "OpenCode Console",
               methods: [],
               connections: [{ type: "credential", method: "oauth", id: "cred_console", label: "Acme" }],

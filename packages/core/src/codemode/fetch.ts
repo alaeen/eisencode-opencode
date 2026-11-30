@@ -130,10 +130,10 @@ const fetchOpencode = (url: string, init: Init) =>
     const headers = new Headers(init.headers)
     // Without a directory the server would answer for its own default Location, not the session's.
     const location = yield* Effect.serviceOption(Location.Service)
-    if (Option.isSome(location) && !headers.has("x-opencode-directory") && !path.includes("location[directory]="))
-      headers.set("x-opencode-directory", encodeURIComponent(location.value.directory))
+    if (Option.isSome(location) && !headers.has("x-eisencode-directory") && !path.includes("location[directory]="))
+      headers.set("x-eisencode-directory", encodeURIComponent(location.value.directory))
     const response = yield* api.fetch(
-      new Request(new URL(path, "http://opencode.local").href, {
+      new Request(new URL(path, "http://eisencode.local").href, {
         method,
         headers,
         body: method === "GET" || method === "HEAD" ? undefined : init.body,

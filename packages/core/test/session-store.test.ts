@@ -180,7 +180,7 @@ describe("SessionStore", () => {
 
       expect(yield* search("тестова")).toEqual(["ses_cyrillic"])
       expect(yield* search("ТЕСТОВА СЕСИЯ")).toEqual(["ses_cyrillic"])
-      expect(yield* search("opencode")).toEqual(["ses_ascii"])
+      expect(yield* search("eisencode")).toEqual(["ses_ascii"])
       expect(yield* search("OPENCODE")).toEqual(["ses_ascii"])
       expect(yield* search("тест%сия")).toEqual(["ses_cyrillic"])
       expect(yield* search("OP_NCODE")).toEqual(["ses_ascii"])

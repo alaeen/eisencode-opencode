@@ -28,7 +28,7 @@ type HomeIndexDirectory = {
 }
 
 const repos = [
-  "opencode",
+  "eisencode",
   "storefront-api",
   "billing-worker",
   "design-system",

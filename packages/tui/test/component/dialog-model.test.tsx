@@ -9,7 +9,7 @@ test("lists models of a provider declared only in config", async () => {
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "eisencode",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -33,10 +33,10 @@ test("lists models of a provider declared only in config", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "eisencode",
+              name: "eisencode",
               activation: "auto",
-              package: "opencode",
+              package: "eisencode",
             },
             {
               id: "ollama",
@@ -61,7 +61,7 @@ test("opens the free models list without a connection or a configured provider",
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "eisencode",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -72,10 +72,10 @@ test("opens the free models list without a connection or a configured provider",
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "eisencode",
+              name: "eisencode",
               activation: "auto",
-              package: "opencode",
+              package: "eisencode",
             },
           ],
         })
@@ -90,7 +90,7 @@ test("lists every provider of the integration just connected", async () => {
   await using setup = await renderLocal({
     config: { experimental: { "new-designs": true } },
     models: [
-      { ...model("zen"), providerID: "opencode", name: "Zen Model" },
+      { ...model("zen"), providerID: "eisencode", name: "Zen Model" },
       { ...model("go"), providerID: "opencode-go", name: "Go Model" },
       { ...model("local"), providerID: "ollama", name: "Local Model" },
     ],
@@ -100,8 +100,8 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "eisencode",
+              name: "eisencode",
               methods: [{ type: "oauth", label: "OpenCode account" }],
               connections: [{ type: "credential", id: "cred_1", label: "Personal", active: true }],
             },
@@ -112,25 +112,25 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
+              id: "eisencode",
               name: "Personal / OpenCode",
-              integrationID: "opencode",
+              integrationID: "eisencode",
               activation: "enabled",
-              package: "opencode",
+              package: "eisencode",
             },
             {
               id: "opencode-go",
               name: "OpenCode Go",
-              integrationID: "opencode",
+              integrationID: "eisencode",
               activation: "enabled",
-              package: "opencode",
+              package: "eisencode",
             },
             { id: "ollama", name: "Ollama", activation: "enabled", package: "openai-compatible" },
           ],
         })
     },
   })
-  setup.dialog.replace(() => <DialogModel integrationID="opencode" />)
+  setup.dialog.replace(() => <DialogModel integrationID="eisencode" />)
   await setup.renderOnce()
   const frame = setup.captureCharFrame()
   expect(frame).toContain("Zen Model")

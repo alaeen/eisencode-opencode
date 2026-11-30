@@ -232,11 +232,11 @@ The OpenCode Console compiles a workspace's Providers and Tools policies into st
 
 ```jsonc
 {
-  "providers": { "opencode": {} },
+  "providers": { "eisencode": {} },
   "experimental": {
     "policies": [
       { "action": "provider.use", "resource": "*", "effect": "deny" },
-      { "action": "provider.use", "resource": "opencode", "effect": "allow" },
+      { "action": "provider.use", "resource": "eisencode", "effect": "allow" },
       { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
     ],
   },

@@ -15,7 +15,7 @@ export const Input = Schema.Struct({
 })
 
 export const Plugin = {
-  id: "opencode.tool.session-interrupt",
+  id: "eisencode.tool.session-interrupt",
   effect: Effect.fn("SessionInterruptTool.Plugin")(function* (ctx: Context) {
     const sessions = yield* Session.Service
     const jobs = yield* Job.Service
@@ -42,7 +42,7 @@ export const Plugin = {
           description: "Interrupt a session, and stop its background commands and subagents too.",
           input: Input,
           output: Schema.String,
-          options: { namespace: "opencode.session", codemode: true },
+          options: { namespace: "eisencode.session", codemode: true },
           execute: (input, context) =>
             Effect.gen(function* () {
               yield* sessions.get(input.sessionID)

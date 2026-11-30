@@ -36,8 +36,8 @@ describe("NvidiaPlugin", () => {
       expect((yield* catalog.get(Provider.ID.make("nvidia")))?.headers).toEqual({
         Existing: "value",
         "HTTP-Referer": "https://eisencode.waivy.dev/",
-        "X-Title": "opencode",
-        "X-BILLING-INVOKE-ORIGIN": "OpenCode",
+        "X-Title": "eisencode",
+        "X-BILLING-INVOKE-ORIGIN": "eisencode",
       })
       expect((yield* catalog.get(Provider.ID.openrouter))?.headers).toBeUndefined()
     }),
@@ -56,8 +56,8 @@ describe("NvidiaPlugin", () => {
 
       expect((yield* catalog.get(Provider.ID.make("nvidia")))?.headers).toEqual({
         "HTTP-Referer": "https://eisencode.waivy.dev/",
-        "X-Title": "opencode",
-        "X-BILLING-INVOKE-ORIGIN": "OpenCode",
+        "X-Title": "eisencode",
+        "X-BILLING-INVOKE-ORIGIN": "eisencode",
       })
     }),
   )
@@ -76,7 +76,7 @@ describe("NvidiaPlugin", () => {
 
       expect((yield* catalog.get(Provider.ID.make("nvidia")))?.headers).toEqual({
         "HTTP-Referer": "https://eisencode.waivy.dev/",
-        "X-Title": "opencode",
+        "X-Title": "eisencode",
         "X-BILLING-INVOKE-ORIGIN": "CustomOrigin",
       })
     }),

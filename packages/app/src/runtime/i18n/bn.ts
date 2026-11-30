@@ -3,7 +3,7 @@ import en from "./en"
 type Keys = keyof typeof en
 
 export const dict = {
-  "desktop.menu.app": "OpenCode",
+  "desktop.menu.app": "eisencode",
   "desktop.menu.file": "ফাইল",
   "desktop.menu.edit": "সম্পাদনা করুন",
   "desktop.menu.view": "দেখুন",
@@ -133,8 +133,8 @@ export const dict = {
   "dialog.provider.empty": "কোন প্রদানকারী পাওয়া যায়নি",
   "dialog.provider.group.popular": "জনপ্রিয়",
   "dialog.provider.tag.recommended": "প্রস্তাবিত",
-  "dialog.provider.opencode.note": "Claude, GPT, Gemini এবং আরও অনেক কিছু সহ কিউরেট করা মডেল",
-  "dialog.provider.opencode.tagline": "নির্ভরযোগ্য অপ্টিমাইজ করা মডেল",
+  "dialog.provider.eisen.note": "Claude, GPT, Gemini এবং আরও অনেক কিছু সহ কিউরেট করা মডেল",
+  "dialog.provider.eisen.tagline": "নির্ভরযোগ্য অপ্টিমাইজ করা মডেল",
   "dialog.provider.opencodeGo.tagline": "সবার জন্য কম খরচে সাবস্ক্রিপশন",
   "dialog.provider.copilot.note": "GitHub Copilot এর মাধ্যমে কোডিং সহায়তার জন্য AI মডেল",
   "dialog.provider.openai.note": "দ্রুত, সক্ষম সাধারণ AI কার্যগুলির জন্য GPT মডেল",
@@ -561,7 +561,7 @@ export const dict = {
   "settings.extensions.tab.mcps": "MCPs",
   "settings.extensions.tab.skills": "স্কিল",
   "settings.extensions.availableAll": "সব প্রকল্পে উপলভ্য",
-  "settings.extensions.manageConfig": "opencode.json-এ পরিচালনা করুন",
+  "settings.extensions.manageConfig": "eisencode.json-এ পরিচালনা করুন",
   "settings.extensions.addSkills": "স্কিল যোগ করার নিয়ম",
   "project.settings.extensions.description": "এই প্রকল্পে উপলভ্য এক্সটেনশন দেখুন",
   "project.settings.extensions.tab.lsps": "LSPs",
@@ -674,7 +674,7 @@ export const dict = {
   "settings.about.otherContributor.other": "অন্য {{count}} জন",
   "settings.about.firstPublished": "প্রথম প্রকাশিত মিসৌরি, যুক্তরাষ্ট্রে",
   "settings.about.firstIllustrated": "প্রথম অলংকৃত লন্ডন, ইংল্যান্ডে",
-  "settings.about.website": "www.opencode.ai",
+  "settings.about.website": "www.eisencode.waivy.dev",
   "settings.about.description": "OpenCode, ওপেন সোর্স কোডিং এজেন্ট",
   "settings.about.trademark": "OpenCode, Anomaly Innovations, Inc.-এর নিবন্ধিত ট্রেডমার্ক।",
   "settings.about.typeset": "Inter এবং IBM Plex Mono-তে টাইপসেট",
@@ -920,8 +920,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "সংযোগ",
   "provider.connect.breadcrumb.label": "সংযোগের ধাপ",
   "provider.connect.methods.description": "{{provider}} কীভাবে সংযুক্ত করবেন তা বেছে নিন।",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "আবার চেষ্টা করুন",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console-এর একটি সার্ভিস-অ্যাকাউন্ট API কী ব্যবহার করে সংযোগ করুন।",

@@ -60,7 +60,7 @@ test("the system theme follows a palette reply that arrives after the query", as
 
 test("names the new theme opencode and the previous one opencode-classic", async () => {
   await using temporary = await tmpdir()
-  const settings: Info = { theme: { name: "opencode" } }
+  const settings: Info = { theme: { name: "eisencode" } }
   let config!: ReturnType<typeof useConfig>
   let themes!: ReturnType<typeof useThemes>
   let theme!: ReturnType<typeof useTheme>
@@ -159,7 +159,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
       delete draft.theme?.name
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
+    expect(themes.selected).toBe("eisencode")
     expect(themes.mode()).toBe("light")
     expect(theme.background.base.equals(opencodeLight)).toBeTrue()
 
@@ -175,7 +175,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
       delete draft.theme
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
+    expect(themes.selected).toBe("eisencode")
     expect(theme.background.base.equals(opencodeLight)).toBeTrue()
   } finally {
     app.renderer.destroy()

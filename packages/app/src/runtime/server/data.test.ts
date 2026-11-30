@@ -28,7 +28,7 @@ function setupDesktop(fetch: (input: RequestInfo | URL, init?: RequestInit) => P
 
   const setup = createRoot((dispose) => {
     const api = OpenCode.make({
-      baseUrl: "http://opencode.local",
+      baseUrl: "http://eisencode.local",
       fetch: Object.assign(fetch, { preconnect: () => {} }),
     })
 

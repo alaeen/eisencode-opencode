@@ -54,7 +54,7 @@ for (const method of ["handler", "schema"] as const) {
         .asHttpEffect()
         .pipe(HttpEffect.toWebHandlerWith(context))
       yield* pluginsLoaded(context, directory.path)
-      const url = new URL(`/api/rpc/broken/${method}`, "http://opencode.local")
+      const url = new URL(`/api/rpc/broken/${method}`, "http://eisencode.local")
       url.searchParams.set("location[directory]", directory.path)
       const response = yield* Effect.promise(() =>
         handler(

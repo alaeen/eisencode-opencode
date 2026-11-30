@@ -33,7 +33,7 @@ const budget = {
   coverage: "models",
   models: [
     {
-      providerID: "opencode",
+      providerID: "eisencode",
       connectionID: "conn_managed",
       modelID: "gpt-6-astra",
       name: "GPT-6 Astra",
@@ -134,7 +134,7 @@ it.effect("reads the member's Go allowance and budgets from the Console they sig
           coverage: "models",
           models: [
             {
-              providerID: Provider.ID.make("opencode"),
+              providerID: Provider.ID.make("eisencode"),
               modelID: Model.ID.make("gpt-6-astra"),
               name: "GPT-6 Astra",
               spent: Money.USD.make(15),
@@ -148,7 +148,7 @@ it.effect("reads the member's Go allowance and budgets from the Console they sig
         },
       ],
     })
-    // Console reads the workspace from x-org-id; inference, which serves Go, from x-opencode-org-id.
+    // Console reads the workspace from x-org-id; inference, which serves Go, from x-eisencode-org-id.
     expect(
       requests
         .map((request) => ({
@@ -166,7 +166,7 @@ it.effect("reads the member's Go allowance and budgets from the Console they sig
       {
         url: "https://dev.opencode.ai/zen/go/v1/usage",
         authorization: "Bearer console-access",
-        workspace: [["x-opencode-org-id", "wrk_anomaly"]],
+        workspace: [["x-eisencode-org-id", "wrk_anomaly"]],
       },
     ])
   }),

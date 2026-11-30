@@ -3,7 +3,7 @@ import en from "./en"
 type Keys = keyof typeof en
 
 export const dict = {
-  "desktop.menu.app": "OpenCode",
+  "desktop.menu.app": "eisencode",
   "desktop.menu.file": "फाइल",
   "desktop.menu.edit": "सम्पादन गर्नुहोस्",
   "desktop.menu.view": "हेर्नुहोस्",
@@ -133,8 +133,8 @@ export const dict = {
   "dialog.provider.empty": "कुनै प्रदायक भेटिएन",
   "dialog.provider.group.popular": "लोकप्रिय",
   "dialog.provider.tag.recommended": "सिफारिस गर्नुभयो",
-  "dialog.provider.opencode.note": "Claude, GPT, Gemini र थप सहित क्युरेट गरिएका मोडेलहरू",
-  "dialog.provider.opencode.tagline": "भरपर्दो अनुकूलित मोडेलहरू",
+  "dialog.provider.eisen.note": "Claude, GPT, Gemini र थप सहित क्युरेट गरिएका मोडेलहरू",
+  "dialog.provider.eisen.tagline": "भरपर्दो अनुकूलित मोडेलहरू",
   "dialog.provider.opencodeGo.tagline": "सबैको लागि कम लागत सदस्यता",
   "dialog.provider.copilot.note": "GitHub Copilot मार्फत कोडिङ सहायताका लागि AI मोडेलहरू",
   "dialog.provider.openai.note": "छिटो, सक्षम सामान्य AI कार्यहरूको लागि GPT मोडेलहरू",
@@ -563,7 +563,7 @@ export const dict = {
   "settings.extensions.tab.mcps": "MCPs",
   "settings.extensions.tab.skills": "सीपहरू",
   "settings.extensions.availableAll": "सबै परियोजनामा उपलब्ध",
-  "settings.extensions.manageConfig": "opencode.json मा व्यवस्थापन गर्नुहोस्",
+  "settings.extensions.manageConfig": "eisencode.json मा व्यवस्थापन गर्नुहोस्",
   "settings.extensions.addSkills": "सीपहरू कसरी थप्ने",
   "project.settings.extensions.description": "यस परियोजनामा उपलब्ध विस्तारहरू हेर्नुहोस्",
   "project.settings.extensions.tab.lsps": "LSPs",
@@ -673,7 +673,7 @@ export const dict = {
   "settings.about.otherContributor.other": "अन्य {{count}}",
   "settings.about.firstPublished": "पहिलो पटक मिसौरी, संयुक्त राज्य अमेरिकामा प्रकाशित",
   "settings.about.firstIllustrated": "पहिलो पटक लन्डन, इङ्ग्ल्यान्डमा चित्रित",
-  "settings.about.website": "www.opencode.ai",
+  "settings.about.website": "www.eisencode.waivy.dev",
   "settings.about.description": "OpenCode, खुला स्रोत कोडिङ एजेन्ट",
   "settings.about.trademark": "OpenCode, Anomaly Innovations, Inc. को दर्ता गरिएको ट्रेडमार्क हो।",
   "settings.about.typeset": "Inter र IBM Plex Mono मा अक्षर संयोजन",
@@ -920,8 +920,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "जडान गर्नुहोस्",
   "provider.connect.breadcrumb.label": "जडानका चरणहरू",
   "provider.connect.methods.description": "{{provider}} कसरी जडान गर्ने छान्नुहोस्।",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "फेरि प्रयास गर्नुहोस्",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console को सेवा-खाता API कुञ्जी प्रयोग गरेर जडान गर्नुहोस्।",

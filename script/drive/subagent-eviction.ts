@@ -19,7 +19,7 @@ export default OpenCodeDriver.use(
       username: "Demo",
       agents: { reviewer: { mode: "subagent", description: "Review the fixture" } },
     },
-    tuiConfig: { theme: { name: "opencode", mode: "dark" }, animations: false, tabs: { mode: "off" } },
+    tuiConfig: { theme: { name: "eisencode", mode: "dark" }, animations: false, tabs: { mode: "off" } },
     project: { git: true, files: { "README.md": "# Parent fixture\n", "child/README.md": "# Child fixture\n" } },
   },
   ({ ui, llm, tui, opencode, artifacts, tools }) =>

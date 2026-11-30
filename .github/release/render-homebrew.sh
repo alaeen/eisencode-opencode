@@ -17,7 +17,7 @@ class OpencodeV2 < Formula
   license "MIT"
 
   depends_on "ripgrep"
-  conflicts_with "opencode", because: "both install an opencode binary"
+  conflicts_with "eisencode", because: "both install an opencode binary"
 
   on_macos do
     if Hardware::CPU.arm?
@@ -40,7 +40,7 @@ class OpencodeV2 < Formula
   end
 
   def install
-    bin.install "opencode"
+    bin.install "eisencode"
   end
 end
 FORMULA

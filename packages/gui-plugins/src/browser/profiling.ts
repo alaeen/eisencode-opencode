@@ -228,7 +228,7 @@ export function createProfiling(
         gzipSync(
           JSON.stringify({
             traceEvents,
-            metadata: { source: "opencode", scope: "renderer-process", processId: effect.pid },
+            metadata: { source: "eisencode", scope: "renderer-process", processId: effect.pid },
           }),
         ),
         [...effect.resources],

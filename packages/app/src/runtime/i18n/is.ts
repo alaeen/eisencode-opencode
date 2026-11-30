@@ -1,7 +1,7 @@
 import { DESKTOP_NATIVE_KEYS } from "./desktop-native"
 
 const desktop = [
-  "OpenCode",
+  "eisencode",
   "Skrá",
   "Breyta",
   "Skoða",
@@ -141,8 +141,8 @@ export const dict = {
   "dialog.provider.empty": "Engar veitendur fundust",
   "dialog.provider.group.popular": "Vinsælt",
   "dialog.provider.tag.recommended": "Mælt er með",
-  "dialog.provider.opencode.note": "Sýndar gerðir þar á meðal Claude, GPT, Gemini og fleira",
-  "dialog.provider.opencode.tagline": "Áreiðanleg bjartsýni módel",
+  "dialog.provider.eisen.note": "Sýndar gerðir þar á meðal Claude, GPT, Gemini og fleira",
+  "dialog.provider.eisen.tagline": "Áreiðanleg bjartsýni módel",
   "dialog.provider.opencodeGo.tagline": "Lággjaldaáskrift fyrir alla",
   "dialog.provider.copilot.note": "AI módel fyrir kóðaaðstoð í gegnum GitHub Copilot",
   "dialog.provider.openai.note": "GPT gerðir fyrir hröð, fær almenn gervigreind verkefni",
@@ -672,7 +672,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} aðrir",
   "settings.about.firstPublished": "Fyrst gefin út í Missouri í Bandaríkjunum",
   "settings.about.firstIllustrated": "Fyrst myndskreytt í London á Englandi",
-  "settings.about.website": "www.opencode.ai",
+  "settings.about.website": "www.eisencode.waivy.dev",
   "settings.about.description": "OpenCode, opinn kóðunaraðili",
   "settings.about.trademark": "OpenCode er skráð vörumerki Anomaly Innovations, Inc.",
   "settings.about.typeset": "Tegund í Inter og IBM Plex Mono",
@@ -911,8 +911,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Tengja",
   "provider.connect.breadcrumb.label": "Tengingarskref",
   "provider.connect.methods.description": "Veldu hvernig á að tengja {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "Reyna aftur",
   "provider.connect.console.serviceKeyDescription": "Tengjast með API-lykli þjónustureiknings frá OpenCode Console.",
   "provider.connect.console.instructions":

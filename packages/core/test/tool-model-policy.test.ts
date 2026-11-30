@@ -206,7 +206,7 @@ const setupContext = Effect.gen(function* () {
       description: "Move session",
       input: Schema.Struct({}),
       output: Schema.String,
-      options: { namespace: "opencode", codemode: { pinned: true } },
+      options: { namespace: "eisencode", codemode: { pinned: true } },
       execute: () => Effect.succeed({ output: "moved" }),
     })
   })

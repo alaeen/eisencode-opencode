@@ -54,7 +54,7 @@ const serve = (dir: string) =>
     },
   )
 
-const base = "http://opencode.local/api/experimental"
+const base = "http://eisencode.local/api/experimental"
 const unknown = `video_${"0".repeat(12)}${"A".repeat(14)}`
 
 it.live("generates a video in the background and serves its blob with Range and ETag support", () =>

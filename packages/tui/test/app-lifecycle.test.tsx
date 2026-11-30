@@ -256,7 +256,7 @@ test("SIGHUP clears title and disposes scoped resources once", async () => {
   })
   const setTitle = setup.renderer.setTerminalTitle.bind(setup.renderer)
   setup.renderer.setTerminalTitle = (title) => {
-    if (title === "OpenCode") started()
+    if (title === "eisencode") started()
     setTitle(title)
   }
   const listeners = new Set(process.listeners("SIGHUP"))
@@ -457,7 +457,7 @@ test("session title generated while an untitled session is loading remains visib
 
     const generated = titles.lastIndexOf("OC | Generated title")
     expect(generated).toBeGreaterThan(-1)
-    expect(titles.slice(generated + 1)).not.toContain("OpenCode")
+    expect(titles.slice(generated + 1)).not.toContain("eisencode")
     setup.renderer.destroy()
     await task
   } finally {
@@ -1837,10 +1837,10 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "opencode" }
+  const model = { id: "big-pickle", providerID: "eisencode" }
   const freeModel = {
     id: "big-pickle",
-    providerID: "opencode",
+    providerID: "eisencode",
     name: "Big Pickle",
     status: "active",
     cost: [{ input: 0, output: 0, cache: { read: 0, write: 0 } }],
@@ -1890,8 +1890,8 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode Zen" },
-            ...(authorized ? [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] : []),
+            { id: "eisencode", name: "OpenCode Zen" },
+            ...(authorized ? [{ id: "opencode-go", integrationID: "eisencode", name: "OpenCode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model")
@@ -1904,7 +1904,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
           location,
           data: [
             {
-              id: "opencode",
+              id: "eisencode",
               name: "OpenCode Console",
               methods: [
                 {
@@ -2137,10 +2137,10 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "opencode" }
+  const model = { id: "big-pickle", providerID: "eisencode" }
   const freeModel = {
     id: "big-pickle",
-    providerID: "opencode",
+    providerID: "eisencode",
     name: "Big Pickle",
     status: "active",
     cost: [{ input: 0, output: 0, cache: { read: 0, write: 0 } }],
@@ -2196,8 +2196,8 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode Zen" },
-            ...(goEntitled ? [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] : []),
+            { id: "eisencode", name: "OpenCode Zen" },
+            ...(goEntitled ? [{ id: "opencode-go", integrationID: "eisencode", name: "OpenCode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model") {
@@ -2212,7 +2212,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           location,
           data: [
             {
-              id: "opencode",
+              id: "eisencode",
               name: "OpenCode Console",
               methods: [
                 { id: "device", type: "oauth", label: "OpenCode Console account" },
@@ -2558,7 +2558,7 @@ test("free usage limit claims suppression atomically across two TUI instances an
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "opencode" }
+  const model = { id: "big-pickle", providerID: "eisencode" }
   const error = {
     type: "provider.free-limit",
     message: "Free usage limit reached.",
@@ -2750,7 +2750,7 @@ test("free usage limit modal manages animation FPS and adapts to 44x24 and 60x12
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
   }
-  const model = { id: "big-pickle", providerID: "opencode" }
+  const model = { id: "big-pickle", providerID: "eisencode" }
   const error = {
     type: "provider.free-limit",
     message: "Free usage limit reached.",

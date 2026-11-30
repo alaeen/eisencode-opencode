@@ -8,7 +8,7 @@ import { ConsoleAccess } from "../../console-access.js"
 import { IntegrationConnection } from "../../integration/connection.js"
 
 /** The `GET /api/v2/config` response header Console sends while the caller may share artifacts. */
-export const header = "x-opencode-artifacts"
+export const header = "x-eisencode-artifacts"
 const providerID = "console"
 
 type Connection = NonNullable<Effect.Success<ReturnType<Context["integration"]["connection"]["active"]>>>

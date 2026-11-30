@@ -28,7 +28,7 @@ const boot = Effect.gen(function* () {
     location: { directory: dir.path },
     request: (method: string, route: string, body?: unknown) =>
       Effect.promise(async () => {
-        const response = await server.fetch(`http://opencode.local${route}`, {
+        const response = await server.fetch(`http://eisencode.local${route}`, {
           method,
           headers: { "content-type": "application/json" },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -36,7 +36,7 @@ const boot = Effect.gen(function* () {
         return { status: response.status, body: await response.text() }
       }),
     api: OpenCode.make({
-      baseUrl: "http://opencode.local",
+      baseUrl: "http://eisencode.local",
       fetch: Object.assign(
         (input: string | URL | Request, init?: RequestInit) => server.handler(new Request(input, init)),
         { preconnect: fetch.preconnect },

@@ -56,10 +56,10 @@ export default bench({
     // `--base exe:<path> --head exe:<path>`, or channels with `--base app:opencode-beta`.
     // Launches keep the GPU shader caches earlier launches of the same build compiled (strobe's `gpuCache: "warm"`),
     // as a returning user's machine has them.
-    desktop: app("opencode"),
+    desktop: app("eisencode"),
     // Right after an install the driver and Chromium have compiled none of the app's shaders: every launch starts
     // with empty GPU shader caches.
-    install: app("opencode", { gpuCache: "cold" }),
+    install: app("eisencode", { gpuCache: "cold" }),
     // A contributor's `bun dev:desktop` in each variant's checkout, isolated under the launch's home.
     dev: command("bun dev:desktop", {
       unset: ["OPENCODE_*", "OTEL_*", "SENTRY_*"],
@@ -141,7 +141,7 @@ export default bench({
   // that holds its registration.
   async teardown() {
     if (!devHome) return
-    await Service.stop({ file: join(devHome, "desktop", "opencode", "service-local.json") })
+    await Service.stop({ file: join(devHome, "desktop", "eisencode", "service-local.json") })
     devHome = undefined
   },
 })
@@ -172,7 +172,7 @@ function skipOnboarding(ctx: LaunchContext<unknown>) {
 const services = new Map<string, number>()
 
 async function warmService(ctx: LaunchContext<unknown>) {
-  const registration = join(ctx.home!, ".local", "state", "opencode", "service.json")
+  const registration = join(ctx.home!, ".local", "state", "eisencode", "service.json")
 
   if (await answers(registration)) return
 

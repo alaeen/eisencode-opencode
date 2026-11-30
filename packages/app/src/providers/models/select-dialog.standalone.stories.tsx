@@ -71,7 +71,7 @@ const models: StoryModel[] = [
   makeModel({
     id: "big-pickle",
     name: "Big Pickle",
-    providerID: "opencode",
+    providerID: "eisencode",
     providerName: "OpenCode Zen",
     family: "pickle",
     inputCost: 0,
@@ -80,7 +80,7 @@ const models: StoryModel[] = [
   makeModel({
     id: "claude-opus-5-5",
     name: "Claude Opus 5.5",
-    providerID: "opencode",
+    providerID: "eisencode",
     providerName: "OpenCode Zen",
     family: "claude-opus",
     inputCost: 5,
@@ -211,7 +211,7 @@ export const LongList = {
 export const ProviderOnly = {
   render: () => (
     <DialogStoryRuntime>
-      <SelectorStory provider="opencode" />
+      <SelectorStory provider="eisencode" />
     </DialogStoryRuntime>
   ),
 }

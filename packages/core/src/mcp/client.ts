@@ -555,7 +555,7 @@ export const connect = Effect.fnUntraced(function* (options: ConnectOptions) {
           args,
           cwd: McpStdio.resolveCwd(options.directory, config.cwd),
           environment: {
-            ...(command === "opencode" ? { BUN_BE_BUN: "1" } : {}),
+            ...(command === "eisencode" ? { BUN_BE_BUN: "1" } : {}),
             ...config.environment,
           },
         }).pipe(Effect.flatMap((transport) => initialize(transport, protocol)))
@@ -939,7 +939,7 @@ export const connect = Effect.fnUntraced(function* (options: ConnectOptions) {
               {
                 name: input.name,
                 arguments: input.args ?? {},
-                ...(input.sessionID === undefined ? {} : { _meta: { "ai.opencode/sessionID": input.sessionID } }),
+                ...(input.sessionID === undefined ? {} : { _meta: { "ai.eisencode/sessionID": input.sessionID } }),
               },
               {
                 signal: claim(signal, input),

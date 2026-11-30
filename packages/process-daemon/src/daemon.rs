@@ -32,7 +32,7 @@ fn resolve_runtime_root(state: Option<PathBuf>, home: Option<PathBuf>) -> PathBu
         .filter(|path| path.is_absolute())
         .or_else(|| home.map(|home| home.join(".local").join("state")))
         .unwrap_or_else(std::env::temp_dir)
-        .join("opencode")
+        .join("eisencode")
         .join("pty")
 }
 

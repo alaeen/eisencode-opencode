@@ -50,7 +50,7 @@ const typesafe = recordedTests({
 
 const opencode = recordedTests({
   prefix: "opencode-decision",
-  provider: "opencode",
+  provider: "eisencode",
   protocol: "system-one",
   requires: ["EISENCODE_API_KEY"],
   metadata: { model: "jev-1.13-free" },

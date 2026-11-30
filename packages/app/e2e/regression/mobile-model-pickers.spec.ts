@@ -290,21 +290,21 @@ test("model dialog toggles a favorite from the keyboard and leads with favorite 
   const sections = dialog.locator('[data-slot="search-list-header"]')
   const search = dialog.getByRole("combobox", { name: "Search models", exact: true })
   await model.click()
-  await expect(sections).toHaveText(["OpenCode"])
+  await expect(sections).toHaveText(["eisencode"])
   await search.press("ArrowDown")
   await search.press("ArrowDown")
   await search.press("ControlOrMeta+f")
-  await expect(sections).toHaveText(["Favorites", "OpenCode"])
+  await expect(sections).toHaveText(["Favorites", "eisencode"])
   // A favorite leaves its provider group, so the model is listed once.
   await expect(dialog.locator('[data-option-key="opencode:mobile-c"]')).toHaveCount(1)
   await dialog.locator('[data-option-key="opencode:mobile-b"]').click()
   await expect(model).toHaveText("Mobile Model B")
 
   await model.click()
-  await expect(sections).toHaveText(["Favorites", "Recent", "OpenCode"])
+  await expect(sections).toHaveText(["Favorites", "Recent", "eisencode"])
   await expect(dialog.locator('[data-option-key="opencode:mobile-b"]')).toHaveAttribute("aria-current", "true")
   await search.fill("Mobile")
-  await expect(sections).toHaveText(["OpenCode"])
+  await expect(sections).toHaveText(["eisencode"])
   await search.press("Escape")
   await expect(dialog).toBeHidden()
   // The dialog opens on its first row with the search focused, not on the selected model further down.
@@ -313,7 +313,7 @@ test("model dialog toggles a favorite from the keyboard and leads with favorite 
   await expect(dialog.locator('[data-option-key="opencode:mobile-c"]')).toHaveAttribute("data-active", "")
   await expect(dialog.locator('[data-option-key="opencode:mobile-b"]')).not.toHaveAttribute("data-active")
   await search.press("ControlOrMeta+f")
-  await expect(sections).toHaveText(["Recent", "OpenCode"])
+  await expect(sections).toHaveText(["Recent", "eisencode"])
   await expect(dialog.locator('[data-option-key="opencode:mobile-c"]')).toHaveAttribute("data-active", "")
 })
 
@@ -384,13 +384,13 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
     ...fixture,
     sessions: fixture.sessions.map((session) => ({
       ...session,
-      model: { id: "mobile-a", providerID: "opencode", variant: "balanced" },
+      model: { id: "mobile-a", providerID: "eisencode", variant: "balanced" },
     })),
     provider: {
       all: [
         {
-          id: "opencode",
-          name: "OpenCode",
+          id: "eisencode",
+          name: "eisencode",
           models: Object.fromEntries(
             ["a", "b", "c"].map((id) => [
               `mobile-${id}`,
@@ -410,8 +410,8 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
           ),
         },
       ],
-      connected: ["opencode"],
-      default: { providerID: "opencode", modelID: "mobile-a" },
+      connected: ["eisencode"],
+      default: { providerID: "eisencode", modelID: "mobile-a" },
     },
     pageMessages: () => ({ items: [] }),
   })
@@ -421,7 +421,7 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
     localStorage.setItem(
       "opencode.global.dat:model",
       JSON.stringify({
-        user: ["a", "b", "c"].map((id) => ({ providerID: "opencode", modelID: `mobile-${id}`, visibility: "show" })),
+        user: ["a", "b", "c"].map((id) => ({ providerID: "eisencode", modelID: `mobile-${id}`, visibility: "show" })),
         recent: [],
         variant: {},
       }),

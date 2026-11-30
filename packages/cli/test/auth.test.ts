@@ -81,7 +81,7 @@ describe("auth command", () => {
         return Response.json(
           located(
             [
-              { id: "opencode", name: "OpenCode Zen" },
+              { id: "eisencode", name: "OpenCode Zen" },
               { id: "anthropic", name: "Anthropic" },
               { id: "opencode-go", name: "OpenCode Go" },
             ].map((integration) => ({
@@ -144,14 +144,14 @@ describe("auth command", () => {
   test.each([
     { id: "openai", method: "browser", form: undefined, args: [], answer: undefined },
     {
-      id: "opencode",
+      id: "eisencode",
       method: "device",
       form: consoleForm,
       args: [],
       answer: { server: "https://eisencode.waivy.dev/console" },
     },
     {
-      id: "opencode",
+      id: "eisencode",
       method: "device",
       form: consoleForm,
       args: ["--answer", "server=https://staging.example.com/console"],

@@ -3,7 +3,7 @@ import { define } from "@eisencode/plugin/effect/plugin"
 import { Integration } from "../../integration.js"
 
 export const LLMGatewayPlugin = define({
-  id: "opencode.provider.llmgateway",
+  id: "eisencode.provider.llmgateway",
   effect: Effect.fn(function* (ctx) {
     const integrations = yield* Integration.Service
     const configured = new Set((yield* integrations.list()).map((integration) => integration.id))
@@ -17,8 +17,8 @@ export const LLMGatewayPlugin = define({
           provider.headers = {
             ...provider.headers,
             "HTTP-Referer": "https://eisencode.waivy.dev/",
-            "X-Title": "opencode",
-            "X-Source": "opencode",
+            "X-Title": "eisencode",
+            "X-Source": "eisencode",
           }
         })
       }

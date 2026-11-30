@@ -42,8 +42,8 @@ describe("LLMGatewayPlugin", () => {
       expect((yield* catalog.get(Provider.ID.make("llmgateway")))?.headers).toEqual({
         Existing: "value",
         "HTTP-Referer": "https://eisencode.waivy.dev/",
-        "X-Title": "opencode",
-        "X-Source": "opencode",
+        "X-Title": "eisencode",
+        "X-Source": "eisencode",
       })
       expect((yield* catalog.get(Provider.ID.openrouter))?.headers).toBeUndefined()
     }),

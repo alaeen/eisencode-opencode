@@ -80,7 +80,7 @@ brew install --cask opencode-desktop
 
 #### インストールディレクトリ
 
-インストールスクリプトは、OpenCode を `$HOME/.opencode/bin` にインストールします。
+インストールスクリプトは、OpenCode を `$HOME/.eisencode/bin` にインストールします。
 
 ### Agents
 
@@ -107,7 +107,7 @@ OpenCode に貢献したい場合は、Pull Request を送る前に [contributin
 
 ### OpenCode の上に構築する
 
-OpenCode に関連するプロジェクトで、名前に "opencode"（例: "opencode-dashboard" や "opencode-mobile"）を含める場合は、そのプロジェクトが OpenCode チームによって作られたものではなく、いかなる形でも関係がないことを README に明記してください。
+OpenCode に関連するプロジェクトで、名前に "eisencode"（例: "opencode-dashboard" や "opencode-mobile"）を含める場合は、そのプロジェクトが OpenCode チームによって作られたものではなく、いかなる形でも関係がないことを README に明記してください。
 
 ---
 

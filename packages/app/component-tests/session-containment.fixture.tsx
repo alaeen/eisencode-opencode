@@ -52,12 +52,12 @@ export function mountContainment(markup: string, delivery: "text" | "tool") {
                 <Show
                   when={pending()}
                   fallback={
-                    <SessionPreview title="Containment" description="opencode" document={history} timelineDetail={detail} />
+                    <SessionPreview title="Containment" description="eisencode" document={history} timelineDetail={detail} />
                   }
                 >
                   <SessionPreview
                     title="Containment"
-                    description="opencode"
+                    description="eisencode"
                     document={history}
                     timelineDetail={detail}
                     request={{ type: "permission", value: activePermissionRequest }}

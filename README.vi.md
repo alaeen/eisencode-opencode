@@ -80,7 +80,7 @@ brew install --cask opencode-desktop
 
 #### Thư mục cài đặt
 
-Tập lệnh cài đặt sẽ cài OpenCode vào `$HOME/.opencode/bin`.
+Tập lệnh cài đặt sẽ cài OpenCode vào `$HOME/.eisencode/bin`.
 
 ### Agents (Đại diện)
 
@@ -107,7 +107,7 @@ Nếu bạn muốn đóng góp cho OpenCode, vui lòng đọc [tài liệu hư�
 
 ### Xây dựng trên nền tảng OpenCode
 
-Nếu bạn đang làm việc trên một dự án liên quan đến OpenCode và sử dụng "opencode" như một phần của tên dự án, ví dụ "opencode-dashboard" hoặc "opencode-mobile", vui lòng thêm một ghi chú vào README của bạn để làm rõ rằng dự án đó không được xây dựng bởi đội ngũ OpenCode và không liên kết với chúng tôi dưới bất kỳ hình thức nào.
+Nếu bạn đang làm việc trên một dự án liên quan đến OpenCode và sử dụng "eisencode" như một phần của tên dự án, ví dụ "opencode-dashboard" hoặc "opencode-mobile", vui lòng thêm một ghi chú vào README của bạn để làm rõ rằng dự án đó không được xây dựng bởi đội ngũ OpenCode và không liên kết với chúng tôi dưới bất kỳ hình thức nào.
 
 ---
 

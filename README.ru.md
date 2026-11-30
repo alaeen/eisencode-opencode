@@ -80,7 +80,7 @@ brew install --cask opencode-desktop
 
 #### Каталог установки
 
-Скрипт установки устанавливает OpenCode в `$HOME/.opencode/bin`.
+Скрипт установки устанавливает OpenCode в `$HOME/.eisencode/bin`.
 
 ### Agents
 
@@ -107,7 +107,7 @@ brew install --cask opencode-desktop
 
 ### Разработка на базе OpenCode
 
-Если вы делаете проект, связанный с OpenCode, и используете "opencode" как часть имени (например, "opencode-dashboard" или "opencode-mobile"), добавьте примечание в README, чтобы уточнить, что проект не создан командой OpenCode и не аффилирован с нами.
+Если вы делаете проект, связанный с OpenCode, и используете "eisencode" как часть имени (например, "opencode-dashboard" или "opencode-mobile"), добавьте примечание в README, чтобы уточнить, что проект не создан командой OpenCode и не аффилирован с нами.
 
 ---
 

@@ -1851,7 +1851,7 @@ export type ExperimentalMcpDisconnectOperation<E = never> = (
 export type ExperimentalMcpClientTokenInput = {
   readonly location?: { readonly directory?: string | undefined } | undefined
   readonly name: string
-  readonly "x-opencode-ticket"?: string | undefined
+  readonly "x-eisencode-ticket"?: string | undefined
 }
 export type ExperimentalMcpClientTokenOutput = {
   readonly location: Location.PublicRef
@@ -2249,7 +2249,7 @@ export type PtyRemoveOperation<E = never> = (input: PtyRemoveInput) => Effect.Ef
 export type PtyConnectTokenInput = {
   readonly ptyID: Pty.ID
   readonly location?: { readonly directory?: string | undefined } | undefined
-  readonly "x-opencode-ticket"?: string | undefined
+  readonly "x-eisencode-ticket"?: string | undefined
 }
 export type PtyConnectTokenOutput = { readonly location: Location.PublicRef; readonly data: PtyTicket.ConnectToken }
 export type PtyConnectTokenOperation<E = never> = (
@@ -2427,7 +2427,7 @@ export type ExperimentalPersistentPtyRemoveOperation<E = never> = (
 
 export type ExperimentalPersistentPtyConnectTokenInput = {
   readonly ptyID: Pty.ID
-  readonly "x-opencode-ticket"?: string | undefined
+  readonly "x-eisencode-ticket"?: string | undefined
 }
 export type ExperimentalPersistentPtyConnectTokenOutput = PtyTicket.ConnectToken
 export type ExperimentalPersistentPtyConnectTokenOperation<E = never> = (

@@ -24,13 +24,13 @@ import { brandSvgs } from "./brand"
  * when it opens.
  */
 
-export type Product = "opencode" | "console" | "data" | "docs"
+export type Product = "eisencode" | "console" | "data" | "docs"
 
 /**
  * The OpenCode products, in the menu's order, each at a `path` on opencode.ai (the host's `link` resolves it).
  */
 export const products: { id: Product; name: string; path: string }[] = [
-  { id: "opencode", name: "OpenCode", path: "/" },
+  { id: "eisencode", name: "eisencode", path: "/" },
   { id: "console", name: "Console", path: "/console" },
   { id: "data", name: "Data", path: "/data" },
   { id: "docs", name: "Docs", path: "/docs" },

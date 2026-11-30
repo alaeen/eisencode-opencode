@@ -33,13 +33,13 @@ export function getEisenTheme() {
   return eisenTheme
 }
 
-/** The default "opencode" theme. */
+/** The default "eisencode" theme. */
 export function getOpenCodeTheme() {
-  opencodeTheme ??= parseThemeDocument(opencode, "opencode") as BothModes
+  opencodeTheme ??= parseThemeDocument(opencode, "eisencode") as BothModes
   return opencodeTheme
 }
 
-/** The previous "opencode" theme, offered as "opencode-classic". */
+/** The previous "eisencode" theme, offered as "opencode-classic". */
 export function getOpenCodeClassicTheme() {
   opencodeClassicTheme ??= parseThemeDocument(opencodeClassic, "opencode-classic") as BothModes
   return opencodeClassicTheme

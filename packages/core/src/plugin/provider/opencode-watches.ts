@@ -11,7 +11,7 @@ import { Socket } from "effect/socket"
 import { WebSocketConstructor } from "../../effect/websocket-constructor.js"
 
 /** The `GET /api/v2/config` response header Console sends while the workspace has event watches. */
-export const header = "x-opencode-event-watches"
+export const header = "x-eisencode-event-watches"
 /**
  * The close code Console ends each socket's lease with, after 9.5 minutes or at the sign-in's expiry if sooner. The
  * client reconnects at once, without backoff, through the same authenticated upgrade.

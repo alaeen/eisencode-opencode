@@ -4,7 +4,7 @@ import { app, bench } from "@hona/strobe"
 
 export default bench({
   targets: {
-    desktop: app("opencode", { viewport: { width: 1366, height: 768 } }),
+    desktop: app("eisencode", { viewport: { width: 1366, height: 768 } }),
   },
 
   async setup({ page }) {

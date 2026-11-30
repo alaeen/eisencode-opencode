@@ -3,7 +3,7 @@ import en from "./en"
 type Keys = keyof typeof en
 
 export const dict = {
-  "desktop.menu.app": "OpenCode",
+  "desktop.menu.app": "eisencode",
   "desktop.menu.file": "ගොනුව",
   "desktop.menu.edit": "සංස්කරණය කරන්න",
   "desktop.menu.view": "බලන්න",
@@ -132,8 +132,8 @@ export const dict = {
   "dialog.provider.empty": "සපයන්නන් හමු නොවීය",
   "dialog.provider.group.popular": "ජනප්‍රියයි",
   "dialog.provider.tag.recommended": "නිර්දේශ කර ඇත",
-  "dialog.provider.opencode.note": "Claude, GPT, Gemini සහ තවත් දේ ඇතුළුව සංවෘත ආකෘති",
-  "dialog.provider.opencode.tagline": "විශ්වසනීය ප්රශස්ත මාදිලි",
+  "dialog.provider.eisen.note": "Claude, GPT, Gemini සහ තවත් දේ ඇතුළුව සංවෘත ආකෘති",
+  "dialog.provider.eisen.tagline": "විශ්වසනීය ප්රශස්ත මාදිලි",
   "dialog.provider.opencodeGo.tagline": "සෑම කෙනෙකුටම අඩු වියදම් දායකත්වයක්",
   "dialog.provider.copilot.note": "GitHub Copilot හරහා කේතීකරණ සහාය සඳහා AI ආකෘති",
   "dialog.provider.openai.note": "වේගවත්, හැකියාව ඇති සාමාන්‍ය AI කාර්යයන් සඳහා GPT මාදිලි",
@@ -561,7 +561,7 @@ export const dict = {
   "settings.extensions.tab.mcps": "MCP",
   "settings.extensions.tab.skills": "කුසලතා",
   "settings.extensions.availableAll": "සියලු ව්‍යාපෘති සඳහා ලබා ගත හැකිය",
-  "settings.extensions.manageConfig": "opencode.json තුළ කළමනාකරණය කරන්න",
+  "settings.extensions.manageConfig": "eisencode.json තුළ කළමනාකරණය කරන්න",
   "settings.extensions.addSkills": "කුසලතා එක් කරන ආකාරය",
   "project.settings.extensions.description": "මෙම ව්‍යාපෘතියට ඇති දිගු බලන්න",
   "project.settings.extensions.tab.lsps": "LSP",
@@ -669,7 +669,7 @@ export const dict = {
   "settings.about.otherContributor.other": "තවත් {{count}}",
   "settings.about.firstPublished": "මුලින්ම ඇමරිකා එක්සත් ජනපදයේ මිසූරිහි ප්‍රකාශයට පත් කරන ලදී",
   "settings.about.firstIllustrated": "මුලින්ම එංගලන්තයේ ලන්ඩන්හි රූප සටහන් කරන ලදී",
-  "settings.about.website": "www.opencode.ai",
+  "settings.about.website": "www.eisencode.waivy.dev",
   "settings.about.description": "OpenCode, විවෘත මූලාශ්‍ර කේතකරණ නියෝජිතයා",
   "settings.about.trademark": "OpenCode යනු Anomaly Innovations, Inc. හි ලියාපදිංචි වෙළඳ ලකුණකි.",
   "settings.about.typeset": "Inter සහ IBM Plex Mono අකුරුවලින් සකසා ඇත",
@@ -916,8 +916,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "සම්බන්ධ කරන්න",
   "provider.connect.breadcrumb.label": "සම්බන්ධ කිරීමේ පියවර",
   "provider.connect.methods.description": "{{provider}} සම්බන්ධ කරන ආකාරය තෝරන්න.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "නැවත උත්සාහ කරන්න",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console වෙතින් සේවා-ගිණුම් API යතුරක් භාවිතයෙන් සම්බන්ධ වන්න.",

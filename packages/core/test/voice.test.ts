@@ -197,7 +197,7 @@ it.effect(
         requests.map((req): (string | undefined)[] => [
           req.url,
           req.headers.authorization,
-          req.headers["x-opencode-org-id"],
+          req.headers["x-eisencode-org-id"],
         ]),
       ).toEqual([
         ["https://eisencode.waivy.dev/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
@@ -310,7 +310,7 @@ it.effect("lists voice models with availability and default without resolving cr
       yield* summary({ openai: [credential("chatgpt", "oauth")], opencode: [credential("console", "oauth")] }),
     ).toEqual({
       models: [
-        ["gpt-live-1", "opencode", true],
+        ["gpt-live-1", "eisencode", true],
         ["gpt-realtime-2.1", "openai", false],
         ["grok-voice-3.0", "xai", false],
         ["gemini-3.8-live", "google", false],

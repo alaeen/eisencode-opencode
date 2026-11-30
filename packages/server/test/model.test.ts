@@ -11,7 +11,7 @@ it.live("lists configured models filtered by type", () =>
     const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-model-endpoint-")))
     yield* Effect.promise(() =>
       fs.writeFile(
-        path.join(tmp.path, "opencode.json"),
+        path.join(tmp.path, "eisencode.json"),
         JSON.stringify({
           providers: {
             custom: {
@@ -30,7 +30,7 @@ it.live("lists configured models filtered by type", () =>
       models: { fetch: false },
     })
     yield* server.pluginsLoaded(tmp.path)
-    const url = new URL("/api/model", "http://opencode.local")
+    const url = new URL("/api/model", "http://eisencode.local")
     url.searchParams.set("location[directory]", tmp.path)
     const response = yield* Effect.promise(() => server.fetch(url))
 

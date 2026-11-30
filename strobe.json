@@ -2,7 +2,7 @@
   "build": { "command": "bun run build", "cwd": "packages/app", "output": "packages/app/dist" },
   "serve": { "command": "bun e2e/utils/serve.ts --host 127.0.0.1 --port {port}", "cwd": "packages/app" },
   "apps": {
-    "opencode": {
+    "eisencode": {
       "exe": {
         "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop/OpenCode.exe",
         "macos": "/Applications/OpenCode.app/Contents/MacOS/OpenCode"
@@ -21,10 +21,10 @@
         "AppData/Local/@opencodedesktop-updater": "a file, not a folder: the updater cannot stage a download while strobe measures"
       },
       "guard": [{ "file": "~/.local/state/opencode/service.json", "pid": "pid", "url": "url" }],
-      "protocols": ["opencode"]
+      "protocols": ["eisencode"]
     },
     "opencode-beta": {
-      "extends": "opencode",
+      "extends": "eisencode",
       "exe": {
         "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop.beta/OpenCode Beta.exe",
         "macos": "/Applications/OpenCode Beta.app/Contents/MacOS/OpenCode Beta"

@@ -26,11 +26,11 @@ const document = (experimental?: ConstructorParameters<typeof ConfigExperimental
     info: new Info(experimental === undefined ? {} : { experimental: new ConfigExperimental.Info(experimental) }),
   })
 
-// todo and opencode_api are opt-in only, so the build defaults and both wildcards leave them off.
+// todo and eisencode_api are opt-in only, so the build defaults and both wildcards leave them off.
 const every = (state: Flag.State): Record<Flag.Key, Flag.State> => ({
   ...Record.map(ConfigFlag.registry, () => state),
   todo: { enabled: false, source: "default" },
-  opencode_api: { enabled: false, source: "default" },
+  eisencode_api: { enabled: false, source: "default" },
 })
 
 describe("Flag.resolve", () => {
@@ -60,14 +60,14 @@ describe("Flag.resolve", () => {
     })
   })
 
-  test("opencode_api turns on only by name, and only in local and dev builds", () => {
-    const resolve = (channel: string, overrides?: string, experimental?: { opencode_api?: boolean }) =>
-      Flag.resolve({ entries: experimental ? [document(experimental)] : [], channel, overrides }).opencode_api
+  test("eisencode_api turns on only by name, and only in local and dev builds", () => {
+    const resolve = (channel: string, overrides?: string, experimental?: { eisencode_api?: boolean }) =>
+      Flag.resolve({ entries: experimental ? [document(experimental)] : [], channel, overrides }).eisencode_api
     expect(resolve("dev", "all")).toEqual({ enabled: false, source: "default" })
-    expect(resolve("local", "opencode_api")).toEqual({ enabled: true, source: "env" })
-    expect(resolve("dev", undefined, { opencode_api: true })).toEqual({ enabled: true, source: "config" })
+    expect(resolve("local", "eisencode_api")).toEqual({ enabled: true, source: "env" })
+    expect(resolve("dev", undefined, { eisencode_api: true })).toEqual({ enabled: true, source: "config" })
     for (const channel of ["beta", "latest", "my-branch", "unknown"])
-      expect([resolve(channel, "opencode_api"), resolve(channel, undefined, { opencode_api: true })]).toEqual([
+      expect([resolve(channel, "eisencode_api"), resolve(channel, undefined, { eisencode_api: true })]).toEqual([
         { enabled: false, source: "default" },
         { enabled: false, source: "default" },
       ])

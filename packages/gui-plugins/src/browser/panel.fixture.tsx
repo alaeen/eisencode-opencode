@@ -735,7 +735,7 @@ export function browserPaneFixture(input: PaneHost | StoryHost) {
 
     const fake = {
       ...base,
-      app: { name: "opencode", version: "", channel: "dev", platform: "desktop", packaged: false },
+      app: { name: "eisencode", version: "", channel: "dev", platform: "desktop", packaged: false },
       use: (token: { readonly id: string }) => (token.id === BrowserHistory.id ? historyLive : live),
       // The plugin instance's lifetime, which the model's calls to main's history end with.
       signal: new AbortController().signal,
@@ -1543,7 +1543,7 @@ export function mountBrowserRegion(input: RegionHost) {
       remove() {},
     })
 
-    const about: App = { name: "opencode", version: "", channel: "dev", platform: "desktop", packaged: false }
+    const about: App = { name: "eisencode", version: "", channel: "dev", platform: "desktop", packaged: false }
     const locale: Locale = { locale: () => "en", direction: () => "ltr" }
     const appearance: Appearance = { font: () => "monospace", mode: () => "light" }
     const router: Router = { routing: () => false, path: () => "/" }

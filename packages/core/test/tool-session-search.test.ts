@@ -76,9 +76,9 @@ describe("SessionSearchTools", () => {
       const listed = yield* tools.list()
       const searchTool = listed.find((def) => def.name === "search")
       const readTool = listed.find((def) => def.name === "read")
-      expect(searchTool?.options?.namespace).toBe("opencode.session")
+      expect(searchTool?.options?.namespace).toBe("eisencode.session")
       expect(searchTool?.options?.codemode).toBe(true)
-      expect(readTool?.options?.namespace).toBe("opencode.session")
+      expect(readTool?.options?.namespace).toBe("eisencode.session")
       expect(readTool?.options?.codemode).toBe(true)
     }),
   )
@@ -156,17 +156,17 @@ describe("SessionSearchTools", () => {
       yield* SessionSearchTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
 
       // Defaults to the caller's project; scope: "all" widens it.
-      const searched = yield* runCode(tools, `return await tools.opencode.session.search({ query: "walrus" })`)
+      const searched = yield* runCode(tools, `return await tools.eisencode.session.search({ query: "walrus" })`)
       expect(searched.status).toBe("completed")
       const scoped = JSON.parse(searched.content?.[0]?.type === "text" ? searched.content[0].text : "")
       expect(scoped.results.map((r: { sessionID: string }) => r.sessionID)).toEqual([targetSession])
-      const everywhere = yield* runCode(tools, `return await tools.opencode.session.search({ query: "walrus", scope: "all" })`)
+      const everywhere = yield* runCode(tools, `return await tools.eisencode.session.search({ query: "walrus", scope: "all" })`)
       const all = JSON.parse(everywhere.content?.[0]?.type === "text" ? everywhere.content[0].text : "")
       expect(all.results.map((r: { sessionID: string }) => r.sessionID).toSorted()).toEqual(["ses_elsewhere", targetSession].toSorted())
 
       const read = yield* runCode(
         tools,
-        `return await tools.opencode.session.read({ sessionID: ${JSON.stringify(targetSession)}, messageID: ${JSON.stringify(targetMessage)} })`,
+        `return await tools.eisencode.session.read({ sessionID: ${JSON.stringify(targetSession)}, messageID: ${JSON.stringify(targetMessage)} })`,
       )
       expect(read.status).toBe("completed")
       expect(JSON.parse(read.content?.[0]?.type === "text" ? read.content[0].text : "")).toMatchObject({

@@ -80,7 +80,7 @@ brew install --cask opencode-desktop
 
 #### 安裝目錄
 
-安裝腳本將 OpenCode 安裝到 `$HOME/.opencode/bin`。
+安裝腳本將 OpenCode 安裝到 `$HOME/.eisencode/bin`。
 
 ### Agents
 
@@ -106,7 +106,7 @@ OpenCode 內建了兩種 Agent，您可以使用 `Tab` 鍵快速切換。
 
 ### 基於 OpenCode 進行開發
 
-如果您正在開發與 OpenCode 相關的專案，並在名稱中使用了 "opencode"（例如 "opencode-dashboard" 或 "opencode-mobile"），請在您的 README 中加入聲明，說明該專案並非由 OpenCode 團隊開發，且與我們沒有任何隸屬關係。
+如果您正在開發與 OpenCode 相關的專案，並在名稱中使用了 "eisencode"（例如 "opencode-dashboard" 或 "opencode-mobile"），請在您的 README 中加入聲明，說明該專案並非由 OpenCode 團隊開發，且與我們沒有任何隸屬關係。
 
 ---
 

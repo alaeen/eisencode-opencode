@@ -3,13 +3,13 @@ import { Model } from "../../model.js"
 import { define } from "@eisencode/plugin/effect/plugin"
 
 export const OpenRouterPlugin = define({
-  id: "opencode.provider.openrouter",
+  id: "eisencode.provider.openrouter",
   effect: Effect.fn(function* (ctx) {
     yield* ctx.provider.transform((evt) => {
       for (const item of evt.list()) {
         if (item.provider.package !== "@eisencode/ai/providers/openrouter") continue
         evt.update(item.provider.id, (provider) => {
-          provider.headers = { ...provider.headers, "HTTP-Referer": "https://eisencode.waivy.dev/", "X-Title": "opencode" }
+          provider.headers = { ...provider.headers, "HTTP-Referer": "https://eisencode.waivy.dev/", "X-Title": "eisencode" }
         })
       }
     })

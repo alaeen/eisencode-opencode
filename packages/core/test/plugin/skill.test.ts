@@ -38,9 +38,9 @@ describe("SkillPlugin.Plugin", () => {
 
       expect(skills).toContainEqual(
         expect.objectContaining({
-          id: "opencode",
-          name: "OpenCode",
-          path: "skill://opencode/SKILL.md",
+          id: "eisencode",
+          name: "eisencode",
+          path: "skill://eisencode/SKILL.md",
           description: expect.stringContaining("any question about OpenCode itself"),
         }),
       )

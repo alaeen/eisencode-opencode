@@ -1,7 +1,7 @@
 import { DESKTOP_NATIVE_KEYS } from "./desktop-native"
 
 const desktop = [
-  "OpenCode",
+  "eisencode",
   "Datoteka",
   "Uredi",
   "Prikaz",
@@ -141,8 +141,8 @@ export const dict = {
   "dialog.provider.empty": "Nije pronađen nijedan pružatelj usluga",
   "dialog.provider.group.popular": "Popularan",
   "dialog.provider.tag.recommended": "Preporučeno",
-  "dialog.provider.opencode.note": "Odabrani modeli uključujući Claude, GPT, Gemini i druge",
-  "dialog.provider.opencode.tagline": "Pouzdani optimizirani modeli",
+  "dialog.provider.eisen.note": "Odabrani modeli uključujući Claude, GPT, Gemini i druge",
+  "dialog.provider.eisen.tagline": "Pouzdani optimizirani modeli",
   "dialog.provider.opencodeGo.tagline": "Niska cijena pretplate za sve",
   "dialog.provider.copilot.note": "AI modeli za pomoć kodiranja putem GitHub Copilot",
   "dialog.provider.openai.note": "GPT modeli za brze, sposobne opće AI zadatke",
@@ -682,7 +682,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} drugih",
   "settings.about.firstPublished": "Prvi put objavljeno u Missouriju, SAD",
   "settings.about.firstIllustrated": "Prvi put ilustrirano u Londonu, Engleska",
-  "settings.about.website": "www.opencode.ai",
+  "settings.about.website": "www.eisencode.waivy.dev",
   "settings.about.description": "OpenCode, agent za kodiranje otvorenog koda",
   "settings.about.trademark": "OpenCode je registrirani zaštitni znak Anomaly Innovations, Inc.",
   "settings.about.typeset": "Označeno u Inter i IBM Plex Mono",
@@ -930,8 +930,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Poveži",
   "provider.connect.breadcrumb.label": "Koraci povezivanja",
   "provider.connect.methods.description": "Odaberite način povezivanja za {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.eisen.name": "eisencode",
+  "provider.connect.eisen.freeName": "eisen Free",
   "provider.connect.console.retry": "Pokušaj ponovno",
   "provider.connect.console.serviceKeyDescription": "Povežite se API ključem servisnog računa iz OpenCode Consolea.",
   "provider.connect.console.instructions":

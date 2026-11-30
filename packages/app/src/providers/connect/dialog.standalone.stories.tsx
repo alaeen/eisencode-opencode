@@ -89,23 +89,23 @@ export const Picker = {
 }
 
 export const ChooseMethod = {
-  render: renderConnection("opencode"),
+  render: renderConnection("eisencode"),
 }
 
 /** OpenCode Console through a remote server: pick "API key (service account)" to see the note on a form. */
-export const ConsoleRemote = { render: renderConnection("opencode", { servers: [REMOTE_SERVER] }) }
+export const ConsoleRemote = { render: renderConnection("eisencode", { servers: [REMOTE_SERVER] }) }
 
 // Console with only its browser sign-in, so the story starts on the device code.
 const consoleAccountOnly: IntegrationInfo[] = [
   {
-    id: "opencode",
+    id: "eisencode",
     name: "OpenCode Console",
     methods: [{ type: "oauth", id: "console", label: "OpenCode Console account" }],
     connections: [],
   },
 ]
 
-export const ConsoleSignIn = { render: renderConnection("opencode", { integrations: consoleAccountOnly }) }
+export const ConsoleSignIn = { render: renderConnection("eisencode", { integrations: consoleAccountOnly }) }
 
 export const ApiKey = {
   render: renderConnection("openrouter"),
@@ -181,7 +181,7 @@ export const Failed = { render: renderConnection("acme-broken") }
 export const LockedRemoteServer = {
   render: () => (
     <DialogStoryRuntime servers={[STORY_LOCKED_SERVER]}>
-      <ProviderConnectionDialogStory provider="opencode" />
+      <ProviderConnectionDialogStory provider="eisencode" />
     </DialogStoryRuntime>
   ),
 }

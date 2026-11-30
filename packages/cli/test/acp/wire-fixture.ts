@@ -612,7 +612,7 @@ function startServer(options: WireOptions, changed: () => void) {
     commands: [reviewCommand],
     plugins: [
       {
-        id: "opencode.models.dev",
+        id: "eisencode.models.dev",
         source: { type: "builtin" },
         features: { server: true },
         state: { status: "active" },

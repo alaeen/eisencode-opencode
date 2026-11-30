@@ -127,7 +127,7 @@ export function make(input: {
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "opencode", args: ["auth", "login"], label: "OpenCode Login" },
+          "terminal-auth": { command: "eisencode", args: ["auth", "login"], label: "OpenCode Login" },
         }
       }
       return {
@@ -141,7 +141,7 @@ export function make(input: {
         },
         authMethods: [authMethod],
         _meta: { steering: { supported: true } },
-        agentInfo: { name: "OpenCode", version: EISENCODE_VERSION },
+        agentInfo: { name: "eisencode", version: EISENCODE_VERSION },
       }
     }),
     authenticate: Effect.fnUntraced(function* (params) {

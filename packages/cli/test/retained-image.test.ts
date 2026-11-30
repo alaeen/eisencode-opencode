@@ -67,7 +67,7 @@ windows("installed accepts package-manager and curl binaries only", () =>
     yield* Effect.addFinalizer(() => Effect.sync(() => (process.execPath = original)))
     const cases = [
       [path.join(home, ".bun", "install", "global", "node_modules", "@opencode", "cli", "bin", "opencode.exe"), true],
-      [path.join(home, ".opencode", "bin", "opencode.exe"), true],
+      [path.join(home, ".eisencode", "bin", "opencode.exe"), true],
       [
         path.join(
           home,
@@ -81,7 +81,7 @@ windows("installed accepts package-manager and curl binaries only", () =>
         ),
         true,
       ],
-      [path.join(home, "AppData", "Local", "Programs", "OpenCode", "resources", "opencode-cli.exe"), false],
+      [path.join(home, "AppData", "Local", "Programs", "eisencode", "resources", "opencode-cli.exe"), false],
       [path.join(home, "node_modules", "bun", "bin", "bun.exe"), false],
     ] as const
     const results = cases.map(([executable]) => {

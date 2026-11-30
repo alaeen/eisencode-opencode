@@ -13,7 +13,7 @@ import { ServerFetch } from "../src/fetch"
 
 const client = (handler: (request: Request) => Promise<Response>) =>
   OpenCode.make({
-    baseUrl: "http://opencode.local",
+    baseUrl: "http://eisencode.local",
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
     }),

@@ -26,7 +26,7 @@ const editPartID = "prt_0001_edit"
 
 const title = "Timeline collapse state regression"
 
-const model = { providerID: "opencode", modelID: "claude-opus-4-6", variant: "max" }
+const model = { providerID: "eisencode", modelID: "claude-opus-4-6", variant: "max" }
 
 /** The session's scroll container. */
 export const timeline = ".scroll-view__viewport:has([data-timeline-row])"
@@ -447,12 +447,12 @@ function provider() {
   return {
     all: [
       {
-        id: "opencode",
-        name: "OpenCode",
+        id: "eisencode",
+        name: "eisencode",
         models: { "claude-opus-4-6": { id: "claude-opus-4-6", name: "Claude Opus 4.6", limit: { context: 200_000 } } },
       },
     ],
-    connected: ["opencode"],
-    default: { providerID: "opencode", modelID: "claude-opus-4-6" },
+    connected: ["eisencode"],
+    default: { providerID: "eisencode", modelID: "claude-opus-4-6" },
   }
 }

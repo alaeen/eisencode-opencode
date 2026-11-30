@@ -9,7 +9,7 @@ const directory = "/projects/opencode"
 
 test.use({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" })
 
-// `count` replaces the single "OpenCode" project with "OpenCode 00".."OpenCode NN".
+// `count` replaces the single "eisencode" project with "OpenCode 00".."OpenCode NN".
 async function open(page: Page, input: { count?: number; seed?: SeedInput } = {}) {
   const projects =
     input.count === undefined
@@ -25,7 +25,7 @@ async function open(page: Page, input: { count?: number; seed?: SeedInput } = {}
   await page.route("https://api.github.com/**", (route) => route.fulfill({ json: [] }))
 
   const { settings } = await openSettings(page, {
-    name: "OpenCode",
+    name: "eisencode",
     directory,
     project: { icon: { color: "orange" } },
     provider: NO_PROVIDER,
@@ -42,7 +42,7 @@ async function open(page: Page, input: { count?: number; seed?: SeedInput } = {}
 
   // Readiness includes the server-backed project inventory, not just the settings shell.
   if (input.count === 0) return view
-  await view.search.fill("OpenCode")
+  await view.search.fill("eisencode")
   // Only the selected server's projects are indexed.
   await expect(view.results.getByRole("option")).toHaveCount(input.count ?? 1)
   await view.search.clear()
@@ -379,7 +379,7 @@ test("project results keep the query, selection, and scroll position on return",
   await expect(view.search).toHaveValue("OpenCode 25 name")
   await expect(name).toHaveAttribute("aria-selected", "true")
 
-  await view.search.fill("OpenCode")
+  await view.search.fill("eisencode")
   await expect(view.results.getByRole("option")).toHaveCount(30)
   const target = view.results.getByRole("option", { name: /^OpenCode 25,/ })
   await target.scrollIntoViewIfNeeded()
@@ -398,8 +398,8 @@ test("a page reached through an opened result keeps its own way back", async ({ 
   await view.search.fill("Projects")
   await view.results.getByRole("option", { name: "Projects, This computer", exact: true }).click()
   await expect(view.settings.getByRole("heading", { name: "Projects", exact: true })).toBeVisible()
-  await view.settings.getByRole("button", { name: "OpenCode", exact: true }).click()
-  await expect(view.settings.getByRole("heading", { name: "OpenCode", exact: true })).toBeVisible()
+  await view.settings.getByRole("button", { name: "eisencode", exact: true }).click()
+  await expect(view.settings.getByRole("heading", { name: "eisencode", exact: true })).toBeVisible()
   await expect(view.settings.getByRole("button", { name: "Back to projects", exact: true })).toBeVisible()
   // Escape leaves the project for its own parent, not for the page the search started on.
   await page.keyboard.press("Escape")
@@ -415,7 +415,7 @@ test("a page reached through an opened result keeps its own way back", async ({ 
   const palette = page.getByRole("dialog")
   await palette.getByRole("combobox").fill("OpenCode name")
   await palette.getByRole("option", { name: /^Project name/ }).click()
-  await expect(view.settings.getByRole("textbox", { name: "Project name", exact: true })).toHaveValue("OpenCode")
+  await expect(view.settings.getByRole("textbox", { name: "Project name", exact: true })).toHaveValue("eisencode")
   await expect(view.settings.locator('[data-search-target="row"]')).toContainText("Project name")
   await expect(view.settings.getByRole("button", { name: "Back to projects", exact: true })).toBeVisible()
 })
