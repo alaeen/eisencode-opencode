@@ -39,7 +39,7 @@ export function ProviderModelIcon(props: { provider: ModelProvider; class?: stri
       <Match when={props.provider.id === "eisen"}>
         <Mark class={`size-4 ${props.class ?? ""}`} />
       </Match>
-      <Match when={props.provider.id === "eisencode"}>
+      <Match when={props.provider.id === "eisen"}>
         <OpenCodeLogo class={`size-4 ${props.class ?? ""}`} />
       </Match>
       <Match when={icon()} keyed>
@@ -98,7 +98,7 @@ export function ProviderModelSections<T extends ModelItem>(props: {
 
   // Only the keyless catalog is free; a Zen key or Console account keeps the provider's own name.
   const name = (group: ModelGroup<T>) =>
-    group.category === "eisencode" && group.items.every((item) => !item.cost?.input)
+    group.category === "eisen" && group.items.every((item) => !item.cost?.input)
       ? language.t("provider.connect.eisen.freeName")
       : group.items[0].provider.name
 

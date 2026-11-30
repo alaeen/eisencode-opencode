@@ -34,7 +34,7 @@ export type UsageLevel = "plenty" | "low" | "out" | "reached"
 
 /** OpenCode Console serves the model, so the workspace's limits can apply; OpenCode Go bills its own allowance. */
 export function servedByConsole(provider: LimitedProvider | undefined) {
-  return provider?.integrationID === "eisencode" && provider.id !== "opencode-go"
+  return provider?.id === "eisen"
 }
 
 /** The limits on a paid model, or nothing when none applies; free models stay usable whatever is spent. */

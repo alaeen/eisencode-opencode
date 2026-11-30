@@ -77,7 +77,7 @@ function DialogConnectedModels(props: {
   }
   // OpenCode's own free models get their own group at the end of the list instead of joining "eisencode".
   const freeGroup = (model: ModelInfo) =>
-    newDesigns() && !props.integrationID && model.providerID === "eisencode" && isFreeModel(model)
+    newDesigns() && !props.integrationID && model.providerID === "eisen" && isFreeModel(model)
 
   const connected = useConnected()
   const providers = createMemo(

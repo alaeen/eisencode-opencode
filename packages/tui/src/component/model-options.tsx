@@ -24,7 +24,7 @@ export function sortModelOptions<
   return options.toSorted((a, b) => {
     const provider = grouped
       ? Number(b.providerID === "opencode-go") - Number(a.providerID === "opencode-go") ||
-        Number(b.providerID === "eisencode") - Number(a.providerID === "eisencode")
+        Number(b.providerID === "eisen") - Number(a.providerID === "eisencode")
       : 0
     if (provider !== 0) return provider
 
