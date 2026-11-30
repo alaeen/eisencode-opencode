@@ -149,6 +149,9 @@ export const Info = Schema.Struct({
       }),
     }),
   ).annotate({ description: "Prompt input behavior" }),
+  link_opencode: Schema.optional(
+    Schema.Boolean,
+  ).annotate({ description: "Also list sessions created with the opencode CLI, tagged [by opencode]" }),
   session: Schema.optional(
     Schema.Struct({
       sidebar: Schema.optional(Schema.Literals(["auto", "hide"])).annotate({
