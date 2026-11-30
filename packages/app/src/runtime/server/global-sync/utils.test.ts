@@ -123,7 +123,7 @@ describe("normalizeProviderList", () => {
 
     const result = normalizeProviderList(providers, models)
 
-    expect(result.all.get("eisencode")?.models.model?.capabilities.reasoning).toBe(expected)
+    expect(result.all.get("eisen")?.models.model?.capabilities.reasoning).toBe(expected)
   })
 })
 

@@ -114,7 +114,7 @@ function waitingOAuth(name: string, methods = [oauth]) {
 
 // Signs in to the Console with OAuth until the catalogs refresh; returns the refresh attempt.
 function refreshingConsole() {
-  const opened = replay([selected("eisencode", false)])
+  const opened = replay([selected("eisen", false)])
   const choosing = replay([loaded(opened.state, [oauth, key])], opened.state)
   const started = replay([{ type: "connect.input", event: { type: "method.selected", index: 0 } }], choosing.state)
   const start = connectEffect(started.effects, "start")
@@ -629,7 +629,7 @@ test("a standalone dialog has no way back to the provider list", () => {
 })
 
 test("the Console sign-in link copy result belongs to its attempt", () => {
-  const opened = replay([selected("eisencode", false)])
+  const opened = replay([selected("eisen", false)])
   const choosing = replay([loaded(opened.state, [oauth, key])], opened.state)
   const started = replay([{ type: "connect.input", event: { type: "method.selected", index: 0 } }], choosing.state)
 

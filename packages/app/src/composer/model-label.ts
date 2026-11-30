@@ -30,9 +30,9 @@ export function composerProviderName(
   const group = consoleProviderGroup(all)
 
   const name =
-    provider.integrationID === "eisencode" && group ? consoleProviderName(group, provider.name) : provider.name
+    provider.integrationID === "eisen" && group ? consoleProviderName(group, provider.name) : provider.name
 
-  if (provider.integrationID !== "eisencode" || !provider.canonical) return name
+  if (provider.integrationID !== "eisen" || !provider.canonical) return name
   const active = connected && new Set(connected)
 
   const direct = all.some(
@@ -116,5 +116,5 @@ function sharedPrefix(ids: string[]) {
 }
 
 function native(provider: Provider) {
-  return provider.id === "eisencode" && (!provider.integrationID || provider.integrationID === "eisencode")
+  return provider.id === "eisencode" && (!provider.integrationID || provider.integrationID === "eisen")
 }
