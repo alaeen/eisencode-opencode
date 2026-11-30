@@ -33,7 +33,7 @@ export const layer = Layer.effect(
     const http = yield* HttpClient.HttpClient
 
     const get = Effect.fn("UsageLimits.get")(function* () {
-      const connection = yield* integrations.connection.active(Integration.ID.make("eisencode"))
+      const connection = yield* integrations.connection.active(Integration.ID.make("eisen"))
       if (!connection) return undefined
       const credential = yield* integrations.connection
         .resolve(connection)

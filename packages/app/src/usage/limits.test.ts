@@ -25,7 +25,7 @@ const info = (...budgets: UsageLimitsBudget[]): UsageLimitsInfo => ({
 
 const opus = { providerID: "eisencode", modelID: "claude-opus-5", name: "Claude Opus 5" }
 const sonnet = { providerID: "eisencode", modelID: "claude-sonnet-5", name: "Claude Sonnet 5" }
-const served = (id: string, provider = "eisencode") => ({ id, provider: { id: provider, integrationID: "eisencode" } })
+const served = (id: string, provider = "eisencode") => ({ id, provider: { id: provider, integrationID: "eisen" } })
 
 describe("modelUsage", () => {
   test("covers a model by every budget that counts it and keeps the least left", () => {

@@ -270,7 +270,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
       (async () => {
         try {
           const result = await client.api.integration.oauth.status({
-            integrationID: "eisencode",
+            integrationID: "eisen",
             attemptID: current.attemptID,
             location: { directory: location.directory },
           })
@@ -312,7 +312,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
       (async () => {
         try {
           const base = {
-            integrationID: "eisencode",
+            integrationID: "eisen",
             location: { directory: location.directory },
             methodID: oauthMethod.id,
           }
@@ -321,7 +321,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
           )
           if (closed) {
             void client.api.integration.oauth.cancel({
-              integrationID: "eisencode",
+              integrationID: "eisen",
               attemptID: result.data.attemptID,
               location: { directory: location.directory },
             })
@@ -362,7 +362,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
     if (timer) clearTimeout(timer)
     if (settled || !pendingAttemptID) return
     void client.api.integration.oauth.cancel({
-      integrationID: "eisencode",
+      integrationID: "eisen",
       attemptID: pendingAttemptID,
       location: { directory: location.directory },
     })

@@ -97,7 +97,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "eisencode", integrationID: "eisencode", name: "eisencode" }] })
+        return json({ location, data: [{ id: "eisencode", integrationID: "eisen", name: "eisencode" }] })
       if (url.pathname === "/api/model")
         return json({
           location,

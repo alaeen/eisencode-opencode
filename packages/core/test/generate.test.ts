@@ -346,7 +346,7 @@ describe("image and decision generation", () => {
     connection: {
       active: (id) =>
         Effect.succeed(
-          id === Integration.ID.make("eisencode")
+          id === Integration.ID.make("eisen")
             ? IntegrationConnection.CredentialInfo.make({
                 type: "credential",
                 id: Credential.ID.make("console"),

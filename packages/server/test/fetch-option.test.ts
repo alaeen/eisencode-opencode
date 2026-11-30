@@ -78,7 +78,7 @@ it.live("sends Console config and remote MCP requests through the embedder's fet
 
     expect(
       yield* request("POST", "/api/credential", {
-        integrationID: "eisencode",
+        integrationID: "eisen",
         value: { type: "key", key: "secret", metadata: { server: consoleServer } },
       }),
     ).toBe(200)

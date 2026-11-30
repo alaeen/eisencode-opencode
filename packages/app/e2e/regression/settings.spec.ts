@@ -1828,7 +1828,7 @@ const connectDialog = (page: Page) =>
 
 const consoleIntegrations = [
   {
-    id: "eisencode",
+    id: "eisen",
     name: "eisencode",
     methods: [
       { id: "device", type: "oauth", label: "Eisencode account" },
@@ -2234,8 +2234,8 @@ test("providers: Back from a Console connection without models returns to its si
       state.authorized
         ? {
             all: [
-              { id: "eisencode", integrationID: "eisencode", name: "Anomaly / Eisencode", models: {} },
-              { id: "console-google", integrationID: "eisencode", name: "Anomaly / Google", models: {} },
+              { id: "eisencode", integrationID: "eisen", name: "Anomaly / Eisencode", models: {} },
+              { id: "console-google", integrationID: "eisen", name: "Anomaly / Google", models: {} },
             ],
             connected: ["eisencode", "console-google"],
             default: {},
@@ -2379,8 +2379,8 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
       state.active === "cred_console"
         ? {
             all: [
-              { id: "eisencode", integrationID: "eisencode", name: "Anomaly / Eisencode", models: {} },
-              { id: "console-google", integrationID: "eisencode", name: "Anomaly / Google", models: {} },
+              { id: "eisencode", integrationID: "eisen", name: "Anomaly / Eisencode", models: {} },
+              { id: "console-google", integrationID: "eisen", name: "Anomaly / Google", models: {} },
             ],
             connected: ["eisencode", "console-google"],
             default: {},
@@ -2434,8 +2434,8 @@ test("providers: adding a Console account keeps the Console row in place", async
 
   const workspace = {
     all: [
-      { id: "eisencode", integrationID: "eisencode", name: "Anomaly / Eisencode", models: {} },
-      { id: "console-google", integrationID: "eisencode", name: "Anomaly / Google", models: {} },
+      { id: "eisencode", integrationID: "eisen", name: "Anomaly / Eisencode", models: {} },
+      { id: "console-google", integrationID: "eisen", name: "Anomaly / Google", models: {} },
     ],
     connected: ["eisencode", "console-google"],
     default: {},
@@ -2523,8 +2523,8 @@ test("providers: switching Console accounts keeps the list until the new workspa
 
     return {
       all: [
-        { id: "eisencode", integrationID: "eisencode", name: `${workspace()} / Eisencode`, models: {} },
-        { id: "console-google", integrationID: "eisencode", name: `${workspace()} / Google`, models: {} },
+        { id: "eisencode", integrationID: "eisen", name: `${workspace()} / Eisencode`, models: {} },
+        { id: "console-google", integrationID: "eisen", name: `${workspace()} / Google`, models: {} },
       ],
       connected: ["eisencode", "console-google"],
       default: {},
@@ -2574,14 +2574,14 @@ test("models: a Console provider picked on Providers opens its collapsed group, 
       all: [
         {
           id: "eisencode",
-          integrationID: "eisencode",
+          integrationID: "eisen",
           name: "Anomaly / Eisencode",
           models: model("console-model", "Console Model"),
         },
         {
           id: "console-google",
           canonical: "google",
-          integrationID: "eisencode",
+          integrationID: "eisen",
           name: "Anomaly / Google",
           models: model("managed-gemini", "Managed Gemini"),
         },

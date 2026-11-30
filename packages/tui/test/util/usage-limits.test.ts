@@ -34,7 +34,7 @@ const info = (...budgets: UsageLimitsBudget[]): UsageLimitsInfo => ({
 
 // One request that fills Sol's context costs $4, so $12 covers three.
 const sol = { id: "gpt-5.6-sol", providerID: "eisencode", cost: [{ input: 4 }], limit: { context: 1_000_000 } }
-const served = { id: "eisencode", integrationID: "eisencode" }
+const served = { id: "eisencode", integrationID: "eisen" }
 
 afterEach(() => setSystemTime())
 
@@ -67,7 +67,7 @@ describe("util.usage-limits", () => {
     expect(modelUsage(limits, { ...sol, id: "claude-opus-5" }, served)).toMatchObject({ left: 0, reached: true })
     // Spend on all models covers what Eisencode Console serves, but not Eisencode Go, a direct provider or a free model.
     expect(
-      modelUsage(limits, { ...sol, providerID: "eisencode-go" }, { id: "eisencode-go", integrationID: "eisencode" }),
+      modelUsage(limits, { ...sol, providerID: "eisencode-go" }, { id: "eisencode-go", integrationID: "eisen" }),
     ).toBeUndefined()
     expect(modelUsage(limits, { ...sol, providerID: "openai" }, { id: "openai" })).toBeUndefined()
     expect(modelUsage(limits, { ...sol, cost: [{ input: 0 }] }, served)).toBeUndefined()

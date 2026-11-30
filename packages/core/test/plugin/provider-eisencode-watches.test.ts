@@ -201,7 +201,7 @@ const withConsole = <A, E, R>(
 const start = Effect.fnUntraced(function* (console: ReturnType<typeof fakeConsole>) {
   const credentials = yield* Credential.Service
   yield* credentials.create({
-    integrationID: Integration.ID.make("eisencode"),
+    integrationID: Integration.ID.make("eisen"),
     value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: console.server.url.origin } }),
   })
   return yield* location()

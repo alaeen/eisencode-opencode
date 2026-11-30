@@ -52,7 +52,7 @@ const consoleDocument = (config: Config.Interface) =>
         entries.find((entry): entry is ConfigIntegration.Document => entry instanceof ConfigIntegration.Document),
       ),
     )
-const consoleSearch = { id: WebSearch.ID.make("eisencode"), name: "Eisencode Web Search" }
+const consoleSearch = { id: WebSearch.ID.make("eisen"), name: "Eisencode Web Search" }
 // A Console skill archive as the plugin downloads it: the version's files, with SKILL.md carrying the frontmatter.
 const skillBundle = {
   slug: "deploy",
@@ -147,7 +147,7 @@ describe("EisencodePlugin", () => {
     Effect.gen(function* () {
       yield* addPlugin()
       const integrations = yield* Integration.Service
-      expect((yield* integrations.get(Integration.ID.make("eisencode")))?.methods).toEqual([
+      expect((yield* integrations.get(Integration.ID.make("eisen")))?.methods).toEqual([
         {
           id: Integration.MethodID.make("device"),
           type: "oauth",
@@ -193,7 +193,7 @@ describe("EisencodePlugin", () => {
         Effect.gen(function* () {
           yield* addPlugin()
           const integrations = yield* Integration.Service
-          const integrationID = Integration.ID.make("eisencode")
+          const integrationID = Integration.ID.make("eisen")
           const attempt = yield* integrations.oauth.connect({
             integrationID,
             methodID: Integration.MethodID.make("device"),
@@ -210,7 +210,7 @@ describe("EisencodePlugin", () => {
           expect(requests).toContain("GET /console/api/user")
           expect(requests).toContain("GET /console/api/orgs")
           const credentials = yield* Credential.Service
-          expect((yield* credentials.list(Integration.ID.make("eisencode")))[0]?.value).toMatchObject({
+          expect((yield* credentials.list(Integration.ID.make("eisen")))[0]?.value).toMatchObject({
             metadata: { server: `${server.url.origin}/console` },
           })
         }),
@@ -239,7 +239,7 @@ describe("EisencodePlugin", () => {
           const integrations = yield* Integration.Service
           const error = yield* integrations.oauth
             .connect({
-              integrationID: Integration.ID.make("eisencode"),
+              integrationID: Integration.ID.make("eisen"),
               methodID: Integration.MethodID.make("device"),
               answer: { server: server.url.origin },
             })
@@ -260,7 +260,7 @@ describe("EisencodePlugin", () => {
             yield* addPlugin()
             const integrations = yield* Integration.Service
             const credentials = yield* Credential.Service
-            const integrationID = Integration.ID.make("eisencode")
+            const integrationID = Integration.ID.make("eisen")
             const attempt = yield* integrations.oauth.connect({
               integrationID,
               methodID: Integration.MethodID.make("device"),
@@ -323,7 +323,7 @@ describe("EisencodePlugin", () => {
             Effect.gen(function* () {
               const credentials = yield* Credential.Service
               const initial = yield* credentials.create({
-                integrationID: Integration.ID.make("eisencode"),
+                integrationID: Integration.ID.make("eisen"),
                 label: "Custom label",
                 value: Credential.OAuth.make({
                   type: "oauth",
@@ -381,7 +381,7 @@ describe("EisencodePlugin", () => {
       const integrations = yield* Integration.Service
       const error = yield* integrations.oauth
         .connect({
-          integrationID: Integration.ID.make("eisencode"),
+          integrationID: Integration.ID.make("eisen"),
           methodID: Integration.MethodID.make("device"),
           answer: { server: "ftp://console.example.com" },
         })
@@ -397,7 +397,7 @@ describe("EisencodePlugin", () => {
       const integrations = yield* Integration.Service
       const error = yield* integrations.oauth
         .connect({
-          integrationID: Integration.ID.make("eisencode"),
+          integrationID: Integration.ID.make("eisen"),
           methodID: Integration.MethodID.make("device"),
           answer: { server: true },
         })
@@ -504,7 +504,7 @@ describe("EisencodePlugin", () => {
             editor.models.update(Provider.ID.make("remote"), Model.ID.make("stale"), () => {})
           })
           const initial = yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -521,7 +521,7 @@ describe("EisencodePlugin", () => {
             id: "remote",
             canonical: "openai",
             name: "Remote",
-            integrationID: "eisencode",
+            integrationID: "eisen",
             package: "@eisencode/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, custom: "value" },
             headers: { "x-org-id": "org" },
@@ -578,7 +578,7 @@ describe("EisencodePlugin", () => {
           expect(authorization).toEqual(["Bearer secret"])
 
           const replacement = yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "replacement",
@@ -595,7 +595,7 @@ describe("EisencodePlugin", () => {
           yield* credentials.remove(initial.id)
           yield* Effect.yieldNow
           expect(authorization).toEqual(["Bearer secret", "Bearer replacement"])
-          expect((yield* credentials.list(Integration.ID.make("eisencode"))).at(-1)?.id).toBe(replacement.id)
+          expect((yield* credentials.list(Integration.ID.make("eisen"))).at(-1)?.id).toBe(replacement.id)
         }),
       ({ server }) => Effect.promise(() => server.stop(true)),
     ),
@@ -647,7 +647,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const models = yield* Model.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
 
@@ -723,7 +723,7 @@ describe("EisencodePlugin", () => {
           const websearch = yield* WebSearch.Service
           const rebuilds = { provider: 0, websearch: 0 }
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           yield* providers.transform(() => {
@@ -797,7 +797,7 @@ describe("EisencodePlugin", () => {
           const sudo: ConfigPolicy.Info = { action: "tool.use", resource: "shell:sudo *", effect: "deny" }
           const env: ConfigPolicy.Info = { action: "tool.use", resource: "edit:*.env", effect: "deny" }
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -868,11 +868,11 @@ describe("EisencodePlugin", () => {
           const config = yield* Config.Service
           const status = () =>
             integrations
-              .get(Integration.ID.make("eisencode"))
+              .get(Integration.ID.make("eisen"))
               .pipe(Effect.map((integration) => integration?.connections[0]?.status))
           const sudo: ConfigPolicy.Info = { action: "tool.use", resource: "shell:sudo *", effect: "deny" }
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -924,7 +924,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const hooks = yield* PluginHooks.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1004,7 +1004,7 @@ describe("EisencodePlugin", () => {
           const config = yield* Config.Service
           const sudo: ConfigPolicy.Info = { action: "tool.use", resource: "shell:sudo *", effect: "deny" }
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           yield* addPlugin().pipe(inProcess(server))
@@ -1017,7 +1017,7 @@ describe("EisencodePlugin", () => {
             state.body = body()
             yield* TestClock.adjust("1 minute")
             yield* drain
-            expect((yield* integrations.get(Integration.ID.make("eisencode")))?.connections[0]?.status).toBeUndefined()
+            expect((yield* integrations.get(Integration.ID.make("eisen")))?.connections[0]?.status).toBeUndefined()
             expect(yield* consolePolicies(config)).toEqual([sudo])
           }
         }),
@@ -1035,7 +1035,7 @@ describe("EisencodePlugin", () => {
         return Effect.succeed(HttpClientResponse.fromWeb(request, new Response("unavailable", state)))
       })
       yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, http))
@@ -1061,7 +1061,7 @@ describe("EisencodePlugin", () => {
         return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(null, { status: 404 })))
       })
       yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://app.eisencode.waivy.dev" } }),
       })
       yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, http))
@@ -1091,7 +1091,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const integrations = yield* Integration.Service
           const credential = yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.OAuth.make({
               type: "oauth",
               methodID: Integration.MethodID.make("device"),
@@ -1104,7 +1104,7 @@ describe("EisencodePlugin", () => {
           yield* addPlugin()
           yield* drain
 
-          expect((yield* integrations.get(Integration.ID.make("eisencode")))?.connections[0]?.status).toEqual({
+          expect((yield* integrations.get(Integration.ID.make("eisen")))?.connections[0]?.status).toEqual({
             status: "needs_auth",
             message: "Reconnect Eisencode Console to continue",
           })
@@ -1126,7 +1126,7 @@ describe("EisencodePlugin", () => {
         },
       }
       yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.example" } }),
       })
       const activation = yield* addPlugin().pipe(inProcess(hanging), Effect.forkChild({ startImmediately: true }))
@@ -1134,7 +1134,7 @@ describe("EisencodePlugin", () => {
       yield* TestClock.adjust("1 second").pipe(Effect.repeat({ times: 29 }))
       yield* Fiber.join(activation)
       expect(state.requests).toBe(4)
-      expect((yield* integrations.get(Integration.ID.make("eisencode")))?.connections).toHaveLength(1)
+      expect((yield* integrations.get(Integration.ID.make("eisen")))?.connections).toHaveLength(1)
     }),
   )
 
@@ -1158,7 +1158,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const integrations = yield* Integration.Service
           const credential = yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.OAuth.make({
               type: "oauth",
               methodID: Integration.MethodID.make("device"),
@@ -1169,7 +1169,7 @@ describe("EisencodePlugin", () => {
             }),
           })
           const status = () =>
-            integrations.get(Integration.ID.make("eisencode")).pipe(Effect.map((item) => item?.connections[0]?.status))
+            integrations.get(Integration.ID.make("eisen")).pipe(Effect.map((item) => item?.connections[0]?.status))
           yield* addPlugin().pipe(inProcess(server))
           yield* drain
 
@@ -1254,19 +1254,19 @@ describe("EisencodePlugin", () => {
               metadata: { server: serverURL, orgID },
             })
           const initial = yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: account("secret"),
           })
 
           yield* addPlugin()
           expect(yield* websearch.providers()).toContainEqual({
-            id: WebSearch.ID.make("eisencode"),
+            id: WebSearch.ID.make("eisen"),
             name: "Eisencode Web Search",
           })
           expect(yield* websearch.providers()).toContainEqual(consoleSearch)
           expect(yield* websearch.query({ query: "effect web search", providerID: consoleSearch.id })).toEqual(
             new WebSearch.Response({
-              providerID: WebSearch.ID.make("eisencode"),
+              providerID: WebSearch.ID.make("eisen"),
               results: [
                 {
                   url: "https://github.com/eisen0xx/eisencode-eisencode",
@@ -1327,7 +1327,7 @@ describe("EisencodePlugin", () => {
           state.waitForConfig = true
           const searchCount = requests.filter((request) => request.path === "/api/websearch").length
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: account("switched", server.url.origin, "org_switched"),
           })
           yield* eventually(
@@ -1340,7 +1340,7 @@ describe("EisencodePlugin", () => {
           expect(requests.filter((request) => request.path === "/api/websearch")).toHaveLength(searchCount)
           gate.resolve()
           yield* eventually(websearch.providers(), (providers) =>
-            providers.every((provider) => provider.id !== WebSearch.ID.make("eisencode")),
+            providers.every((provider) => provider.id !== WebSearch.ID.make("eisen")),
           )
           expect(requests.at(-1)).toMatchObject({
             method: "GET",
@@ -1377,7 +1377,7 @@ describe("EisencodePlugin", () => {
           const http = yield* HttpClient.HttpClient
           const requests: string[] = []
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret" }),
           })
           yield* addPlugin().pipe(
@@ -1393,7 +1393,7 @@ describe("EisencodePlugin", () => {
           )
 
           expect(yield* websearch.query({ query: "default Console", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("eisencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("eisen"), results: [] }),
           )
           expect(requests).toEqual([
             "https://eisencode.waivy.dev/console/api/v2/config",
@@ -1440,7 +1440,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1451,7 +1451,7 @@ describe("EisencodePlugin", () => {
 
           // A same-origin hop is still the Console, so it keeps the caller's credentials.
           expect(yield* websearch.query({ query: "private search", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("eisencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("eisen"), results: [] }),
           )
           expect(requests.at(-1)).toEqual({
             path: "/outside-console",
@@ -1463,7 +1463,7 @@ describe("EisencodePlugin", () => {
           // Another origin never receives them.
           state.crossOrigin = true
           expect(yield* websearch.query({ query: "private search", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("eisencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("eisen"), results: [] }),
           )
           expect(requests.at(-1)).toEqual({
             path: "/outside-console",
@@ -1503,7 +1503,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1513,7 +1513,7 @@ describe("EisencodePlugin", () => {
           yield* addPlugin()
 
           expect(yield* websearch.query({ query: "gateway search", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("eisencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("eisen"), results: [] }),
           )
           expect(requests.at(-1)).toEqual({
             path: "/gateway/search",
@@ -1548,7 +1548,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1599,7 +1599,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const skills = yield* Skill.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1654,7 +1654,7 @@ describe("EisencodePlugin", () => {
         })),
       )
       yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       yield* addPlugin().pipe(inProcess(server))
@@ -1712,7 +1712,7 @@ describe("EisencodePlugin", () => {
           ),
         )
       yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
 
@@ -1760,7 +1760,7 @@ describe("EisencodePlugin", () => {
         },
       }
       yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       const activation = yield* addPlugin().pipe(inProcess(server), Effect.forkChild({ startImmediately: true }))
@@ -1799,7 +1799,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const skills = yield* Skill.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1850,7 +1850,7 @@ describe("EisencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1950,7 +1950,7 @@ describe("EisencodePlugin", () => {
             key: "secret",
             metadata: { server: server.url.origin },
           })
-          yield* credentials.create({ integrationID: Integration.ID.make("eisencode"), value: credential })
+          yield* credentials.create({ integrationID: Integration.ID.make("eisen"), value: credential })
           yield* addPlugin()
           const model = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("astra")))
           expect(model.canonical).toBe(Provider.ID.openai)
@@ -2060,7 +2060,7 @@ describe("EisencodePlugin", () => {
         const integrations = yield* Integration.Service
         yield* integrations.transform((editor) =>
           editor.method.update({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             method: { type: "env", names: ["EISENCODE_API_KEY"] },
           }),
         )
@@ -2085,7 +2085,7 @@ describe("EisencodePlugin", () => {
         const integrations = yield* Integration.Service
         yield* integrations.transform((editor) => {
           editor.method.update({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             method: { type: "env", names: ["CUSTOM_EISENCODE_API_KEY"] },
           })
         })
@@ -2163,7 +2163,7 @@ describe("EisencodePlugin with a Console config", () => {
           const config = yield* Config.Service
           const hooks = yield* PluginHooks.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2235,7 +2235,7 @@ describe("EisencodePlugin with a Console config", () => {
             const credentials = yield* Credential.Service
             const config = yield* Config.Service
             yield* credentials.create({
-              integrationID: Integration.ID.make("eisencode"),
+              integrationID: Integration.ID.make("eisen"),
               value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
             })
             yield* addPlugin().pipe(inProcess(server))
@@ -2278,7 +2278,7 @@ describe("EisencodePlugin with a Console config", () => {
           const credentials = yield* Credential.Service
           const config = yield* Config.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           yield* addPlugin().pipe(inProcess(server))
@@ -2336,7 +2336,7 @@ describe("EisencodePlugin with a Console config", () => {
             }),
           ])
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -2345,7 +2345,7 @@ describe("EisencodePlugin with a Console config", () => {
 
           const provider = required(yield* providers.get(Provider.ID.make("remote")))
           expect(provider.name).toBe("Mine")
-          expect(provider.integrationID).toBe(Integration.ID.make("eisencode"))
+          expect(provider.integrationID).toBe(Integration.ID.make("eisen"))
           expect(provider.headers).toEqual({ "x-org-id": "mine", "x-console": "true" })
           expect(provider.settings).toEqual({
             baseURL: `${server.url.origin}/v1`,
@@ -2386,7 +2386,7 @@ describe("EisencodePlugin with a Console config", () => {
             }),
           )
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -2398,7 +2398,7 @@ describe("EisencodePlugin with a Console config", () => {
           expect(required(yield* providers.get(Provider.ID.openai)).settings?.transport).toBe("websocket")
           const consoleOpenAI = required(yield* providers.get(Provider.ID.make("console-openai")))
           expect(consoleOpenAI.name).toBe("Console OpenAI")
-          expect(consoleOpenAI.integrationID).toBe(Integration.ID.make("eisencode"))
+          expect(consoleOpenAI.integrationID).toBe(Integration.ID.make("eisen"))
           expect(consoleOpenAI.settings?.transport).toBeUndefined()
         }),
       (server) => Effect.promise(() => server.stop(true)),
@@ -2425,7 +2425,7 @@ describe("EisencodePlugin with a Console config", () => {
           const websearch = yield* WebSearch.Service
           const config = yield* Config.Test
           const bus = yield* Bus.Service
-          const eisencode = { id: WebSearch.ID.make("eisencode"), name: "Eisencode Web Search" }
+          const eisencode = { id: WebSearch.ID.make("eisen"), name: "Eisencode Web Search" }
           // Config.testLayer does not announce integration changes the way config reloads do.
           const announced = (expected: typeof eisencode | undefined) =>
             bus
@@ -2435,7 +2435,7 @@ describe("EisencodePlugin with a Console config", () => {
             editor.add({ id: WebSearch.ID.make("mine"), name: "Mine", execute: () => Effect.succeed([]) }),
           )
           yield* credentials.create({
-            integrationID: Integration.ID.make("eisencode"),
+            integrationID: Integration.ID.make("eisen"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -2490,7 +2490,7 @@ describe("EisencodePlugin with a Console config", () => {
           const config = yield* Config.Service
           const account = (orgID: string) =>
             credentials.create({
-              integrationID: Integration.ID.make("eisencode"),
+              integrationID: Integration.ID.make("eisen"),
               value: Credential.Key.make({
                 type: "key",
                 key: orgID,
@@ -2546,7 +2546,7 @@ for (const key of [undefined, "secret"]) {
           const credentials = yield* Credential.Service
           yield* integrations.transform((editor) =>
             editor.method.update({
-              integrationID: Integration.ID.make("eisencode"),
+              integrationID: Integration.ID.make("eisen"),
               method: { type: "env", names: ["EISENCODE_API_KEY"] },
             }),
           )
@@ -2564,9 +2564,9 @@ for (const key of [undefined, "secret"]) {
             expect(yield* catalog.available()).toEqual([])
             expect(yield* models.all()).toEqual([])
             expect(yield* models.default()).toBeUndefined()
-            expect((yield* integrations.get(Integration.ID.make("eisencode")))?.methods.length).toBeGreaterThan(0)
+            expect((yield* integrations.get(Integration.ID.make("eisen")))?.methods.length).toBeGreaterThan(0)
             yield* credentials.create({
-              integrationID: Integration.ID.make("eisencode"),
+              integrationID: Integration.ID.make("eisen"),
               value: Credential.OAuth.make({
                 type: "oauth",
                 methodID: Integration.MethodID.make("device"),

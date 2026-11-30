@@ -1891,7 +1891,7 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
           location,
           data: [
             { id: "eisencode", name: "Eisencode Zen" },
-            ...(authorized ? [{ id: "eisencode-go", integrationID: "eisencode", name: "Eisencode Go" }] : []),
+            ...(authorized ? [{ id: "eisencode-go", integrationID: "eisen", name: "Eisencode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model")
@@ -2197,7 +2197,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           location,
           data: [
             { id: "eisencode", name: "Eisencode Zen" },
-            ...(goEntitled ? [{ id: "eisencode-go", integrationID: "eisencode", name: "Eisencode Go" }] : []),
+            ...(goEntitled ? [{ id: "eisencode-go", integrationID: "eisen", name: "Eisencode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model") {

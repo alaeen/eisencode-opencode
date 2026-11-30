@@ -102,7 +102,7 @@ class SignedOutError extends Schema.TaggedError<SignedOutError>()("EisencodeCons
 
 function oauth(http: HttpClient.HttpClient) {
   return {
-    integrationID: Integration.ID.make("eisencode"),
+    integrationID: Integration.ID.make("eisen"),
     method: {
       id: methodID,
       type: "oauth",
@@ -189,7 +189,7 @@ export const EisencodePlugin = define<
   | Skill.Service
   | Scope.Scope
 >({
-  id: "eisencode.provider.eisencode",
+  id: "eisen.provider.eisen",
   effect: Effect.fn(function* (ctx) {
     const disableFree = ["1", "true"].includes(process.env.EISENCODE_DISABLE_FREE_MODELS?.toLowerCase() ?? "")
     const client = yield* HttpClient.HttpClient
@@ -225,14 +225,14 @@ export const EisencodePlugin = define<
 
     // Every project signed in to the same workspace shares one fetch, reused while it is younger than `maxAge`.
     const load = Effect.fn("EisencodePlugin.load")(function* (maxAge: Duration.Input = Duration.minutes(1)) {
-      const connection = yield* ctx.integration.connection.active("eisencode")
+      const connection = yield* ctx.integration.connection.active("eisen")
       if (!connection) {
         reported = undefined
         return { remote: undefined, connection, organization: undefined }
       }
       const status = (status: IntegrationConnection.Status | undefined) => {
         reported = status
-        return ctx.integration.connection.status({ integrationID: "eisencode", connection, status })
+        return ctx.integration.connection.status({ integrationID: "eisen", connection, status })
       }
       return yield* ctx.integration.connection.resolve(connection).pipe(
         Effect.flatMap((credential) => {
@@ -310,10 +310,10 @@ export const EisencodePlugin = define<
     // while the rest of the document merges through config.
     let integrated: ConfigIntegration.Document | undefined
     const integrate = Effect.fnUntraced(function* (document: ConfigIntegration.Document | undefined) {
-      yield* config.integration?.(Integration.ID.make("eisencode"), document) ?? Effect.void
+      yield* config.integration?.(Integration.ID.make("eisen"), document) ?? Effect.void
       integrated = (yield* config.entries()).find(
         (entry): entry is ConfigIntegration.Document =>
-          entry instanceof ConfigIntegration.Document && entry.integrationID === Integration.ID.make("eisencode"),
+          entry instanceof ConfigIntegration.Document && entry.integrationID === Integration.ID.make("eisen"),
       )
     })
     // Policies and providers ride on the snapshot, so a credential switch, disconnect, or 404 replaces them too.
@@ -323,7 +323,7 @@ export const EisencodePlugin = define<
         next.remote &&
         next.connection &&
         ConfigIntegration.make({
-          integrationID: Integration.ID.make("eisencode"),
+          integrationID: Integration.ID.make("eisen"),
           connection:
             next.connection.type === "credential"
               ? { ...next.connection, id: Credential.ID.make(next.connection.id) }
@@ -429,7 +429,7 @@ export const EisencodePlugin = define<
       name: "Eisencode Web Search",
       execute: (input: WebSearch.ProviderInput) =>
         Effect.gen(function* () {
-          const active = yield* ctx.integration.connection.active("eisencode")
+          const active = yield* ctx.integration.connection.active("eisen")
           if (!active || IntegrationConnection.key(active) !== IntegrationConnection.key(connection))
             return yield* Effect.fail(new Error("Eisencode Console connection changed"))
           const credential = yield* ctx.integration.connection.resolve(active)
@@ -466,11 +466,11 @@ export const EisencodePlugin = define<
     })
 
     yield* ctx.integration.transform((editor) => {
-      editor.update("eisencode", (integration) => {
+      editor.update("eisen", (integration) => {
         integration.name = "eisencode"
       })
       editor.method.update(oauth(http))
-      editor.method.update({ integrationID: "eisencode", method: { type: "key", label: "API key (service account)" } })
+      editor.method.update({ integrationID: "eisen", method: { type: "key", label: "API key (service account)" } })
     })
 
     snapshot = yield* load()
@@ -509,7 +509,7 @@ export const EisencodePlugin = define<
     // allows it; otherwise its searches fail, so the provider is offered only then. The selection still merges as
     // config, where the user's own choice wins.
     yield* ctx.websearch.transform((editor) => {
-      const provider = WebSearch.ID.make("eisencode")
+      const provider = WebSearch.ID.make("eisen")
       if (snapshot.remote?.websearch && snapshot.remote.websearch.provider === provider && snapshot.connection)
         editor.add(search(provider, snapshot.connection))
     })
@@ -578,7 +578,7 @@ export const EisencodePlugin = define<
         onlyIfMissing: true,
       })
     })
-    yield* ProviderRefresh.onSwitch("eisencode", refresh().pipe(Effect.andThen(poll())))
+    yield* ProviderRefresh.onSwitch("eisen", refresh().pipe(Effect.andThen(poll())))
     yield* poll()
   }),
 })

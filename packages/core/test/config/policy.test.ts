@@ -256,7 +256,7 @@ describe("ConfigPolicyPlugin.Plugin", () => {
       const bus = yield* Bus.Service
       const test = yield* Config.Test
       const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-      const eisencode = Integration.ID.make("eisencode")
+      const eisencode = Integration.ID.make("eisen")
       yield* catalog.transform((catalog) => catalog.update(Provider.ID.openai, () => {}))
       yield* ConfigPolicyPlugin.Plugin.effect(host)
       expect(yield* catalog.get(Provider.ID.openai)).toBeDefined()
@@ -299,7 +299,7 @@ describe("integration policy", () => {
         })
         // A provider the Console organization supplies.
         catalog.update(Provider.ID.make("acme-gateway"), (provider) => {
-          provider.integrationID = Integration.ID.make("eisencode")
+          provider.integrationID = Integration.ID.make("eisen")
         })
       })
       yield* websearch.transform((editor) => {
@@ -318,13 +318,13 @@ describe("integration policy", () => {
 
       // A personal Console account is a different account of the same integration.
       const personal = yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: consoleCredential("org_personal"),
       })
       expect(yield* available()).toEqual([])
 
       // Only the required organization's connection works, and with it everything that organization supplies.
-      yield* credentials.create({ integrationID: Integration.ID.make("eisencode"), value: consoleCredential(orgID) })
+      yield* credentials.create({ integrationID: Integration.ID.make("eisen"), value: consoleCredential(orgID) })
       yield* waitUntil(available().pipe(Effect.map((ids) => ids.length > 0)))
       expect(yield* available()).toEqual(["acme-gateway", "eisencode"])
       expect(yield* searches()).toEqual(["eisencode"])
@@ -341,7 +341,7 @@ describe("integration policy", () => {
       const catalog = yield* Provider.Service
       const credentials = yield* Credential.Service
       yield* credentials.create({
-        integrationID: Integration.ID.make("eisencode"),
+        integrationID: Integration.ID.make("eisen"),
         value: consoleCredential("org_other"),
       })
       yield* catalog.transform((catalog) => {

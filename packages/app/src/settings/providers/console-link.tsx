@@ -47,7 +47,7 @@ export function createConsoleSources(directory: () => string | undefined) {
   const signedIn = () =>
     !!data.location.integration
       .list(location())
-      ?.find((integration) => integration.id === "eisencode")
+      ?.find((integration) => integration.id === "eisen")
       ?.connections.some((connection) => connection.type === "credential")
 
   const mcps = () => {

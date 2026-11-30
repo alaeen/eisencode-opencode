@@ -5,9 +5,9 @@ test("groups only providers managed by the active Console workspace", () => {
   const direct = { id: "openai", integrationID: "openai", name: "Anomaly / OpenAI" }
 
   const group = consoleProviderGroup([
-    { id: "eisencode", integrationID: "eisencode", name: "Anomaly / Eisencode" },
-    { id: "console-openai", integrationID: "eisencode", name: "Anomaly / OpenAI" },
-    { id: "console-google", integrationID: "eisencode", name: "Anomaly / Google" },
+    { id: "eisencode", integrationID: "eisen", name: "Anomaly / Eisencode" },
+    { id: "console-openai", integrationID: "eisen", name: "Anomaly / OpenAI" },
+    { id: "console-google", integrationID: "eisen", name: "Anomaly / Google" },
     direct,
   ])
 

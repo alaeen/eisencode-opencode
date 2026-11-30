@@ -11,7 +11,7 @@ import {
 
 // The Eisencode Console account is the `eisencode` integration. Eisencode Go is its own integration
 // and connects with its own methods, the same as the TUI.
-export const CONSOLE_INTEGRATION = "eisencode"
+export const CONSOLE_INTEGRATION = "eisen"
 
 export const CLAUDE_AGENT_INTEGRATION = "claude-agent"
 

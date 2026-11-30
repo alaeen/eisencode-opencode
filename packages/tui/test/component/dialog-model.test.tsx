@@ -114,14 +114,14 @@ test("lists every provider of the integration just connected", async () => {
             {
               id: "eisencode",
               name: "Personal / Eisencode",
-              integrationID: "eisencode",
+              integrationID: "eisen",
               activation: "enabled",
               package: "eisencode",
             },
             {
               id: "eisencode-go",
               name: "Eisencode Go",
-              integrationID: "eisencode",
+              integrationID: "eisen",
               activation: "enabled",
               package: "eisencode",
             },

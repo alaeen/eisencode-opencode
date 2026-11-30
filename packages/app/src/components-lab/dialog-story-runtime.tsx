@@ -657,7 +657,7 @@ export function createStoryFetch(overrides: IntegrationInfo[] = []): typeof fetc
             url:
               integrationID === "github-copilot" || integrationID === "xai"
                 ? "https://example.test/device?user_code=KBSC-TK37"
-                : integrationID === "eisencode"
+                : integrationID === "eisen"
                   ? "https://eisencode.waivy.dev/auth/device?user_code=WXYZ-2345"
                   : "https://eisencode.waivy.dev/auth/authorize",
             instructions: "",

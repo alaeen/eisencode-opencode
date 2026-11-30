@@ -23,12 +23,12 @@ function label(labels: ReturnType<typeof composerModelLabels>, providerID: strin
   return labels.get(composerModelLabelKey(providerID, modelID))
 }
 
-const root = provider("eisencode", "Anomaly / Eisencode", { integrationID: "eisencode", models: [] })
+const root = provider("eisencode", "Anomaly / Eisencode", { integrationID: "eisen", models: [] })
 
-const managed = provider("console-openai", "Anomaly / OpenAI", { integrationID: "eisencode", canonical: "openai" })
+const managed = provider("console-openai", "Anomaly / OpenAI", { integrationID: "eisen", canonical: "openai" })
 
 test.each([
-  provider("eisencode", "Anomaly / Eisencode", { integrationID: "eisencode" }),
+  provider("eisencode", "Anomaly / Eisencode", { integrationID: "eisen" }),
   provider("eisencode", "eisencode"),
 ])("omits native provider $name", (native) => {
   const all = catalog(native)
@@ -71,7 +71,7 @@ test("only connected providers get labels", () => {
 test("unknown managed routes do not infer identity from console prefixes or display names", () => {
   const all = catalog(
     root,
-    provider("console-openai", "Anomaly / OpenAI", { integrationID: "eisencode" }),
+    provider("console-openai", "Anomaly / OpenAI", { integrationID: "eisen" }),
     provider("openai", "OpenAI"),
   )
 

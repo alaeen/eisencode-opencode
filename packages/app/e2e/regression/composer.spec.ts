@@ -219,7 +219,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
           ? [
               {
                 id: "eisencode-go",
-                integrationID: "eisencode",
+                integrationID: "eisen",
                 name: "Anomaly / Eisencode Go",
                 models: {
                   "glm-5-go": {
@@ -806,14 +806,14 @@ test("a managed composer label follows direct connections, not picker filtering 
       all: [
         {
           id: "eisencode",
-          integrationID: "eisencode",
+          integrationID: "eisen",
           name: "Anomaly / Eisencode",
           models: {},
         },
         {
           id: "console-openai",
           canonical: "openai",
-          integrationID: "eisencode",
+          integrationID: "eisen",
           name: "Anomaly / OpenAI",
           models: { gpt: { id: "gpt", name: "GPT" } },
         },
@@ -1595,7 +1595,7 @@ test("marks a Console provider with its workspace only when it is also connected
   const managed = (id: string, canonical: string, name: string, models: ReturnType<typeof model>) => ({
     id,
     canonical,
-    integrationID: "eisencode",
+    integrationID: "eisen",
     name: `Anomaly / ${name}`,
     models,
   })

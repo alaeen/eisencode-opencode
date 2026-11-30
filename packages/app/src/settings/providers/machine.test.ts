@@ -30,7 +30,7 @@ const disconnectOpenAI: SettingsProvidersEvent<Item> = {
 const disconnectConsole: SettingsProvidersEvent<Item> = {
   type: "disconnect.requested",
   providerIDs: ["eisencode", "console-google"],
-  integrationID: "eisencode",
+  integrationID: "eisen",
   providerName: "eisencode",
 }
 
@@ -45,7 +45,7 @@ const transient = [openai]
 
 const activate = (catalog: readonly Item[], account = personal): SettingsProvidersEvent<Item> => ({
   type: "account.activate.requested",
-  integrationID: "eisencode",
+  integrationID: "eisen",
   providerName: "eisencode",
   account,
   activeCredentialID: work.id,
@@ -54,7 +54,7 @@ const activate = (catalog: readonly Item[], account = personal): SettingsProvide
 
 const remove = (catalog: readonly Item[]): SettingsProvidersEvent<Item> => ({
   type: "account.remove.requested",
-  integrationID: "eisencode",
+  integrationID: "eisen",
   providerName: "eisencode",
   account: work,
   final: false,
@@ -177,7 +177,7 @@ test("the dialog's late catalog refresh does not unfreeze the list while an acco
     {
       type: "account.activate.run",
       attempt: 2,
-      integrationID: "eisencode",
+      integrationID: "eisen",
       providerName: "eisencode",
       account: personal,
     },
@@ -244,7 +244,7 @@ test("an account action closes a rename and blocks renames and other account act
     {
       type: "account.remove.run",
       attempt: 2,
-      integrationID: "eisencode",
+      integrationID: "eisen",
       providerName: "eisencode",
       account: work,
       final: false,
