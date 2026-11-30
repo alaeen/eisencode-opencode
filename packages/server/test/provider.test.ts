@@ -11,7 +11,7 @@ it.live(
   "catalog reads answer while plugins are still activating",
   () =>
     Effect.gen(function* () {
-      const tmp = yield* tmpdirScoped("opencode-provider-endpoints-")
+      const tmp = yield* tmpdirScoped("eisencode-provider-endpoints-")
       const started = yield* Deferred.make<void>()
       const release = yield* Deferred.make<void>()
       const context = yield* Layer.build(
@@ -58,7 +58,7 @@ it.live(
           return handler(
             new Request(url, {
               method,
-              headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+              headers: { authorization: `Basic ${btoa("eisencode:secret")}` },
               signal,
             }),
           )

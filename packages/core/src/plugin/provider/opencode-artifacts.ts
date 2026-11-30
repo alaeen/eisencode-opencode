@@ -1,4 +1,4 @@
-export * as OpencodeArtifacts from "./opencode-artifacts.js"
+export * as EisencodeArtifacts from "./eisencode-artifacts.js"
 
 import { createHash } from "node:crypto"
 import type { Context } from "@eisencode/plugin/effect/plugin"
@@ -78,16 +78,16 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
           Effect.flatMap((slug) =>
             typeof slug === "string"
               ? Effect.succeed(slug)
-              : Effect.fail(new Error(`No OpenCode Console artifact for ${id}`)),
+              : Effect.fail(new Error(`No Eisencode Console artifact for ${id}`)),
           ),
         )
 
     editor.add({
       id: providerID,
-      name: "OpenCode Console",
+      name: "Eisencode Console",
       capabilities: ["static"],
       prompt:
-        "Artifacts are private pages the workspace's members open and comment on inside OpenCode Console. Each needs an index.html." +
+        "Artifacts are private pages the workspace's members open and comment on inside Eisencode Console. Each needs an index.html." +
         (wakes ? " Comments wake this session." : ""),
       create: (input) =>
         Effect.gen(function* () {
@@ -175,7 +175,7 @@ const sender = Effect.fnUntraced(function* (
 ) {
   const credential = yield* ctx.integration.connection.resolve(connection)
   if (!credential || credential.type === "external")
-    return yield* Effect.fail(new Error("OpenCode Console is not connected"))
+    return yield* Effect.fail(new Error("Eisencode Console is not connected"))
   return (method: "GET" | "POST" | "PUT" | "DELETE", path: string, body?: Uint8Array | object) => {
     const request = HttpClientRequest.make(method)(`${ConsoleAccess.server(credential)}${path}`).pipe(
       HttpClientRequest.acceptJson,
@@ -200,12 +200,12 @@ const sender = Effect.fnUntraced(function* (
                   Effect.fail(
                     new Error(
                       problem?.owner !== undefined
-                        ? `${problem.owner} already shared an OpenCode Console artifact named ${slug}; give this one another title`
+                        ? `${problem.owner} already shared an Eisencode Console artifact named ${slug}; give this one another title`
                         : response.status === 404
                           ? method === "GET"
-                            ? `OpenCode Console has no artifact named ${slug}`
-                            : "Artifacts are off for this OpenCode Console workspace"
-                          : (problem?.message ?? `OpenCode Console answered ${response.status}`),
+                            ? `Eisencode Console has no artifact named ${slug}`
+                            : "Artifacts are off for this Eisencode Console workspace"
+                          : (problem?.message ?? `Eisencode Console answered ${response.status}`),
                     ),
                   ),
                 ),

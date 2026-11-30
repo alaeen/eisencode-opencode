@@ -18,12 +18,12 @@ const binary = path.join(
 )
 if (!(await Bun.file(binary).exists())) throw new Error(`Missing compiled CLI in ${directory}`)
 
-const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-smoke-")))
+const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "eisencode-service-smoke-")))
 const env = {
   ...process.env,
   HOME: root,
   USERPROFILE: root,
-  EISENCODE_DB: path.join(root, "opencode.db"),
+  EISENCODE_DB: path.join(root, "eisencode.db"),
   EISENCODE_TEST_HOME: root,
   XDG_CACHE_HOME: path.join(root, "cache"),
   XDG_CONFIG_HOME: path.join(root, "config"),
@@ -40,7 +40,7 @@ try {
   const registration = await waitForRegistration()
   const info = await Schema.decodeUnknownPromise(Service.Info)(await Bun.file(registration).json())
   if (info.id === undefined || info.password === undefined) throw new Error("Registration is missing service identity")
-  const credential = btoa(`opencode:${info.password}`)
+  const credential = btoa(`eisencode:${info.password}`)
   const headers = { authorization: "Basic " + credential }
   const token = encodeURIComponent(credential)
   const serverInfo = await waitForReady(info.url, headers)

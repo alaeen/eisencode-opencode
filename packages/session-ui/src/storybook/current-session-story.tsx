@@ -17,7 +17,7 @@ export function CurrentSessionProviders(props: {
 }) {
   return (
     <DataProvider
-      directory="C:/workspaces/opencode"
+      directory="C:/workspaces/eisencode"
       sessionID={props.document.sessionID}
       readMedia={props.readMedia}
       data={{

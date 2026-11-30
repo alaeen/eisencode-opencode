@@ -1160,7 +1160,7 @@ export default function SessionBrowserPane(props: {
                   variant="ghost-muted"
                   size="large"
                   data-action="browser-extensions"
-                  // A browser extension's own mark, not the one for OpenCode's extensions.
+                  // A browser extension's own mark, not the one for Eisencode's extensions.
                   icon={<Icon name="puzzle" />}
                   aria-label={plugin.t("extensions.menu")}
                 />

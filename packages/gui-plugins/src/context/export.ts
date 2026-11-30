@@ -1,4 +1,4 @@
-import type { OpenCodeClient, SessionInfo, SessionMessageInfo } from "@eisencode/client/promise"
+import type { EisencodeClient, SessionInfo, SessionMessageInfo } from "@eisencode/client/promise"
 
 export type SessionExportData = {
   info: SessionInfo
@@ -10,7 +10,7 @@ export const EXPORT_REQUEST_TIMEOUT_MS = 60_000
 
 export async function fetchSessionExport(input: {
   sessionID: string
-  api: Pick<OpenCodeClient, "session" | "message">
+  api: Pick<EisencodeClient, "session" | "message">
   signal?: AbortSignal
 }): Promise<SessionExportData> {
   const signal = () =>

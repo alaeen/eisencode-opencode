@@ -1,4 +1,4 @@
-import type { OpenCodeClient } from "@eisencode/client/effect"
+import type { EisencodeClient } from "@eisencode/client/effect"
 import { AbsolutePath } from "@eisencode/schema/schema"
 import { Session } from "@eisencode/schema/session"
 import { FSUtil } from "@eisencode/util/fs-util"
@@ -45,7 +45,7 @@ import { ACPReplay } from "./replay"
 import type { ACPSessions, Attached, SupportedMcpServer } from "./sessions"
 import type { ACPTurn } from "./turn"
 
-const AuthMethodID = "opencode-login"
+const AuthMethodID = "eisencode-login"
 
 export interface Interface {
   readonly initialize: (input: InitializeRequest) => Effect.Effect<InitializeResponse>
@@ -67,7 +67,7 @@ export interface Interface {
 }
 
 export function make(input: {
-  readonly client: OpenCodeClient
+  readonly client: EisencodeClient
   readonly connection: ACPConnection.Interface
   readonly catalog: ACPCatalog.Interface
   readonly sessions: ACPSessions.Interface
@@ -120,14 +120,14 @@ export function make(input: {
     initialize: Effect.fnUntraced(function* (params) {
       yield* Ref.set(input.capabilities, ACPCapabilities.parse(params.clientCapabilities))
       const authMethod: AuthMethod = {
-        description: "Run `opencode auth login` in the terminal",
-        name: "Login with opencode",
+        description: "Run `eisencode auth login` in the terminal",
+        name: "Login with eisencode",
         id: AuthMethodID,
         ...(params.clientCapabilities?.auth?.terminal ? { type: "terminal" as const, args: ["--login"] } : {}),
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "eisencode", args: ["auth", "login"], label: "OpenCode Login" },
+          "terminal-auth": { command: "eisencode", args: ["auth", "login"], label: "Eisencode Login" },
         }
       }
       return {

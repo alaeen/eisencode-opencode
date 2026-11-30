@@ -272,7 +272,7 @@ export const layerDrive = (options: { readonly endpoint: string; readonly versio
       yield* Effect.addFinalizer(() => tools.shutdown)
       const server = yield* SimulationControlServer.start({
         endpoint: options.endpoint,
-        label: "opencode drive backend websocket",
+        label: "eisencode drive backend websocket",
         data: () => ({}),
         decode: SimulationProtocol.Backend.decodeRequestEffect,
         handle: (socket, request) =>
@@ -282,7 +282,7 @@ export const layerDrive = (options: { readonly endpoint: string; readonly versio
             discard: true,
           }),
       })
-      yield* Effect.sync(() => process.stderr.write(`opencode drive backend websocket: ${server.url}\n`))
+      yield* Effect.sync(() => process.stderr.write(`eisencode drive backend websocket: ${server.url}\n`))
 
       return Service.of({
         stream: (request) =>

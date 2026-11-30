@@ -22,10 +22,10 @@ const sentry =
       })
     : false
 
-// The app is built for the root by default; `vite build --base=/opencode/` serves it under that path. A base without
+// The app is built for the root by default; `vite build --base=/eisencode/` serves it under that path. A base without
 // its trailing slash would reach `import.meta.env.BASE_URL` and `%BASE_URL%` as is and glue paths onto it.
 const basePath: Plugin = {
-  name: "opencode-app:base-path",
+  name: "eisencode-app:base-path",
   config(config) {
     if (config.base?.startsWith("/") && !config.base.endsWith("/")) return { base: `${config.base}/` }
   },

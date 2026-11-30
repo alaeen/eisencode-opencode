@@ -1,6 +1,6 @@
 export * as PromiseSdk from "./promise"
 
-import { OpenCode, type OpenCodeClient } from "@eisencode/client"
+import { Eisencode, type EisencodeClient } from "@eisencode/client"
 import type { Plugin } from "@eisencode/plugin"
 import { Session } from "@eisencode/schema/session"
 import { Effect, Schema } from "effect"
@@ -23,10 +23,10 @@ export interface CreateOptions
   readonly instances?: InstanceOptions
 }
 
-export type Interface = Omit<OpenCodeClient, "plugin"> & {
-  readonly sessions: OpenCodeClient["session"]
-  readonly events: OpenCodeClient["event"]
-  readonly plugin: ((plugin: Plugin.Plugin) => Promise<void>) & OpenCodeClient["plugin"]
+export type Interface = Omit<EisencodeClient, "plugin"> & {
+  readonly sessions: EisencodeClient["session"]
+  readonly events: EisencodeClient["event"]
+  readonly plugin: ((plugin: Plugin.Plugin) => Promise<void>) & EisencodeClient["plugin"]
   readonly close: () => Promise<void>
   readonly [Symbol.asyncDispose]: () => Promise<void>
 }
@@ -56,7 +56,7 @@ export async function createWithHost(
       embed,
     ),
   )
-  const client = OpenCode.make({ baseUrl: "http://eisencode.local", fetch: host.fetch })
+  const client = Eisencode.make({ baseUrl: "http://eisencode.local", fetch: host.fetch })
   const register = async (plugin: Plugin.Plugin) => {
     const { PluginPromise } = await import("@eisencode/core/plugin/promise")
     return host.runtime.runPromise(host.plugins.register(PluginPromise.fromPromise(plugin)))

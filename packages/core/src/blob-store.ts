@@ -39,7 +39,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/BlobStore") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/BlobStore") {}
 
 /** Files under `<data>/blobs/`, each deleted a week after it was written. */
 const layer = Layer.effect(

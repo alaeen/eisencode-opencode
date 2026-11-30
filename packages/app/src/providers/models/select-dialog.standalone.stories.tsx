@@ -61,8 +61,8 @@ const models: StoryModel[] = [
   makeModel({
     id: "kimi-k3",
     name: "Kimi K3",
-    providerID: "opencode-go",
-    providerName: "OpenCode Go",
+    providerID: "eisencode-go",
+    providerName: "Eisencode Go",
     family: "kimi",
     inputCost: 1,
     outputCost: 3,
@@ -72,7 +72,7 @@ const models: StoryModel[] = [
     id: "big-pickle",
     name: "Big Pickle",
     providerID: "eisencode",
-    providerName: "OpenCode Zen",
+    providerName: "Eisencode Zen",
     family: "pickle",
     inputCost: 0,
     outputCost: 0,
@@ -81,7 +81,7 @@ const models: StoryModel[] = [
     id: "claude-opus-5-5",
     name: "Claude Opus 5.5",
     providerID: "eisencode",
-    providerName: "OpenCode Zen",
+    providerName: "Eisencode Zen",
     family: "claude-opus",
     inputCost: 5,
     outputCost: 25,
@@ -123,7 +123,7 @@ function SelectorStory(props: { favorite?: boolean; provider?: string; empty?: b
   const dialog = useDialog()
 
   const [store, setStore] = createStore<{ current: string; favorite: string[]; variant?: string }>({
-    current: props.empty ? "" : "opencode:claude-opus-5-5",
+    current: props.empty ? "" : "eisencode:claude-opus-5-5",
     favorite: props.many
       ? ["anthropic:claude-sonnet-5", "zeta:zz-model-24"]
       : props.favorite

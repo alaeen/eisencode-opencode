@@ -9,7 +9,7 @@ import { locationErrors, sessionInfo, type LocationServices } from "../location"
 export class SessionLocationMiddleware extends HttpApiMiddleware.Service<
   SessionLocationMiddleware,
   { provides: LocationServices }
->()("@opencode/HttpApiSessionLocation", {
+>()("@eisencode/HttpApiSessionLocation", {
   error: [InvalidRequestError, SessionNotFoundError, LocationNotFoundError],
 }) {}
 

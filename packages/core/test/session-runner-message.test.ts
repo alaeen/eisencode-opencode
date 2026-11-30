@@ -972,15 +972,15 @@ Earlier work
     ])
   })
 
-  test("replays flat state under an OpenCode hosted model's route key", () => {
-    const opencode = Model.Ref.make({ id: Model.ID.make("claude-fable-5"), providerID: Provider.ID.opencode })
+  test("replays flat state under an Eisencode hosted model's route key", () => {
+    const eisencode = Model.Ref.make({ id: Model.ID.make("claude-fable-5"), providerID: Provider.ID.eisencode })
     const messages = toLLMMessages(
       [
         SessionMessage.Assistant.make({
-          id: id("assistant-opencode-reasoning"),
+          id: id("assistant-eisencode-reasoning"),
           type: "assistant",
           agent: build,
-          model: opencode,
+          model: eisencode,
           content: [
             SessionMessage.AssistantReasoning.make({
               type: "reasoning",
@@ -992,7 +992,7 @@ Earlier work
           time: { created, completed: created },
         }),
       ],
-      opencode,
+      eisencode,
       "anthropic",
     )
 

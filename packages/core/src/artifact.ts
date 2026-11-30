@@ -177,7 +177,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<LocalFile, DisabledError | NotFoundError | FileMissingError | InvalidError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Artifact") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Artifact") {}
 
 const StoredRecord = Schema.Struct({
   info: Info,
@@ -224,7 +224,7 @@ const layer = Layer.effect(
       name: "Local",
       capabilities: ["static"],
       prompt:
-        "Artifacts are served as HTML by this OpenCode server. Only people who can reach this server can open them.",
+        "Artifacts are served as HTML by this Eisencode server. Only people who can reach this server can open them.",
       create: (input) =>
         replaceDirectoryFiles(itemDir(input.id), input.files).pipe(Effect.as({ url: viewURL(input.id) })),
       read: (id) => readDirectoryFiles(itemDir(id)),

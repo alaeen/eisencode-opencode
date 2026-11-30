@@ -70,12 +70,12 @@ const LoginParams = {
 }
 
 const Root = Spec.make(typeof EISENCODE_CLI_NAME === "string" ? EISENCODE_CLI_NAME : "eisencode", {
-  description: "OpenCode command line interface",
+  description: "Eisencode command line interface",
   params: {
     ...ServerParams,
     ...PermissionParams,
     directory: Argument.String("directory").pipe(
-      Argument.withDescription("Directory to start OpenCode in"),
+      Argument.withDescription("Directory to start Eisencode in"),
       Argument.optional,
     ),
     continue: Flag.Boolean("continue").pipe(
@@ -107,7 +107,7 @@ const Root = Spec.make(typeof EISENCODE_CLI_NAME === "string" ? EISENCODE_CLI_NA
       },
     }),
     Spec.make("uninstall", {
-      description: "Uninstall OpenCode, keeping session data, configuration, and state",
+      description: "Uninstall Eisencode, keeping session data, configuration, and state",
       params: {
         dryRun: Flag.Boolean("dry-run").pipe(
           Flag.withDescription("Show what would be removed without removing"),
@@ -417,7 +417,7 @@ const Root = Spec.make(typeof EISENCODE_CLI_NAME === "string" ? EISENCODE_CLI_NA
       },
     }),
     Spec.make("run", {
-      description: "Run OpenCode with a message",
+      description: "Run Eisencode with a message",
       globalFlags: ServerFlags,
       params: {
         message: Argument.String("message").pipe(

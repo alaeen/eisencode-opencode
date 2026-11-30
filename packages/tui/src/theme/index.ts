@@ -7,8 +7,8 @@ import {
 } from "@eisencode/theme/tui"
 import { resolveThemeColors } from "./resolve"
 import { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
-import opencodeClassic from "./assets/v2/opencode-classic.json" with { type: "json" }
-import opencode from "./assets/v2/opencode.json" with { type: "json" }
+import eisencodeClassic from "./assets/v2/eisencode-classic.json" with { type: "json" }
+import eisencode from "./assets/v2/eisencode.json" with { type: "json" }
 import eisen from "./assets/v2/eisen.json" with { type: "json" }
 
 export { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
@@ -23,8 +23,8 @@ type BothModes = ThemeDocument & {
   readonly light: ModeDefinition
   readonly dark: ModeDefinition
 }
-let opencodeTheme: BothModes | undefined
-let opencodeClassicTheme: BothModes | undefined
+let eisencodeTheme: BothModes | undefined
+let eisencodeClassicTheme: BothModes | undefined
 let eisenTheme: BothModes | undefined
 
 /** The eisencode house theme: grayscale console + signal red. */
@@ -34,29 +34,29 @@ export function getEisenTheme() {
 }
 
 /** The default "eisencode" theme. */
-export function getOpenCodeTheme() {
-  opencodeTheme ??= parseThemeDocument(opencode, "eisencode") as BothModes
-  return opencodeTheme
+export function getEisencodeTheme() {
+  eisencodeTheme ??= parseThemeDocument(eisencode, "eisencode") as BothModes
+  return eisencodeTheme
 }
 
-/** The previous "eisencode" theme, offered as "opencode-classic". */
-export function getOpenCodeClassicTheme() {
-  opencodeClassicTheme ??= parseThemeDocument(opencodeClassic, "opencode-classic") as BothModes
-  return opencodeClassicTheme
+/** The previous "eisencode" theme, offered as "eisencode-classic". */
+export function getEisencodeClassicTheme() {
+  eisencodeClassicTheme ??= parseThemeDocument(eisencodeClassic, "eisencode-classic") as BothModes
+  return eisencodeClassicTheme
 }
 
 function listThemes(): Record<string, ThemeDocumentSource> {
   // Priority: defaults < custom files < generated system.
   const themes: Record<string, ThemeDocumentSource> = {
     ...DEFAULT_THEMES,
-    opencode: getOpenCodeTheme(),
-    "opencode-classic": getOpenCodeClassicTheme(),
+    eisencode: getEisencodeTheme(),
+    "eisencode-classic": getEisencodeClassicTheme(),
     eisen: getEisenTheme(),
     ...customThemes,
   }
   return {
     ...themes,
-    system: systemTheme ?? themes.system ?? themes.opencode,
+    system: systemTheme ?? themes.system ?? themes.eisencode,
   }
 }
 

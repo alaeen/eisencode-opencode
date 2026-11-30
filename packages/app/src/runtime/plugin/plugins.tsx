@@ -1,7 +1,7 @@
 import { createMemo, onCleanup, untrack } from "solid-js"
 import type { PluginOptions } from "@eisencode/plugin/gui"
 import type { Bridge, BridgePluginGui, Entry } from "@eisencode/plugin/gui/host"
-import type { OpenCodeClient } from "@eisencode/client/promise"
+import type { EisencodeClient } from "@eisencode/client/promise"
 import { useGlobal } from "@/runtime/server/runtime"
 import { ServerConnection } from "@/runtime/server/registry"
 import { pluginDefinition } from "./module"
@@ -18,7 +18,7 @@ import {
 export type PluginGui = {
   readonly definition: Entry
   readonly options: PluginOptions
-  readonly client: () => OpenCodeClient | undefined
+  readonly client: () => EisencodeClient | undefined
 }
 
 /**

@@ -3,7 +3,7 @@ import { SessionPreview } from "./story-model"
 import { SettingsExperimental } from "@/settings/experimental/experimental"
 
 export default {
-  title: "OpenCode/Session/Question switch",
+  title: "Eisencode/Session/Question switch",
   id: "session-question-switch",
   component: SessionPreview,
   parameters: {
@@ -23,7 +23,7 @@ export const Experiments = {
   render: () => (
     <SessionPreview
       title="Choose a Session layout"
-      description="opencode · question UI experiments"
+      description="eisencode · question UI experiments"
       document={questionPendingDocument}
       request={{ type: "question", value: activeQuestionRequest }}
       side={<SettingsExperimental />}
@@ -36,7 +36,7 @@ export const QuestionSeries = {
   render: () => (
     <SessionPreview
       title="Decide what to build next"
-      description="opencode · modular-session-ui"
+      description="eisencode · modular-session-ui"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -108,7 +108,7 @@ export const LinkPrompt = {
   render: () => (
     <SessionPreview
       title="Harden package publishing"
-      description="opencode · release"
+      description="eisencode · release"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -136,7 +136,7 @@ export const LongList = {
   render: () => (
     <SessionPreview
       title="Polish the docs site"
-      description="opencode · docs"
+      description="eisencode · docs"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -261,7 +261,7 @@ const longMobileOptions = [
     value: "opt-11",
     label: "11. Offline CLI migration subcommand with progress bar",
     description:
-      "Require explicit operator confirmation via opencode db migrate and refuse automatic background writes on startup.",
+      "Require explicit operator confirmation via eisencode db migrate and refuse automatic background writes on startup.",
   },
   {
     value: "opt-12",
@@ -293,7 +293,7 @@ export const LongPrompt = {
   render: () => (
     <SessionPreview
       title="Plan the storage migration"
-      description="opencode · storage-rollout"
+      description="eisencode · storage-rollout"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -358,7 +358,7 @@ export const FreeResponse = {
   render: () => (
     <SessionPreview
       title="Name the release"
-      description="opencode · release"
+      description="eisencode · release"
       document={questionPendingDocument}
       request={{
         type: "question",

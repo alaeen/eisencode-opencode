@@ -1,4 +1,4 @@
-import type { OpenCodeEvent, SessionMessageInfo } from "@eisencode/client/promise"
+import type { EisencodeEvent, SessionMessageInfo } from "@eisencode/client/promise"
 import { timelinePresets } from "@eisencode/session-ui/timeline/detail"
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { expectPath, SERVER, sessionHref } from "../utils/app"
@@ -9,7 +9,7 @@ import { expectSessionTitle } from "../utils/waits"
 import { mockWorkspace, type WorkspaceInput } from "../utils/workspace"
 import { base64Encode } from "@eisencode/util/encode"
 
-const directory = "C:/OpenCode/SubagentNavigation"
+const directory = "C:/Eisencode/SubagentNavigation"
 
 const projectID = "proj_subagentnavigation"
 
@@ -90,7 +90,7 @@ test("shows the parent session's side panel tabs in a subagent", async ({ page }
       tabs: [parentID],
       panes: { [parentID]: { review: true } },
       storage: {
-        "opencode.global.dat:layout": {
+        "eisencode.global.dat:layout": {
           sessionTabs: {
             [parentStrip]: { all: ["file://README.md", "file://notes.md"], active: "file://notes.md" },
           },
@@ -341,7 +341,7 @@ test("keeps the parent tab selected while a loaded child session resolves", asyn
 })
 
 test("shows the not found fallback when the viewed session is deleted", async ({ page }) => {
-  const events: OpenCodeEvent[] = []
+  const events: EisencodeEvent[] = []
   await setup(page, () => events.splice(0, 1))
   await openChildFromParent(page)
   await expectSessionTitle(page, taskDescription)
@@ -425,7 +425,7 @@ test.describe("session ID links", () => {
 
 async function setup(
   page: Page,
-  events?: () => OpenCodeEvent[],
+  events?: () => EisencodeEvent[],
   nestedDepth: 0 | 1 | 2 = 0,
   input: Partial<WorkspaceInput> = {},
 ) {

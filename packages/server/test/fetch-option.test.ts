@@ -16,7 +16,7 @@ const mcpServer = "https://mcp.invalid/mcp"
 
 it.live("sends Console config and remote MCP requests through the embedder's fetch", () =>
   Effect.gen(function* () {
-    const tmp = yield* tmpdirScoped("opencode-fetch-option-")
+    const tmp = yield* tmpdirScoped("eisencode-fetch-option-")
     const requested: string[] = []
     const methods: string[] = []
     const mcp = echoMcpHandler()
@@ -57,7 +57,7 @@ it.live("sends Console config and remote MCP requests through the embedder's fet
           new Request(url, {
             method,
             headers: {
-              authorization: `Basic ${btoa("opencode:secret")}`,
+              authorization: `Basic ${btoa("eisencode:secret")}`,
               ...(body === undefined ? {} : { "content-type": "application/json" }),
             },
             body: body === undefined ? undefined : JSON.stringify(body),

@@ -109,8 +109,8 @@ test.each([
   ["file.extra", false],
   ["tools", false],
   ["eisencode", false],
-  ["opencode.acme", false],
-  ["opencode-acme", true],
+  ["eisencode.acme", false],
+  ["eisencode-acme", true],
 ])("a plugin GUI may take the id %s: %s", (id, available) => {
   const builtins = [{ id: "file" }, { id: "tools.git" }]
 

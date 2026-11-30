@@ -259,7 +259,7 @@ describe("SessionContext.select model tool policy", () => {
         const gptListings = codeModeListings(gpt.tools.codeModeCatalog!)
         expect(gptListings.map((entry) => entry.path)).toEqual([
           "alpha.search",
-          "opencode.session_move",
+          "eisencode.session_move",
           "patch",
           "read",
           "shell",
@@ -284,11 +284,11 @@ describe("SessionContext.select model tool policy", () => {
 
         const claude = yield* select("anthropic", "claude-sonnet-4-5")
         expect(names(claude)).toEqual(["execute"])
-        expect(paths(claude).join(",")).toBe("alpha.search,edit,opencode.session_move,read,shell,websearch,write")
+        expect(paths(claude).join(",")).toBe("alpha.search,edit,eisencode.session_move,read,shell,websearch,write")
 
         const deepseek = yield* select("deepseek", "deepseek-reasoner")
         expect(names(deepseek)).toEqual(["execute"])
-        expect(paths(deepseek).join(",")).toBe("alpha.search,edit,opencode.session_move,read,shell,websearch,write")
+        expect(paths(deepseek).join(",")).toBe("alpha.search,edit,eisencode.session_move,read,shell,websearch,write")
 
         yield* websearch.select(false)
         expect(paths(yield* select("openai", "gpt-5"))).not.toContain("websearch")

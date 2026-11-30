@@ -38,7 +38,7 @@ export interface Interface {
   readonly connection: (input: Input) => McpConnection.Connection
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/McpPool") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/McpPool") {}
 
 /**
  * Everything that could make two connections behave differently, so only identical ones are shared.

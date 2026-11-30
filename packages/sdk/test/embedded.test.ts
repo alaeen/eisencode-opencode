@@ -11,11 +11,11 @@ import { WorkspaceDriver } from "@eisencode/core/workspace/driver"
 import { Plugin } from "@eisencode/plugin/effect"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { AbsolutePath, Identity, Location } from "../src/effect"
-import { OpenCodeWorkerd } from "../src/effect/workerd"
+import { EisencodeWorkerd } from "../src/effect/workerd"
 import { Deferred, Effect, Fiber, Latch, Layer, Option, Schedule, Stream } from "effect"
 import { testEffect } from "../../core/test/lib/effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
-import type { OpenCodeEvent } from "../src/effect"
+import type { EisencodeEvent } from "../src/effect"
 
 const it = testEffect(Layer.empty)
 type Sdk = typeof import("../src/effect")
@@ -49,12 +49,12 @@ const loaded = <A, E, R>(name: string, read: Effect.Effect<A, E, R>, ready: (val
 
 for (const selection of ["explicit", "default"] as const) {
   it.live(`generate.text uses configured providers with ${selection} model selection`, () =>
-    withEmbedded("opencode-embedded-generate-", (fixture) =>
+    withEmbedded("eisencode-embedded-generate-", (fixture) =>
       Effect.gen(function* () {
         const llm = yield* TestLLM.Test.pipe(
           Effect.provide(TestLLM.testLayer({ fallback: TestLLM.text("ready", "answer") })),
         )
-        const opencode = yield* fixture.sdk.OpenCode.create(
+        const eisencode = yield* fixture.sdk.Eisencode.create(
           {
             config: {
               directory: fixture.directory,
@@ -77,11 +77,11 @@ for (const selection of ["explicit", "default"] as const) {
             overrides: [llmClient.replace(Layer.succeed(LLMClient.Service, llm))],
           },
         )
-        yield* loaded("custom/fictional-chat", opencode.model.list({ location: location(fixture) }), (models) =>
+        yield* loaded("custom/fictional-chat", eisencode.model.list({ location: location(fixture) }), (models) =>
           models.data.some((model) => model.providerID === "custom" && model.id === "fictional-chat"),
         )
 
-        const result = yield* opencode.experimental.generate.text({
+        const result = yield* eisencode.experimental.generate.text({
           prompt: "Say ready",
           ...(selection === "explicit"
             ? {
@@ -103,7 +103,7 @@ for (const selection of ["explicit", "default"] as const) {
 }
 
 it.live("seeds host plugins from CreateOptions and loads delayed model plugins without self-deadlock", () =>
-  withEmbedded("opencode-embedded-seeded-plugin-", (fixture) =>
+  withEmbedded("eisencode-embedded-seeded-plugin-", (fixture) =>
     Effect.gen(function* () {
       const llm = yield* TestLLM.Test.pipe(
         Effect.provide(TestLLM.testLayer({ fallback: TestLLM.text("ready", "answer") })),
@@ -133,7 +133,7 @@ it.live("seeds host plugins from CreateOptions and loads delayed model plugins w
             })
           }).pipe(Effect.orDie),
       })
-      const opencode = yield* fixture.sdk.OpenCode.create(
+      const eisencode = yield* fixture.sdk.Eisencode.create(
         {
           config: {
             directory: fixture.directory,
@@ -151,10 +151,10 @@ it.live("seeds host plugins from CreateOptions and loads delayed model plugins w
 
       const defaultModel = yield* loaded(
         "seeded model",
-        opencode.model.default({ location: location(fixture) }),
+        eisencode.model.default({ location: location(fixture) }),
         (model) => model.data?.providerID === "seeded",
       )
-      const generated = yield* opencode.experimental.generate.text({ prompt: "Say ready" })
+      const generated = yield* eisencode.experimental.generate.text({ prompt: "Say ready" })
 
       expect(listedDuringSetup.length).toBeGreaterThan(0)
       expect(defaultModel.data).toMatchObject({
@@ -167,10 +167,10 @@ it.live("seeds host plugins from CreateOptions and loads delayed model plugins w
   ),
 )
 
-it.live("OpenCodeWorkerd seeds plugins before cold model resolution", () =>
-  withEmbedded("opencode-workerd-seeded-plugin-", (fixture) =>
+it.live("EisencodeWorkerd seeds plugins before cold model resolution", () =>
+  withEmbedded("eisencode-workerd-seeded-plugin-", (fixture) =>
     Effect.gen(function* () {
-      const opencode = yield* OpenCodeWorkerd.create({
+      const eisencode = yield* EisencodeWorkerd.create({
         storage: makeDurableObjectStorage(),
         models: { fetch: false },
         config: { model: "workerd-seeded/fictional-chat" },
@@ -201,7 +201,7 @@ it.live("OpenCodeWorkerd seeds plugins before cold model resolution", () =>
 
       const selected = yield* loaded(
         "workerd-seeded model",
-        opencode.model.default({
+        eisencode.model.default({
           location: fixture.sdk.Location.Ref.make({ directory: fixture.sdk.AbsolutePath.make("/workspace") }),
         }),
         (model) => model.data?.providerID === "workerd-seeded",
@@ -217,57 +217,57 @@ it.live("OpenCodeWorkerd seeds plugins before cold model resolution", () =>
 it.live(
   "embedded client uses the real router and handlers",
   () =>
-    withEmbedded("opencode-embedded-", (fixture) =>
+    withEmbedded("eisencode-embedded-", (fixture) =>
       Effect.gen(function* () {
-        const opencode = yield* fixture.sdk.OpenCode.create({ events: { persist: true } })
+        const eisencode = yield* fixture.sdk.Eisencode.create({ events: { persist: true } })
         const id = sessionID(fixture)
         const model = fixture.sdk.Model.Ref.make({
           id: fixture.sdk.Model.ID.make("embedded"),
           providerID: fixture.sdk.Provider.ID.make("test"),
         })
 
-        const created = yield* opencode.sessions.create({
+        const created = yield* eisencode.sessions.create({
           id,
           agent: fixture.sdk.Agent.ID.make("build"),
           location: location(fixture),
         })
-        yield* opencode.sessions.switchModel({ sessionID: id, model })
-        const selected = yield* opencode.sessions.get({ sessionID: id })
-        const page = yield* opencode.sessions.list({ directory: fixture.sdk.AbsolutePath.make(fixture.directory) })
-        const active = yield* opencode.sessions.active()
-        const admitted = yield* opencode.sessions.prompt({
+        yield* eisencode.sessions.switchModel({ sessionID: id, model })
+        const selected = yield* eisencode.sessions.get({ sessionID: id })
+        const page = yield* eisencode.sessions.list({ directory: fixture.sdk.AbsolutePath.make(fixture.directory) })
+        const active = yield* eisencode.sessions.active()
+        const admitted = yield* eisencode.sessions.prompt({
           sessionID: id,
           text: "Do not run",
           resume: false,
         })
-        const context = yield* opencode.sessions.context({ sessionID: id })
-        const pendingAfterAdmit = yield* opencode.sessions.inbox.list({ sessionID: id })
-        yield* opencode.experimental.session.instructions.entry.put({
+        const context = yield* eisencode.sessions.context({ sessionID: id })
+        const pendingAfterAdmit = yield* eisencode.sessions.inbox.list({ sessionID: id })
+        yield* eisencode.experimental.session.instructions.entry.put({
           sessionID: id,
           key: "deploy-target",
           value: "production",
         })
-        yield* opencode.experimental.session.instructions.entry.put({
+        yield* eisencode.experimental.session.instructions.entry.put({
           sessionID: id,
           key: "flags",
           value: { beta: true },
         })
-        const contextEntries = yield* opencode.experimental.session.instructions.entry.list({ sessionID: id })
-        yield* opencode.experimental.session.instructions.entry.remove({ sessionID: id, key: "flags" })
-        const remainingContextEntries = yield* opencode.experimental.session.instructions.entry.list({ sessionID: id })
-        const wake = yield* opencode.sessions.prompt({
+        const contextEntries = yield* eisencode.experimental.session.instructions.entry.list({ sessionID: id })
+        yield* eisencode.experimental.session.instructions.entry.remove({ sessionID: id, key: "flags" })
+        const remainingContextEntries = yield* eisencode.experimental.session.instructions.entry.list({ sessionID: id })
+        const wake = yield* eisencode.sessions.prompt({
           sessionID: id,
           text: "Promote this input",
         })
-        const prompted = yield* opencode.experimental.session.log({ sessionID: id, follow: true }).pipe(
+        const prompted = yield* eisencode.experimental.session.log({ sessionID: id, follow: true }).pipe(
           Stream.filter((event) => event.type === "session.inbox.delivered" && event.data.inboxID === wake.id),
           Stream.runHead,
           Effect.timeout("10 seconds"),
           Effect.map(Option.getOrThrow),
         )
-        const wakeContext = yield* opencode.sessions.context({ sessionID: id })
-        const pendingAfterPromote = yield* opencode.sessions.inbox.list({ sessionID: id })
-        const event = yield* opencode.experimental.session.log({ sessionID: id }).pipe(
+        const wakeContext = yield* eisencode.sessions.context({ sessionID: id })
+        const pendingAfterPromote = yield* eisencode.sessions.inbox.list({ sessionID: id })
+        const event = yield* eisencode.experimental.session.log({ sessionID: id }).pipe(
           Stream.filter((item) => item.type === "session.model.selected"),
           Stream.take(1),
           Stream.runHead,
@@ -276,24 +276,24 @@ it.live(
         const modelMessage = Option.fromNullishOr(context.find((message) => message.type === "model-switched")).pipe(
           Option.getOrThrow,
         )
-        const message = yield* opencode.sessions.message.get({ sessionID: id, messageID: modelMessage.id })
-        yield* opencode.sessions.interrupt({ sessionID: id })
-        const other = yield* opencode.sessions.create({ location: location(fixture) })
+        const message = yield* eisencode.sessions.message.get({ sessionID: id, messageID: modelMessage.id })
+        yield* eisencode.sessions.interrupt({ sessionID: id })
+        const other = yield* eisencode.sessions.create({ location: location(fixture) })
         const missingSessionID = fixture.sdk.Session.ID.create()
         const missing = yield* Effect.all(
           [
-            opencode.experimental.session.log({ sessionID: missingSessionID }).pipe(Stream.runHead, Effect.flip),
-            opencode.sessions.interrupt({ sessionID: missingSessionID }).pipe(Effect.flip),
-            opencode.sessions.message
+            eisencode.experimental.session.log({ sessionID: missingSessionID }).pipe(Stream.runHead, Effect.flip),
+            eisencode.sessions.interrupt({ sessionID: missingSessionID }).pipe(Effect.flip),
+            eisencode.sessions.message
               .get({ sessionID: missingSessionID, messageID: modelMessage.id })
               .pipe(Effect.flip),
-            opencode.experimental.session.instructions.entry.list({ sessionID: missingSessionID }).pipe(Effect.flip),
-            opencode.sessions.inbox.list({ sessionID: missingSessionID }).pipe(Effect.flip),
+            eisencode.experimental.session.instructions.entry.list({ sessionID: missingSessionID }).pipe(Effect.flip),
+            eisencode.sessions.inbox.list({ sessionID: missingSessionID }).pipe(Effect.flip),
           ],
           { concurrency: "unbounded" },
         )
         const missingMessage = yield* Effect.flip(
-          opencode.sessions.message.get({
+          eisencode.sessions.message.get({
             sessionID: other.id,
             messageID: modelMessage.id,
           }),
@@ -333,11 +333,11 @@ it.live(
 )
 
 it.live("embedded client exposes plugin-backed web search", () =>
-  withEmbedded("opencode-embedded-websearch-", (fixture) =>
+  withEmbedded("eisencode-embedded-websearch-", (fixture) =>
     Effect.gen(function* () {
-      const opencode = yield* fixture.sdk.OpenCode.create()
+      const eisencode = yield* fixture.sdk.Eisencode.create()
       const providerID = fixture.sdk.WebSearch.ID.make("embedded-websearch")
-      yield* opencode.plugin({
+      yield* eisencode.plugin({
         id: `embedded-websearch-${crypto.randomUUID()}`,
         effect: (ctx) =>
           ctx.websearch.transform((editor) => {
@@ -351,11 +351,11 @@ it.live("embedded client exposes plugin-backed web search", () =>
       })
       yield* loaded(
         "embedded-websearch provider",
-        opencode.websearch.providers({ location: location(fixture) }),
+        eisencode.websearch.providers({ location: location(fixture) }),
         (providers) => providers.data.some((provider) => provider.id === providerID),
       )
 
-      const result = yield* opencode.websearch.query({
+      const result = yield* eisencode.websearch.query({
         query: "eisencode",
         providerID,
         location: location(fixture),
@@ -363,7 +363,7 @@ it.live("embedded client exposes plugin-backed web search", () =>
 
       expect(result.data).toEqual({
         providerID,
-        results: [{ url: "https://example.com", content: "Found opencode", time: {} }],
+        results: [{ url: "https://example.com", content: "Found eisencode", time: {} }],
       })
     }),
   ),
@@ -372,14 +372,14 @@ it.live("embedded client exposes plugin-backed web search", () =>
 it.live(
   "Location-owned runner events reach the ready global client",
   () =>
-    withEmbedded("opencode-embedded-events-", (fixture) =>
+    withEmbedded("eisencode-embedded-events-", (fixture) =>
       Effect.gen(function* () {
-        const opencode = yield* fixture.sdk.OpenCode.create()
+        const eisencode = yield* fixture.sdk.Eisencode.create()
         const id = sessionID(fixture)
         const connected = yield* Latch.make(false)
-        const prompted = yield* Deferred.make<Extract<OpenCodeEvent, { type: "session.inbox.delivered" }>>()
+        const prompted = yield* Deferred.make<Extract<EisencodeEvent, { type: "session.inbox.delivered" }>>()
 
-        yield* opencode.events.subscribe().pipe(
+        yield* eisencode.events.subscribe().pipe(
           Stream.runForEach((event) =>
             event.type === "server.connected"
               ? connected.open
@@ -390,8 +390,8 @@ it.live(
           Effect.forkScoped,
         )
         yield* connected.await
-        yield* opencode.sessions.create({ id, location: location(fixture) })
-        yield* opencode.sessions.prompt({
+        yield* eisencode.sessions.create({ id, location: location(fixture) })
+        yield* eisencode.sessions.prompt({
           sessionID: id,
           text: "Observe this input",
         })
@@ -406,17 +406,17 @@ it.live(
 it.live(
   "independent embedded hosts do not share live notifications",
   () =>
-    withEmbedded("opencode-embedded-hosts-", (fixture) =>
+    withEmbedded("eisencode-embedded-hosts-", (fixture) =>
       Effect.gen(function* () {
-        const first = yield* fixture.sdk.OpenCode.create()
-        const second = yield* fixture.sdk.OpenCode.create()
+        const first = yield* fixture.sdk.Eisencode.create()
+        const second = yield* fixture.sdk.Eisencode.create()
         const id = sessionID(fixture)
         const firstReady = yield* Latch.make(false)
         const secondReady = yield* Latch.make(false)
         const firstEvent = yield* Latch.make(false)
         const secondEvent = yield* Latch.make(false)
         const observe = (ready: Latch.Latch, event: Latch.Latch) =>
-          Stream.runForEach((notification: OpenCodeEvent) =>
+          Stream.runForEach((notification: EisencodeEvent) =>
             notification.type === "server.connected"
               ? ready.open
               : notification.type === "session.agent.selected" && notification.data.sessionID === id
@@ -438,18 +438,18 @@ it.live(
 )
 
 it.live("embedded client is available as a Layer service", () =>
-  withEmbedded("opencode-embedded-layer-", (fixture) => {
+  withEmbedded("eisencode-embedded-layer-", (fixture) => {
     const id = sessionID(fixture)
     return Effect.gen(function* () {
-      const opencode = yield* fixture.sdk.OpenCode.Service
-      const created = yield* opencode.sessions.create({ id, location: location(fixture) })
+      const eisencode = yield* fixture.sdk.Eisencode.Service
+      const created = yield* eisencode.sessions.create({ id, location: location(fixture) })
       expect(created.id).toBe(id)
-    }).pipe(Effect.provide(fixture.sdk.OpenCode.layer()))
+    }).pipe(Effect.provide(fixture.sdk.Eisencode.layer()))
   }),
 )
 
 it.live("configures workspace providers through the SDK facade", () =>
-  withEmbedded("opencode-embedded-workspace-", (fixture) =>
+  withEmbedded("eisencode-embedded-workspace-", (fixture) =>
     Effect.gen(function* () {
       const calls: Array<{ readonly operation: string; readonly workspaceID: string }> = []
       const driver = WorkspaceDriver.make({
@@ -467,15 +467,15 @@ it.live("configures workspace providers through the SDK facade", () =>
           return Effect.void
         },
       })
-      const opencode = yield* fixture.sdk.OpenCode.create({ workspaceProviders: { fake: driver } })
+      const eisencode = yield* fixture.sdk.Eisencode.create({ workspaceProviders: { fake: driver } })
       const requestedID = fixture.sdk.Workspace.ID.create()
-      const workspaceID = yield* opencode.workspace.create({ id: requestedID, provider: "fake" })
+      const workspaceID = yield* eisencode.workspace.create({ id: requestedID, provider: "fake" })
 
       expect(workspaceID).toBe(requestedID)
-      expect(yield* opencode.workspace.create({ id: requestedID, provider: "fake" })).toBe(requestedID)
+      expect(yield* eisencode.workspace.create({ id: requestedID, provider: "fake" })).toBe(requestedID)
       expect(calls).toEqual([])
 
-      const workspace = yield* opencode.workspace.provision({ workspaceID })
+      const workspace = yield* eisencode.workspace.provision({ workspaceID })
 
       expect(workspace.provider).toBe("fake")
       expect(workspace.binding).toEqual({ externalID: workspace.id })
@@ -485,12 +485,12 @@ it.live("configures workspace providers through the SDK facade", () =>
         directory: fixture.sdk.AbsolutePath.make("/"),
         workspaceID: workspace.id,
       })
-      const session = yield* opencode.sessions.create({ location: workspaceLocation })
+      const session = yield* eisencode.sessions.create({ location: workspaceLocation })
       expect(session.location.workspaceID).toBe(workspace.id)
 
-      expect(yield* opencode.workspace.destroy({ workspaceID: workspace.id })).toEqual({ destroyed: true })
+      expect(yield* eisencode.workspace.destroy({ workspaceID: workspace.id })).toEqual({ destroyed: true })
       expect(calls.map((call) => call.operation)).toEqual(["create", "destroy"])
-      expect(yield* opencode.workspace.destroy({ workspaceID: workspace.id })).toEqual({ destroyed: false })
+      expect(yield* eisencode.workspace.destroy({ workspaceID: workspace.id })).toEqual({ destroyed: false })
       expect(calls.map((call) => call.operation)).toEqual(["create", "destroy"])
     }),
   ),
@@ -539,7 +539,7 @@ const workspaceModelScenario = (fixture: Fixture, policy: "eager" | "lazy") =>
     })
     const configDirectory = path.join(fixture.directory, "config")
     yield* Effect.promise(() => fs.mkdir(configDirectory))
-    const opencode = yield* fixture.sdk.OpenCode.create(
+    const eisencode = yield* fixture.sdk.Eisencode.create(
       {
         config: { directory: configDirectory, project: false, content: "{}" },
         workspaceProviders: { fake: driver },
@@ -548,10 +548,10 @@ const workspaceModelScenario = (fixture: Fixture, policy: "eager" | "lazy") =>
         overrides: [llmClient.replace(client), SessionRunnerModel.node.replace(models)],
       },
     )
-    const workspaceID = yield* opencode.workspace.create({ provider: "fake" })
+    const workspaceID = yield* eisencode.workspace.create({ provider: "fake" })
     const provisioning =
       policy === "eager"
-        ? yield* opencode.workspace.provision({ workspaceID }).pipe(Effect.forkScoped({ startImmediately: true }))
+        ? yield* eisencode.workspace.provision({ workspaceID }).pipe(Effect.forkScoped({ startImmediately: true }))
         : undefined
     if (provisioning) {
       yield* Deferred.await(createStarted).pipe(
@@ -559,13 +559,13 @@ const workspaceModelScenario = (fixture: Fixture, policy: "eager" | "lazy") =>
       )
     }
 
-    const session = yield* opencode.sessions.create({
+    const session = yield* eisencode.sessions.create({
       location: fixture.sdk.Location.Ref.make({
         directory: fixture.sdk.AbsolutePath.make(fixture.directory),
         workspaceID,
       }),
     })
-    yield* opencode.sessions.prompt({ sessionID: session.id, text: "Answer without using tools" })
+    yield* eisencode.sessions.prompt({ sessionID: session.id, text: "Answer without using tools" })
     yield* Deferred.await(modelStarted).pipe(
       Effect.timeoutOrElse({ duration: "8 seconds", orElse: () => Effect.die("model stream did not start") }),
     )
@@ -583,20 +583,20 @@ const workspaceModelScenario = (fixture: Fixture, policy: "eager" | "lazy") =>
 
 it.live(
   "starts model execution while eager workspace provisioning is blocked",
-  () => withEmbedded("opencode-embedded-workspace-eager-", (fixture) => workspaceModelScenario(fixture, "eager")),
+  () => withEmbedded("eisencode-embedded-workspace-eager-", (fixture) => workspaceModelScenario(fixture, "eager")),
   15_000,
 )
 
 it.live(
   "starts model execution without provisioning a lazy workspace",
-  () => withEmbedded("opencode-embedded-workspace-lazy-", (fixture) => workspaceModelScenario(fixture, "lazy")),
+  () => withEmbedded("eisencode-embedded-workspace-lazy-", (fixture) => workspaceModelScenario(fixture, "lazy")),
   15_000,
 )
 
 it.live(
   "blocks the model-selected first tool on lazy provisioning",
   () =>
-    withEmbedded("opencode-embedded-workspace-tool-", (fixture) =>
+    withEmbedded("eisencode-embedded-workspace-tool-", (fixture) =>
       Effect.gen(function* () {
         const calls: string[] = []
         const createStarted = yield* Deferred.make<void>()
@@ -641,7 +641,7 @@ it.live(
         })
         const configDirectory = path.join(fixture.directory, "config")
         yield* Effect.promise(() => fs.mkdir(configDirectory))
-        const opencode = yield* fixture.sdk.OpenCode.create(
+        const eisencode = yield* fixture.sdk.Eisencode.create(
           {
             config: { directory: configDirectory, project: false, content: "{}" },
             workspaceProviders: { fake: driver },
@@ -653,8 +653,8 @@ it.live(
             ],
           },
         )
-        const workspaceID = yield* opencode.workspace.create({ provider: "fake" })
-        const session = yield* opencode.sessions.create({
+        const workspaceID = yield* eisencode.workspace.create({ provider: "fake" })
+        const session = yield* eisencode.sessions.create({
           location: fixture.sdk.Location.Ref.make({
             directory: fixture.sdk.AbsolutePath.make(fixture.directory),
             workspaceID,
@@ -662,7 +662,7 @@ it.live(
         })
         expect(calls).toEqual([])
 
-        yield* opencode.sessions.prompt({ sessionID: session.id, text: "Run echo" })
+        yield* eisencode.sessions.prompt({ sessionID: session.id, text: "Run echo" })
         // The model-selected shell tool is the first execution-plane demand: it alone
         // starts provisioning and blocks inside the tool call until the provider is ready.
         yield* Deferred.await(createStarted).pipe(
@@ -671,7 +671,7 @@ it.live(
         expect(calls).toEqual(["create"])
 
         yield* Deferred.succeed(createRelease, undefined)
-        yield* opencode.experimental.session.wait({ sessionID: session.id })
+        yield* eisencode.experimental.session.wait({ sessionID: session.id })
         // Provisioning settled, the workspace connected, and the turn completed. The
         // memory driver rejects the actual spawn, which surfaces to the model as an
         // ordinary tool error before the final text response.
@@ -683,16 +683,16 @@ it.live(
 )
 
 it.live("preserves unknown workspace provider errors", () =>
-  withEmbedded("opencode-embedded-workspace-provider-", (fixture) =>
+  withEmbedded("eisencode-embedded-workspace-provider-", (fixture) =>
     Effect.gen(function* () {
-      const opencode = yield* fixture.sdk.OpenCode.create()
-      const error = yield* opencode.workspace.create({ provider: "missing" }).pipe(Effect.flip)
+      const eisencode = yield* fixture.sdk.Eisencode.create()
+      const error = yield* eisencode.workspace.create({ provider: "missing" }).pipe(Effect.flip)
       expect(error).toEqual(new WorkspaceDriver.ProviderNotFound({ provider: "missing" }))
     }),
   ),
 )
 
-it.live("OpenCodeWorkerd exposes alarm(), workspace.attach, and KV-backed Identity for WorkspaceDriver", () =>
+it.live("EisencodeWorkerd exposes alarm(), workspace.attach, and KV-backed Identity for WorkspaceDriver", () =>
   Effect.gen(function* () {
     const storage = makeDurableObjectStorage()
     const memory = makeMemoryDriver()
@@ -709,39 +709,39 @@ it.live("OpenCodeWorkerd exposes alarm(), workspace.attach, and KV-backed Identi
       destroy: () => Effect.void,
     })
 
-    const opencode = yield* OpenCodeWorkerd.create({
+    const eisencode = yield* EisencodeWorkerd.create({
       storage,
       models: { fetch: false },
       workspaceProviders: { sandbox: driver },
     })
 
     // Provisioning calls driver.create() with the DO's persistent 32-byte KV Identity key.
-    const createdID = yield* opencode.workspace.create({ provider: "sandbox" })
-    yield* opencode.workspace.provision({ workspaceID: createdID })
+    const createdID = yield* eisencode.workspace.create({ provider: "sandbox" })
+    yield* eisencode.workspace.provision({ workspaceID: createdID })
     expect(seenKeys).toHaveLength(1)
     expect(seenKeys[0]?.length).toBe(32)
 
     // Attach registers an already-provisioned binding without calling driver.create().
-    const attachedID = yield* opencode.workspace.attach({
+    const attachedID = yield* eisencode.workspace.attach({
       provider: "sandbox",
       binding: { url: "wss://sandbox.example/ws" },
     })
     expect(seenKeys).toHaveLength(1)
 
-    const session = yield* opencode.sessions.create({
+    const session = yield* eisencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace"), workspaceID: attachedID }),
     })
     expect(session.location.workspaceID).toBe(attachedID)
 
     // alarm() and workspace.suspendIdle() run cleanly when no workspaces are past idleThreshold.
-    yield* opencode.alarm
-    expect(yield* opencode.workspace.suspendIdle()).toEqual([])
+    yield* eisencode.alarm
+    expect(yield* eisencode.workspace.suspendIdle()).toEqual([])
     expect(suspended).toEqual([])
 
-    // Promise OpenCodeWorkerd also exposes alarm(): Promise<void> and Symbol.asyncDispose.
+    // Promise EisencodeWorkerd also exposes alarm(): Promise<void> and Symbol.asyncDispose.
     yield* Effect.promise(async () => {
-      const { OpenCodeWorkerd } = await import("../src/workerd")
-      await using sdk = await OpenCodeWorkerd.create({ storage: makeDurableObjectStorage(), models: { fetch: false } })
+      const { EisencodeWorkerd } = await import("../src/workerd")
+      await using sdk = await EisencodeWorkerd.create({ storage: makeDurableObjectStorage(), models: { fetch: false } })
       await sdk.alarm()
     })
   }),

@@ -11,8 +11,8 @@ describe("getProjectAvatarSource", () => {
     expect(getProjectAvatarSource("abc", { url: "data:auto" })).toBe("data:auto")
   })
 
-  test("recognizes the OpenCode repository by its remote-derived project ID", () => {
-    const id = createHash("sha1").update("git-remote:github.com/anomalyco/opencode").digest("hex")
+  test("recognizes the Eisencode repository by its remote-derived project ID", () => {
+    const id = createHash("sha1").update("git-remote:github.com/eisen0xx/eisencode-eisencode").digest("hex")
 
     expect(getProjectAvatarSource(id)).toBe("https://eisencode.waivy.dev/favicon.svg")
     expect(getProjectAvatarSource(id, { override: "data:custom" })).toBe("data:custom")

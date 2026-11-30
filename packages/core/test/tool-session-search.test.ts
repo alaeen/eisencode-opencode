@@ -60,18 +60,18 @@ describe("SessionSearchTools", () => {
       yield* config.setEntries(documents(false))
       yield* SessionSearchTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
 
-      expect(yield* paths(tools)).not.toContain("opencode.session.search")
-      expect(yield* paths(tools)).not.toContain("opencode.session.read")
+      expect(yield* paths(tools)).not.toContain("eisencode.session.search")
+      expect(yield* paths(tools)).not.toContain("eisencode.session.read")
 
       yield* config.setEntries(documents(true))
       yield* bus.publish(Event.Updated, {})
       const deadline = Date.now() + 5_000
-      while (!(yield* paths(tools)).includes("opencode.session.search") && Date.now() < deadline) {
+      while (!(yield* paths(tools)).includes("eisencode.session.search") && Date.now() < deadline) {
         yield* Effect.sleep("5 millis")
       }
 
-      expect(yield* paths(tools)).toContain("opencode.session.search")
-      expect(yield* paths(tools)).toContain("opencode.session.read")
+      expect(yield* paths(tools)).toContain("eisencode.session.search")
+      expect(yield* paths(tools)).toContain("eisencode.session.read")
 
       const listed = yield* tools.list()
       const searchTool = listed.find((def) => def.name === "search")

@@ -57,7 +57,7 @@ export namespace RipgrepBinary {
     readonly filepath: Effect.Effect<string, Error>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@opencode/RipgrepBinary") {}
+  export class Service extends Context.Service<Service, Interface>()("@eisencode/RipgrepBinary") {}
 
   const layer = Layer.effect(
     Service,

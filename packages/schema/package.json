@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/eisen0xx/eisencode-eisencode.git",
     "directory": "packages/schema"
   },
   "publishConfig": {

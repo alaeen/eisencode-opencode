@@ -5,7 +5,7 @@ use std::env;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-use opencode_pty::service::{
+use eisencode_pty::service::{
     CreatePipe, CreatePty, MAX_METADATA_BYTES, PipeMetadata, ProcessExit, ProcessInfo, ProcessMode,
     ProcessSignal, TerminalId, TerminalLifecycle, TerminalService,
 };
@@ -16,7 +16,7 @@ struct TempPath(PathBuf);
 impl TempPath {
     fn new(name: &str) -> Self {
         Self(env::temp_dir().join(format!(
-            "opencode-pty-pipe-{name}-{:032x}",
+            "eisencode-pty-pipe-{name}-{:032x}",
             rand::random::<u128>()
         )))
     }

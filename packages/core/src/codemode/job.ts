@@ -28,7 +28,7 @@ export type Options = { readonly timeout?: number; readonly background?: boolean
 type Run = (context: Tool.Context, execute: Execute, options?: Options) => ReturnType<Execute>
 
 /** Only a session drain can hand off work and report its result. */
-export const Current = Context.Reference<Run | undefined>("@opencode/CodeModeJob", { defaultValue: () => undefined })
+export const Current = Context.Reference<Run | undefined>("@eisencode/CodeModeJob", { defaultValue: () => undefined })
 
 export const make = Effect.fnUntraced(function* (
   jobs: Job.Interface,

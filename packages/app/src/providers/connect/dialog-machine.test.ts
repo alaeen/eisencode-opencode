@@ -554,9 +554,9 @@ test("confirming a model closes once and keeps the outcome through disposal", ()
       result(
         refreshing.state,
         { type: "refresh.succeeded", attempt: connectEffect(refreshing.effects, "refresh").attempt },
-        { pending: false, firstModel: "opencode:big" },
+        { pending: false, firstModel: "eisencode:big" },
       ),
-      { type: "model.selected", modelKey: "opencode:small" },
+      { type: "model.selected", modelKey: "eisencode:small" },
     ],
     refreshing.state,
   )
@@ -618,7 +618,7 @@ test("a lone method waits on the accounts list and starts once Add account is ch
 })
 
 test("a standalone dialog has no way back to the provider list", () => {
-  const opened = replay([selected("opencode-go", false)], createProviderDialogState({ standalone: true }))
+  const opened = replay([selected("eisencode-go", false)], createProviderDialogState({ standalone: true }))
   const entering = replay([loaded(opened.state, [key])], opened.state)
 
   expect(selectProviderDialogView(entering.state).crumbs).toEqual([

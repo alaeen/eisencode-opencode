@@ -1,4 +1,4 @@
-import { OpenCode } from "@eisencode/client"
+import { Eisencode } from "@eisencode/client"
 import { Service } from "@eisencode/client/effect/service"
 import { Effect } from "effect"
 import { EOL } from "node:os"
@@ -11,7 +11,7 @@ const handler = Effect.fn("cli.session.delete")(function* (
   input: Runtime.Input<typeof Commands.commands.session.commands.delete>,
 ) {
   const server = yield* ServerConnection.resolve()
-  const client = OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
+  const client = Eisencode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
   yield* Effect.tryPromise({
     try: (signal) => client.session.remove({ sessionID: input.sessionID }, { signal }),
     catch: (cause) => cause,

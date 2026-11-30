@@ -50,5 +50,5 @@ function StandaloneLab() {
   )
 }
 
-document.title = "OpenCode Components Lab"
+document.title = "Eisencode Components Lab"
 render(StandaloneLab, document.getElementById("story-root")!)

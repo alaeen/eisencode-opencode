@@ -8,7 +8,7 @@ import {
   DigitalOcean,
   Google,
   OpenAI,
-  OpenCode,
+  Eisencode,
   OpenRouter,
   TypeSafeAI,
 } from "../../src/providers.js"
@@ -48,8 +48,8 @@ const typesafe = recordedTests({
   metadata: { model: "jev-latest" },
 })
 
-const opencode = recordedTests({
-  prefix: "opencode-decision",
+const eisencode = recordedTests({
+  prefix: "eisencode-decision",
   provider: "eisencode",
   protocol: "system-one",
   requires: ["EISENCODE_API_KEY"],
@@ -123,8 +123,8 @@ describe("Decision recorded", () => {
     assertDecision(TypeSafeAI.configure({ apiKey: process.env.TYPESAFE_API_KEY ?? "fixture" }).decision("jev-latest")),
   )
 
-  opencode.effect("decides choice score and predicate questions", () =>
-    assertDecision(OpenCode.configure({ apiKey: process.env.EISENCODE_API_KEY ?? "fixture" }).decision("jev-1.13-free")),
+  eisencode.effect("decides choice score and predicate questions", () =>
+    assertDecision(Eisencode.configure({ apiKey: process.env.EISENCODE_API_KEY ?? "fixture" }).decision("jev-1.13-free")),
   )
 
   openrouter.effect("decides choice score and predicate questions", () =>

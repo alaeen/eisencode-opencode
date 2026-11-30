@@ -28,7 +28,7 @@ export class Service extends Context.Service<
     readonly retain: Effect.Effect<void, never, Scope.Scope>
     readonly isRetained: () => boolean
   }
->()("@opencode/LocationLifecycle") {}
+>()("@eisencode/LocationLifecycle") {}
 
 const layer = Layer.effect(
   Service,

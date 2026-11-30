@@ -18,7 +18,7 @@ export interface Interface {
   readonly enabled: (key: Key) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Flag") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Flag") {}
 
 export const Overrides = FlagResolve.Overrides
 

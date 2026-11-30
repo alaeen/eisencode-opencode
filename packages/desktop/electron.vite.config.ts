@@ -22,7 +22,7 @@ const appPlugin = (await import("@eisencode/app/vite")).default
 const initialGraph = new Set<string>()
 
 const initialChunk: Plugin = {
-  name: "opencode-desktop:initial-chunk",
+  name: "eisencode-desktop:initial-chunk",
   renderStart() {
     const entries = [...this.getModuleIds()].filter((id) => this.getModuleInfo(id)?.isEntry)
     initialGraph.clear()
@@ -65,7 +65,7 @@ export default defineConfig(({ command }) => {
       },
       plugins: [
         {
-          name: "opencode:node-pty-narrower",
+          name: "eisencode:node-pty-narrower",
           enforce: "pre",
           resolveId(s) {
             if (s === "@lydell/node-pty") return nodePtyPkg
@@ -77,7 +77,7 @@ export default defineConfig(({ command }) => {
           // Rolldown emits its own scoped createRequire runtime for CommonJS dependencies.
           // electron-vite's post-bundle regex shim injects a top-level `const require` that collides
           // with bundled ESM modules declaring their own `require` (such as @effect/platform-node).
-          name: "opencode:disable-esm-shim",
+          name: "eisencode:disable-esm-shim",
           configResolved(config) {
             const shim = config.plugins.find((plugin) => plugin.name === "vite:esm-shim")
 

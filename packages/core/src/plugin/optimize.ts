@@ -24,7 +24,7 @@ const GPT_6_2 = [
   "gpt-terra-latest",
 ]
 
-export const OpenAIPlugin = make("opencode.prompt.openai", (model) => {
+export const OpenAIPlugin = make("eisencode.prompt.openai", (model) => {
   const id = model.id.toLowerCase()
   // Derived from Codex's prompts, where GPT-6.2 Sol and Astra share the same core instructions.
   if (GPT_6_2.some((prefix) => id.includes(prefix))) return PROMPT_GPT_6_2
@@ -33,7 +33,7 @@ export const OpenAIPlugin = make("opencode.prompt.openai", (model) => {
 })
 
 export const AnthropicPlugin = make(
-  "opencode.prompt.anthropic",
+  "eisencode.prompt.anthropic",
   (model) => {
     const id = model.id.toLowerCase()
     if (!id.includes("claude")) return undefined
@@ -42,13 +42,13 @@ export const AnthropicPlugin = make(
   "append",
 )
 
-export const KimiPlugin = make("opencode.prompt.kimi", (model) =>
+export const KimiPlugin = make("eisencode.prompt.kimi", (model) =>
   model.id.toLowerCase().includes("kimi") ? PROMPT_KIMI : undefined,
 )
-export const ArceePlugin = make("opencode.prompt.arcee", (model) =>
+export const ArceePlugin = make("eisencode.prompt.arcee", (model) =>
   model.id.toLowerCase().includes("trinity") ? PROMPT_TRINITY : undefined,
 )
-export const MetaPlugin = make("opencode.prompt.meta", (model) => {
+export const MetaPlugin = make("eisencode.prompt.meta", (model) => {
   if (!model.id.toLowerCase().includes("muse")) return undefined
   return PROMPT_META.replaceAll("{{MODEL_NAME}}", model.name)
 })

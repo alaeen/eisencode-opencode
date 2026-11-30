@@ -59,7 +59,7 @@ export interface Interface {
   readonly load: (tools: Pick<Tool.Snapshot, "definitions" | "codeModeCatalog">) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/McpInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/McpInstructions") {}
 
 export const layer = Layer.effect(
   Service,

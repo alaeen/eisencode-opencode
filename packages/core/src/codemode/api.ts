@@ -7,8 +7,8 @@ export interface Interface {
   readonly fetch: (request: Request) => Effect.Effect<Response, Error>
 }
 
-/** Sends a Code Mode `eisencode://` request to this process's OpenCode API. The server provides the real one. */
-export class Service extends Context.Service<Service, Interface>()("@opencode/CodeModeApi") {}
+/** Sends a Code Mode `eisencode://` request to this process's Eisencode API. The server provides the real one. */
+export class Service extends Context.Service<Service, Interface>()("@eisencode/CodeModeApi") {}
 
 const failing = (message: string): Interface => ({ fetch: () => Effect.fail(new Error(message)) })
 
@@ -33,7 +33,7 @@ export function path(raw: string, sessionID: string) {
   const parsed = URL.parse(raw)
   if (!parsed || !raw.startsWith("eisencode:///") || !parsed.pathname.startsWith("/api/"))
     return Effect.fail(
-      new TypeError(`Invalid opencode URI "${raw}": use eisencode:///api/..., for example "eisencode:///api/session".`),
+      new TypeError(`Invalid eisencode URI "${raw}": use eisencode:///api/..., for example "eisencode:///api/session".`),
     )
   const pathname = parsed.pathname.replace(/^\/api\/session\/current(?=\/|$)/, `/api/session/${sessionID}`)
   return Effect.succeed(`${pathname}${parsed.search}`)

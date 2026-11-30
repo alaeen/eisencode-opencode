@@ -10,7 +10,7 @@ const dir = import.meta.dirname
 
 function rawTextPlugin(modelsSnapshot?: string): Plugin {
   return {
-    name: "opencode:raw-text",
+    name: "eisencode:raw-text",
     // "pre" is load-bearing for .txt: Vite's built-in asset plugin claims
     // known asset types (.txt among them) ahead of normal-priority plugins,
     // replacing the import with an asset URL string instead of the content.
@@ -30,12 +30,12 @@ export const appArchiveAsset = "app-archive.bin"
 
 function appAssetsPlugin(): Plugin {
   return {
-    name: "opencode:app-assets",
+    name: "eisencode:app-assets",
     resolveId(id) {
-      if (id === "virtual:opencode-app-assets") return "\0virtual:opencode-app-assets"
+      if (id === "virtual:eisencode-app-assets") return "\0virtual:eisencode-app-assets"
     },
     load(id) {
-      if (id !== "\0virtual:opencode-app-assets") return
+      if (id !== "\0virtual:eisencode-app-assets") return
       return `import { readFileSync } from "node:fs"
 import path from "node:path"
 import { getRawAsset, isSea } from "node:sea"
@@ -49,7 +49,7 @@ export default () =>
 
 function runtimeRequirePlugin(): Plugin {
   return {
-    name: "opencode:runtime-require",
+    name: "eisencode:runtime-require",
     enforce: "pre",
     transform(code, id) {
       if (!id.endsWith("turndown/lib/turndown.es.js")) return
@@ -62,7 +62,7 @@ function runtimeRequirePlugin(): Plugin {
 
 function simulationGraphPlugin(): Plugin {
   return {
-    name: "opencode:simulation-graph",
+    name: "eisencode:simulation-graph",
     generateBundle() {
       verifySimulationGraph(this.getModuleIds())
     },
@@ -71,7 +71,7 @@ function simulationGraphPlugin(): Plugin {
 
 function fffNodePlugin(): Plugin {
   return {
-    name: "opencode:fff-node",
+    name: "eisencode:fff-node",
     enforce: "pre",
     transform(code, id) {
       const normalized = id.replaceAll("\\", "/")
@@ -131,9 +131,9 @@ function nodePrelude(input: NodeBuildInput) {
     input.target.platform === "darwin"
       ? `${input.target.nodePtyPackage}/prebuilds/darwin-${input.target.arch}/spawn-helper`
       : undefined
-  const opencodePtyAsset = input.target.opencodePtyAsset
-  const promiseModule = `const sdk = globalThis[Symbol.for("opencode.plugin.v2.promise")]
-if (!sdk) throw new Error("OpenCode Promise plugin SDK is unavailable")
+  const eisencodePtyAsset = input.target.eisencodePtyAsset
+  const promiseModule = `const sdk = globalThis[Symbol.for("eisencode.plugin.v2.promise")]
+if (!sdk) throw new Error("Eisencode Promise plugin SDK is unavailable")
 export const Agent = sdk.Agent
 export const Command = sdk.Command
 export const Connection = sdk.Connection
@@ -145,17 +145,17 @@ export const Provider = sdk.Provider
 export const Reference = sdk.Reference
 export const Skill = sdk.Skill`
   const effectModule = promiseModule
-    .replace("opencode.plugin.v2.promise", "opencode.plugin.v2.effect")
+    .replace("eisencode.plugin.v2.promise", "eisencode.plugin.v2.effect")
     .replace("Promise plugin", "Effect plugin")
-  const promisePluginModule = `const sdk = globalThis[Symbol.for("opencode.plugin.v2.promise")]
-if (!sdk) throw new Error("OpenCode Promise plugin SDK is unavailable")
+  const promisePluginModule = `const sdk = globalThis[Symbol.for("eisencode.plugin.v2.promise")]
+if (!sdk) throw new Error("Eisencode Promise plugin SDK is unavailable")
 export const define = sdk.Plugin.define`
   const effectPluginModule = promisePluginModule
-    .replace("opencode.plugin.v2.promise", "opencode.plugin.v2.effect")
+    .replace("eisencode.plugin.v2.promise", "eisencode.plugin.v2.effect")
     .replace("Promise plugin", "Effect plugin")
   const promiseToolModule = `export {}`
-  const effectToolModule = `const sdk = globalThis[Symbol.for("opencode.plugin.v2.effect")]
-if (!sdk) throw new Error("OpenCode Effect plugin SDK is unavailable")
+  const effectToolModule = `const sdk = globalThis[Symbol.for("eisencode.plugin.v2.effect")]
+if (!sdk) throw new Error("Eisencode Effect plugin SDK is unavailable")
 export const Error = sdk.Tool.Error
 `
   return `#!/usr/bin/env -S node ${nodeExecArgv.join(" ")}
@@ -169,20 +169,20 @@ const __filename = import.meta.filename
 const __dirname = import.meta.dirname
 const require = __cjs_mod__.createRequire(import.meta.url)
 const __ocPluginModules = ${JSON.stringify({
-    "@eisencode/plugin": "opencode:plugin-v2",
-    "@eisencode/plugin/promise/plugin": "opencode:plugin-promise-plugin",
-    "@eisencode/plugin/promise/tool": "opencode:plugin-promise-tool",
-    "@eisencode/plugin/effect": "opencode:plugin-v2-effect",
-    "@eisencode/plugin/effect/plugin": "opencode:plugin-v2-effect-plugin",
-    "@eisencode/plugin/effect/tool": "opencode:plugin-v2-effect-tool",
+    "@eisencode/plugin": "eisencode:plugin-v2",
+    "@eisencode/plugin/promise/plugin": "eisencode:plugin-promise-plugin",
+    "@eisencode/plugin/promise/tool": "eisencode:plugin-promise-tool",
+    "@eisencode/plugin/effect": "eisencode:plugin-v2-effect",
+    "@eisencode/plugin/effect/plugin": "eisencode:plugin-v2-effect-plugin",
+    "@eisencode/plugin/effect/tool": "eisencode:plugin-v2-effect-tool",
   })}
 const __ocPluginSources = ${JSON.stringify({
-    "opencode:plugin-v2": promiseModule,
-    "opencode:plugin-promise-plugin": promisePluginModule,
-    "opencode:plugin-promise-tool": promiseToolModule,
-    "opencode:plugin-v2-effect": effectModule,
-    "opencode:plugin-v2-effect-plugin": effectPluginModule,
-    "opencode:plugin-v2-effect-tool": effectToolModule,
+    "eisencode:plugin-v2": promiseModule,
+    "eisencode:plugin-promise-plugin": promisePluginModule,
+    "eisencode:plugin-promise-tool": promiseToolModule,
+    "eisencode:plugin-v2-effect": effectModule,
+    "eisencode:plugin-v2-effect-plugin": effectPluginModule,
+    "eisencode:plugin-v2-effect-tool": effectToolModule,
   })}
 __cjs_mod__.registerHooks({
   resolve(__ocSpecifier, __ocContext, __ocNextResolve) {
@@ -197,7 +197,7 @@ __cjs_mod__.registerHooks({
   },
 })
 const __ocUid = typeof process.getuid === "function" ? process.getuid() : undefined
-const __ocCacheRoot = __ocPath.join(__ocTmpdir(), \`opencode-node-\${__ocUid ?? "user"}\`)
+const __ocCacheRoot = __ocPath.join(__ocTmpdir(), \`eisencode-node-\${__ocUid ?? "user"}\`)
 if (__ocIsSea()) {
   try {
     __ocMkdir(__ocCacheRoot, { mode: 0o700 })
@@ -212,7 +212,7 @@ if (__ocIsSea()) {
 const __ocAssetRoot = __ocIsSea()
   ? __ocPath.join(__ocCacheRoot, ${JSON.stringify(`${input.assetHash}-${input.target.platform}-${input.target.arch}`)})
   : __ocFileURLToPath(new URL("./assets/", import.meta.url))
-const __ocPersistentPty = ${JSON.stringify(opencodePtyAsset)}
+const __ocPersistentPty = ${JSON.stringify(eisencodePtyAsset)}
 if (__ocIsSea()) {
   const __ocPtySpawnHelper = ${JSON.stringify(nodePtySpawnHelper)}
   for (const __ocKey of __ocAssetKeys()) {
@@ -292,7 +292,7 @@ export function mainConfig(input: NodeBuildInput): UserConfig {
       emptyOutDir: false,
       minify: true,
       rollupOptions: {
-        output: output("opencode.mjs", nodePrelude(input)),
+        output: output("eisencode.mjs", nodePrelude(input)),
       },
     },
   })

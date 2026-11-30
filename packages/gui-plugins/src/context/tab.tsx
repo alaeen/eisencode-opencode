@@ -149,7 +149,7 @@ export default function SessionContextTab(props: { session: MountedSession }) {
     if (spent === 0) {
       const ref = info()?.model ?? messages().findLast((item) => item.type === "assistant")?.model
 
-      if (ref?.providerID === "opencode-go") return
+      if (ref?.providerID === "eisencode-go") return
     }
 
     return usd().format(spent)

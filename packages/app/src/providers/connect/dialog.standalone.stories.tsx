@@ -92,15 +92,15 @@ export const ChooseMethod = {
   render: renderConnection("eisencode"),
 }
 
-/** OpenCode Console through a remote server: pick "API key (service account)" to see the note on a form. */
+/** Eisencode Console through a remote server: pick "API key (service account)" to see the note on a form. */
 export const ConsoleRemote = { render: renderConnection("eisencode", { servers: [REMOTE_SERVER] }) }
 
 // Console with only its browser sign-in, so the story starts on the device code.
 const consoleAccountOnly: IntegrationInfo[] = [
   {
     id: "eisencode",
-    name: "OpenCode Console",
-    methods: [{ type: "oauth", id: "console", label: "OpenCode Console account" }],
+    name: "Eisencode Console",
+    methods: [{ type: "oauth", id: "console", label: "Eisencode Console account" }],
     connections: [],
   },
 ]

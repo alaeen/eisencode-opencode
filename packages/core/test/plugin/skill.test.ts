@@ -41,7 +41,7 @@ describe("SkillPlugin.Plugin", () => {
           id: "eisencode",
           name: "eisencode",
           path: "skill://eisencode/SKILL.md",
-          description: expect.stringContaining("any question about OpenCode itself"),
+          description: expect.stringContaining("any question about Eisencode itself"),
         }),
       )
       expect(skills).toContainEqual(
@@ -49,10 +49,10 @@ describe("SkillPlugin.Plugin", () => {
           id: "report",
           name: "Report",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("opencode issue"),
+          description: expect.stringContaining("eisencode issue"),
         }),
       )
-      expect(report?.content).toContain("- opencode version: 1.2.3")
+      expect(report?.content).toContain("- eisencode version: 1.2.3")
       expect(report?.content).toContain("- install/channel: beta")
     }),
   )

@@ -49,7 +49,7 @@ export interface Interface {
   >
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/FileWrite") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/FileWrite") {}
 
 const layer = Layer.effect(
   Service,

@@ -30,7 +30,7 @@ const pngHash = SessionBlob.hashBytes(Buffer.from(pngBase64, "base64"))
 
 const runChannel = (channel: "dev" | "latest") =>
   Effect.gen(function* () {
-    const dir = yield* tmpdirScoped(`opencode-flag-channel-${channel}-`)
+    const dir = yield* tmpdirScoped(`eisencode-flag-channel-${channel}-`)
     const location = Location.Ref.make({ directory: AbsolutePath.make(dir.path) })
     const llm = yield* TestLLM.Test.pipe(Effect.provide(TestLLM.testLayer()))
     const model = SessionRunnerModel.resolved(

@@ -19,7 +19,7 @@ import { createRoutes } from "../src/routes"
 
 it.live("sends Code Mode eisencode:// requests to the server's own router with the server's credential", () =>
   Effect.gen(function* () {
-    const root = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-codemode-api-")))
+    const root = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("eisencode-codemode-api-")))
     const directory = path.join(root.path, "project")
     yield* Effect.promise(() => fs.mkdir(directory))
     const app = yield* Layer.build(
@@ -39,8 +39,8 @@ it.live("sends Code Mode eisencode:// requests to the server's own router with t
       handler(
         new Request("http://eisencode.local/api/session", {
           method: "POST",
-          headers: { "content-type": "application/json", authorization: `Basic ${btoa("opencode:secret")}` },
-          // eisencode:// asks as the opencode api command, so the session allows it without a prompt.
+          headers: { "content-type": "application/json", authorization: `Basic ${btoa("eisencode:secret")}` },
+          // eisencode:// asks as the eisencode api command, so the session allows it without a prompt.
           body: JSON.stringify({
             location: { directory },
             permissions: [{ action: "*", resource: "*", effect: "allow" }],

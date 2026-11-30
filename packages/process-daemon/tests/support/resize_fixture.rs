@@ -5,7 +5,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use nix::sys::termios::{SetArg, cfmakeraw, tcgetattr, tcsetattr};
-use opencode_pty::service::{CreatePty, TerminalId, TerminalService};
+use eisencode_pty::service::{CreatePty, TerminalId, TerminalService};
 
 const CHILD: &str = "EISENCODE_PTY_RESIZE_TEST_CHILD";
 

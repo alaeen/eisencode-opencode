@@ -17,7 +17,7 @@ afterEach(async () => {
 })
 
 describe("connectClientMcp", () => {
-  test("serves registered tools to the opencode server", async () => {
+  test("serves registered tools to the eisencode server", async () => {
     const server = serve()
     const connection = connectClientMcp({
       url: server.url + "?ticket=t1",
@@ -114,7 +114,7 @@ describe("connectClientMcp", () => {
     expect(socket.opened()).toBe(1)
   })
 
-  test("keeps backing off while the opencode server never initializes", async () => {
+  test("keeps backing off while the eisencode server never initializes", async () => {
     const server = Bun.serve({
       port: 0,
       fetch(request, server) {

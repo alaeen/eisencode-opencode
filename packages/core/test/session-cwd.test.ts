@@ -134,7 +134,7 @@ describe("Session cwd", () => {
 
       yield* sessions.setMetadata({
         sessionID: created.id,
-        metadata: { source: "updated", $opencode_experimental_cwd: otherGpuCwd },
+        metadata: { source: "updated", $eisencode_experimental_cwd: otherGpuCwd },
       })
       const afterMeta = yield* sessions.get(created.id)
       expect(yield* sessions.cwd(created.id)).toEqual(gpuCwd)

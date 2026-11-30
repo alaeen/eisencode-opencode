@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto"
 import type { MainContext } from "@eisencode/plugin/gui/main"
-import type { WslOpencodeCheck, WslServerConfig } from "./contract"
+import type { WslEisencodeCheck, WslServerConfig } from "./contract"
 import {
   createWslMachineState,
   toServersState,
@@ -260,7 +260,7 @@ export function createWslServersController(options: WslServersControllerOptions)
       )
     },
 
-    installOpencode(distro: string) {
+    installEisencode(distro: string) {
       return request((attempt) => ({ type: "update", distro, attempt }))
     },
 
@@ -292,7 +292,7 @@ function cliCheck(
   resolvedPath: string | null,
   version: string | null,
   expectedVersion: string,
-): WslOpencodeCheck {
+): WslEisencodeCheck {
   if (!resolvedPath) {
     return {
       distro,
@@ -300,7 +300,7 @@ function cliCheck(
       version: null,
       expectedVersion,
       matchesDesktop: null,
-      error: t("error.opencodeMissing"),
+      error: t("error.eisencodeMissing"),
     }
   }
 
@@ -311,7 +311,7 @@ function cliCheck(
       version: null,
       expectedVersion,
       matchesDesktop: null,
-      error: t("error.opencodeCannotRun"),
+      error: t("error.eisencodeCannotRun"),
     }
   }
 

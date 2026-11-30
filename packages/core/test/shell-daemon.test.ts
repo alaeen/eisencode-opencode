@@ -600,7 +600,7 @@ it.live("the spawner recreates the output directory removed while the Location i
   ),
 )
 
-// Against the real opencode-pty, like server/test/persistent-pty.test.ts.
+// Against the real eisencode-pty, like server/test/persistent-pty.test.ts.
 const binary = process.env.EISENCODE_PTY_BIN ?? binaryPath
 const real = binary !== undefined && existsSync(binary) ? it.live : it.live.skip
 

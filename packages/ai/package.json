@@ -113,8 +113,8 @@
     "./providers/openai/embeddings": "./src/providers/openai/embeddings.ts",
     "./providers/openai/images": "./src/providers/openai/images.ts",
     "./providers/openai/responses": "./src/providers/openai/responses.ts",
-    "./providers/opencode": "./src/providers/opencode.ts",
-    "./providers/opencode/decisions": "./src/providers/opencode/decisions.ts",
+    "./providers/eisencode": "./src/providers/eisencode.ts",
+    "./providers/eisencode/decisions": "./src/providers/eisencode/decisions.ts",
     "./providers/openrouter": "./src/providers/openrouter.ts",
     "./providers/openrouter/decisions": "./src/providers/openrouter/decisions.ts",
     "./providers/openrouter/embeddings": "./src/providers/openrouter/embeddings.ts",
@@ -189,7 +189,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/eisen0xx/eisencode-eisencode.git",
     "directory": "packages/ai"
   }
 }

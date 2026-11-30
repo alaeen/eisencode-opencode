@@ -13,13 +13,13 @@ describe("debug config command", () => {
     expect(debug.stdout).toContain("config")
     expect(debug.stdout).toContain("List configuration sources")
     expect(config.exitCode).toBe(0)
-    expect(config.stdout).toContain("opencode debug config [flags]")
+    expect(config.stdout).toContain("eisencode debug config [flags]")
     expect(config.stdout).toContain("List configuration sources")
     expect(config.stdout).not.toContain("--reveal-secrets")
   })
 
   test("prints config entries from the invoking directory without reordering permissions", async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-debug-config-"))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "eisencode-debug-config-"))
     const project = path.join(import.meta.dir, "..")
     const registration = path.join(root, "state", "eisencode", "service-local.json")
     const entries = [
@@ -55,7 +55,7 @@ describe("debug config command", () => {
             version: EISENCODE_VERSION,
             pid: process.pid,
             urls: [],
-            paths: { tmp: "/tmp/opencode" },
+            paths: { tmp: "/tmp/eisencode" },
           })
         }
         requested = url
@@ -87,7 +87,7 @@ describe("debug config command", () => {
       expect(result.stdout).not.toContain("Bearer example")
       expect(requested?.pathname).toBe("/api/config")
       expect(requested?.searchParams.get("location[directory]")).toBe(project)
-      expect(authorization).toEqual([`Basic ${btoa("opencode:secret")}`])
+      expect(authorization).toEqual([`Basic ${btoa("eisencode:secret")}`])
       expect(healthProbes).toBe(1)
     } finally {
       server.stop(true)

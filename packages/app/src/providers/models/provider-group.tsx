@@ -8,7 +8,7 @@ import { ProviderIcon } from "@eisencode/ui/provider-icon"
 import type { JSX } from "solid-js"
 import { createMemo, For, Match, Show, Switch } from "solid-js"
 import { consoleProviderGroup, consoleProviderName } from "@/providers/catalog/console"
-import { OpenCodeLogo } from "@/providers/opencode-logo"
+import { EisencodeLogo } from "@/providers/eisencode-logo"
 import { useLanguage } from "@/runtime/i18n/language"
 import customManagedProvider from "@/providers/custom-managed-provider.svg"
 import "@/settings/settings.css"
@@ -19,7 +19,7 @@ type ModelItem = { provider: ModelProvider & { integrationID?: string }; cost?: 
 
 type ModelGroup<T> = { category: string; items: T[] }
 
-export const CONSOLE_GROUP_KEY = "console:opencode"
+export const CONSOLE_GROUP_KEY = "console:eisencode"
 
 function CustomManagedProviderIcon(props: { class?: string }) {
   return <img data-component="custom-managed-provider-icon" src={customManagedProvider} alt="" class={props.class} />
@@ -40,7 +40,7 @@ export function ProviderModelIcon(props: { provider: ModelProvider; class?: stri
         <Mark class={`size-4 ${props.class ?? ""}`} />
       </Match>
       <Match when={props.provider.id === "eisen"}>
-        <OpenCodeLogo class={`size-4 ${props.class ?? ""}`} />
+        <EisencodeLogo class={`size-4 ${props.class ?? ""}`} />
       </Match>
       <Match when={icon()} keyed>
         {(id) => <ProviderIcon id={id} width={16} height={16} class={props.class} />}
@@ -57,7 +57,7 @@ export function consoleModelGroup<T extends ModelItem>(items: readonly T[]) {
   return consoleProviderGroup([...new Map(items.map((item) => [item.provider.id, item.provider])).values()])
 }
 
-/** Provider sections for a model list, with Console workspace providers nested under one OpenCode Console section. */
+/** Provider sections for a model list, with Console workspace providers nested under one Eisencode Console section. */
 export function ProviderModelSections<T extends ModelItem>(props: {
   groups: ModelGroup<T>[]
   managed: ReturnType<typeof consoleModelGroup<T>>
@@ -181,7 +181,7 @@ export function ProviderModelSections<T extends ModelItem>(props: {
             >
               <Header
                 id={CONSOLE_GROUP_KEY}
-                icon={<OpenCodeLogo class="size-4 shrink-0" />}
+                icon={<EisencodeLogo class="size-4 shrink-0" />}
                 title={language.t("provider.connect.eisen.name")}
                 badge={managed().group.workspace}
               />

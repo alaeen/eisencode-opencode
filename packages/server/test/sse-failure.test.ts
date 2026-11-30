@@ -1,5 +1,5 @@
 import { expect } from "bun:test"
-import { OpenCode } from "@eisencode/client/effect"
+import { Eisencode } from "@eisencode/client/effect"
 import { ClientApi } from "@eisencode/protocol/client"
 import { Authorization } from "@eisencode/protocol/middleware/authorization"
 import { Event } from "@eisencode/schema/event"
@@ -57,7 +57,7 @@ it.live("the generated Effect client fails the session log stream with the serve
     )
     const received: unknown[] = []
     const exit = yield* Effect.gen(function* () {
-      const client = yield* OpenCode.make({ baseUrl: "http://eisencode.local" })
+      const client = yield* Eisencode.make({ baseUrl: "http://eisencode.local" })
       return yield* client.experimental.session
         .log({ sessionID: Session.ID.make("ses_test") })
         .pipe(Stream.runForEach((item) => Effect.sync(() => received.push(item))))

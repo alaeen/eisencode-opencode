@@ -33,7 +33,7 @@ import type { Integration } from "../integration.js"
 import { ErrorSummary } from "../util/error-summary.js"
 
 /** Client ID Metadata Document: servers that support CIMD accept this URL as the client_id without registration. */
-export const CLIENT_METADATA_URL = "https://eisencode.waivy.dev/oauth/opencode/client.json"
+export const CLIENT_METADATA_URL = "https://eisencode.waivy.dev/oauth/eisencode/client.json"
 
 // The authorization server refused the refresh token or the client: only a new login helps.
 class RefreshRejected extends Data.TaggedError("McpOAuth.RefreshRejected")<{ readonly message: string }> {}

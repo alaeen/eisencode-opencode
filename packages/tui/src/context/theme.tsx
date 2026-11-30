@@ -307,8 +307,8 @@ const themeContext = createSimpleContext({
     })
 
     const available = themeSources
-    // "opencode2" was the new theme's name before it became "eisencode".
-    const alias = (name: string) => (name === "opencode2" && !available().opencode2 ? "eisencode" : name)
+    // "eisencode2" was the new theme's name before it became "eisencode".
+    const alias = (name: string) => (name === "eisencode2" && !available().eisencode2 ? "eisencode" : name)
     const has = (name: string) => Boolean(name) && available()[alias(name)] !== undefined
 
     const initStarted = performance.now()

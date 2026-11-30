@@ -84,7 +84,7 @@ export interface Interface {
 }
 
 /** Location-scoped model-context loader for durable Session Steps. */
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionContext") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SessionContext") {}
 
 const layer = Layer.effect(
   Service,
@@ -166,7 +166,7 @@ const layer = Layer.effect(
       if (!agent.info) return yield* new AgentNotFoundError({ sessionID: session.id, agent: session.agent ?? agent.id })
       // Session permissions narrow discovery the same way they narrow the tool snapshot.
       const policy = Permission.Policy.fromRules(agent.info.permissions, session.permissions ?? [])
-      const [selected, hasWebSearch, fullCodeMode, opencodeApi] = yield* Effect.all(
+      const [selected, hasWebSearch, fullCodeMode, eisencodeApi] = yield* Effect.all(
         [
           models.select(session, model.available).pipe(Effect.orElseSucceed(() => undefined)),
           websearch.available(),
@@ -179,7 +179,7 @@ const layer = Layer.effect(
       const policyModel = selected?.info ?? (fallbackRef && Model.Info.default(fallbackRef.providerID, fallbackRef.id))
       const tools = yield* registry.snapshot(policy, {
         services,
-        api: Context.make(CodeModeApi.Service, opencodeApi ? api : CodeModeApi.disabled).pipe(
+        api: Context.make(CodeModeApi.Service, eisencodeApi ? api : CodeModeApi.disabled).pipe(
           Context.add(Location.Service, location),
         ),
         // An agent that can't run `execute` (such as explore) keeps every tool direct, so give it the flag-off policy.

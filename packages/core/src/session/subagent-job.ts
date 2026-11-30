@@ -12,7 +12,7 @@ export interface Interface {
   readonly start: (recovery: Recovery) => Effect.Effect<Job.Info>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SubagentJob") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SubagentJob") {}
 
 export function start(
   jobs: Job.Interface,

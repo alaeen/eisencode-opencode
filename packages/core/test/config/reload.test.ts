@@ -171,9 +171,9 @@ describe("config plugin reloads", () => {
 
   for (const input of [
     { file: "eisencode.json", empty: false },
-    { file: "../opencode.jsonc", empty: false },
-    { file: ".eisencode/opencode.json", empty: false },
-    { file: "../.eisencode/opencode.jsonc", empty: true },
+    { file: "../eisencode.jsonc", empty: false },
+    { file: ".eisencode/eisencode.json", empty: false },
+    { file: "../.eisencode/eisencode.jsonc", empty: true },
   ]) {
     it.live(`loads references when ${input.file} is first created and keeps watching it`, () =>
       Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
@@ -260,11 +260,11 @@ describe("config plugin reloads", () => {
     }).pipe(
       Effect.provide(
         Config.testLayer([
-          referenceConfig("/config/first/opencode.json", {
+          referenceConfig("/config/first/eisencode.json", {
             shared: "./shared",
             first: "./first",
           }),
-          referenceConfig("/config/second/opencode.json", {
+          referenceConfig("/config/second/eisencode.json", {
             shared: "./shared",
             second: "./second",
           }),

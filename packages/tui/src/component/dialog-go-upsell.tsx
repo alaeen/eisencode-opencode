@@ -229,7 +229,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
       return
     }
     const goModel = (data.location.model.list(location) ?? []).find(
-      (item) => item.providerID === "opencode-go" && item.status !== "deprecated",
+      (item) => item.providerID === "eisencode-go" && item.status !== "deprecated",
     )
     if (goModel) {
       local.model.set({ providerID: goModel.providerID, modelID: goModel.id }, { recent: true })
@@ -259,7 +259,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
     if (closed || dialog.stack.length === 0) return false
     if (!valid()) return null
     if (announce) {
-      toast.show({ variant: "success", message: `Connected ${integration()?.name ?? "OpenCode Console"}` })
+      toast.show({ variant: "success", message: `Connected ${integration()?.name ?? "Eisencode Console"}` })
     }
     finish()
     return true

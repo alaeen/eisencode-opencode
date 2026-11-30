@@ -1,7 +1,7 @@
 import { afterEach, expect, setSystemTime, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, type CreateDataInput } from "@eisencode/client/solid"
-import { OpenCode, type OpenCodeEvent, type SessionInfo } from "@eisencode/client/promise"
+import { Eisencode, type EisencodeEvent, type SessionInfo } from "@eisencode/client/promise"
 import { mergeRecentSessions } from "@/shell/titlebar/recent-sessions-model"
 import { createDesktopData, createSessionMutations, createSessionRecency, createSessionRefresh } from "./data"
 import { mergeRootSessionIndex } from "./session-index"
@@ -23,11 +23,11 @@ afterEach(() => setSystemTime())
 
 function setupDesktop(fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>) {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const handlers = new Map<string, Set<(event: OpenCodeEvent) => void>>()
+  const handlers = new Map<string, Set<(event: EisencodeEvent) => void>>()
   let seq = 0
 
   const setup = createRoot((dispose) => {
-    const api = OpenCode.make({
+    const api = Eisencode.make({
       baseUrl: "http://eisencode.local",
       fetch: Object.assign(fetch, { preconnect: () => {} }),
     })
@@ -35,7 +35,7 @@ function setupDesktop(fetch: (input: RequestInfo | URL, init?: RequestInit) => P
     const on: CreateDataInput["event"]["on"] = (type, handler) => {
       const set = handlers.get(type) ?? new Set()
       // SAFETY: this test emitter mirrors the SDK event API; handlers are invoked only for their own event type.
-      const erased = handler as (event: OpenCodeEvent) => void
+      const erased = handler as (event: EisencodeEvent) => void
       set.add(erased)
       handlers.set(type, set)
 
@@ -64,7 +64,7 @@ function setupDesktop(fetch: (input: RequestInfo | URL, init?: RequestInit) => P
     return { data, dispose }
   })
 
-  const emit = (type: OpenCodeEvent["type"], created: number, data: EventData = {}) => {
+  const emit = (type: EisencodeEvent["type"], created: number, data: EventData = {}) => {
     seq++
 
     // SAFETY: the envelope matches the event's wire shape; `emit` is only called with the payload for `type`.
@@ -74,7 +74,7 @@ function setupDesktop(fetch: (input: RequestInfo | URL, init?: RequestInit) => P
       created,
       durable: { aggregateID: session.id, seq, version: 1 },
       data: { sessionID: session.id, ...data },
-    } as OpenCodeEvent
+    } as EisencodeEvent
 
     listeners.forEach((listener) => listener({ name: type, details: event }))
     handlers.get(type)?.forEach((handler) => handler(event))

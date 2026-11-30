@@ -8,7 +8,7 @@ import { RemoteCli } from "./remote-cli"
 const registrationScript = `status=$("$cli" service status) || exit 0
 if [ "$status" = stopped ]; then exit 0; fi
 printf 'EISENCODE_SSH_STATUS=%s\\n' "$status"
-for file in "\${XDG_STATE_HOME:-$HOME/.local/state}"/opencode/service*.json; do
+for file in "\${XDG_STATE_HOME:-$HOME/.local/state}"/eisencode/service*.json; do
   if [ ! -f "$file" ]; then continue; fi
   printf 'EISENCODE_SSH_REGISTRATION_BEGIN\\n'
   cat "$file"
@@ -57,7 +57,7 @@ export function parseRegistration(output: string) {
 }
 
 export function binaryPath(version: string) {
-  return `$HOME/.eisencode/desktop-ssh/${RemoteCli.requireVersion(version)}/opencode`
+  return `$HOME/.eisencode/desktop-ssh/${RemoteCli.requireVersion(version)}/eisencode`
 }
 
 function connectionAddress(address: string, password: string) {

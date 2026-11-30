@@ -9,7 +9,7 @@ export interface Info {
   readonly channel: string
 }
 
-export class Service extends Context.Service<Service, Info>()("@opencode/App") {}
+export class Service extends Context.Service<Service, Info>()("@eisencode/App") {}
 
 export function make(input: Partial<Info> = {}): Info {
   return {
@@ -20,7 +20,7 @@ export function make(input: Partial<Info> = {}): Info {
 }
 
 export function useragent(app: Info) {
-  return `opencode/${app.channel}/${app.version}/${app.name}`
+  return `eisencode/${app.channel}/${app.version}/${app.name}`
 }
 
 export const layer = (input?: Partial<Info>) => Layer.succeed(Service, make(input))

@@ -1097,7 +1097,7 @@ describe("SessionRestart background recovery", () => {
       const scope = yield* Scope.make()
       yield* Effect.addFinalizer(() => Scope.close(scope, Exit.void))
       const restarted = yield* Job.make.pipe(Effect.provideService(Scope.Scope, scope))
-      const directory = (yield* tmpdirScoped("opencode-video-restart-")).path
+      const directory = (yield* tmpdirScoped("eisencode-video-restart-")).path
       const storage = yield* Layer.buildWithScope(
         AppNodeBuilder.build(LayerNode.group([BlobStore.node, FSUtil.node]), [
           Global.node.replace(Global.layerWith({ data: directory, config: directory })),

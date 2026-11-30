@@ -20,7 +20,7 @@ const STORY_UNAUTHORIZED_URL = "http://locked.eisencode.local:4096"
 
 const STORY_HOME = "/Users/alex"
 
-export const STORY_DIRECTORY = "/Users/alex/work/opencode"
+export const STORY_DIRECTORY = "/Users/alex/work/eisencode"
 
 export const STORY_SERVER: ServerConnection.Http = {
   type: "http",
@@ -84,12 +84,12 @@ const directoryTree = {
 
 export const STORY_PROJECTS = [
   {
-    id: "prj_opencode",
+    id: "prj_eisencode",
     worktree: STORY_DIRECTORY,
     canonical: STORY_DIRECTORY,
     name: "eisencode",
     vcs: "git" as const,
-    sandboxes: ["/Users/alex/work/opencode-dialogs"],
+    sandboxes: ["/Users/alex/work/eisencode-dialogs"],
     time: { created: Date.UTC(2026, 8, 1), updated: Date.UTC(2026, 9, 28), active: Date.UTC(2026, 9, 28) },
   },
   {
@@ -113,8 +113,8 @@ export const STORY_PROJECTS = [
 ]
 
 const defaultProviders = [
-  { id: "opencode-go", name: "OpenCode Go", package: "opencode-go", activation: "enabled" },
-  { id: "eisencode", name: "OpenCode Zen", package: "eisencode", activation: "enabled" },
+  { id: "eisencode-go", name: "Eisencode Go", package: "eisencode-go", activation: "enabled" },
+  { id: "eisencode", name: "Eisencode Zen", package: "eisencode", activation: "enabled" },
   { id: "anthropic", name: "Anthropic", package: "anthropic", activation: "enabled" },
 ]
 
@@ -149,7 +149,7 @@ function modelRecord(input: {
 const defaultModels = [
   modelRecord({
     id: "deepseek-v4-pro",
-    providerID: "opencode-go",
+    providerID: "eisencode-go",
     name: "DeepSeek V4 Pro",
     inputCost: 1,
     outputCost: 3,
@@ -157,7 +157,7 @@ const defaultModels = [
   }),
   modelRecord({
     id: "glm-5",
-    providerID: "opencode-go",
+    providerID: "eisencode-go",
     name: "GLM-5",
     inputCost: 1,
     outputCost: 2,
@@ -165,7 +165,7 @@ const defaultModels = [
   }),
   modelRecord({
     id: "kimi-k3",
-    providerID: "opencode-go",
+    providerID: "eisencode-go",
     name: "Kimi K3",
     inputCost: 1,
     outputCost: 3,
@@ -220,17 +220,17 @@ const fixtureIntegrations = [
   },
   {
     id: "eisencode",
-    name: "OpenCode Console",
+    name: "Eisencode Console",
     methods: [
-      { type: "oauth", id: "console", label: "OpenCode Console account" },
+      { type: "oauth", id: "console", label: "Eisencode Console account" },
       { type: "key", label: "API key (service account)" },
     ],
     connections: [],
   },
   {
-    id: "opencode-go",
-    name: "OpenCode Go",
-    methods: [{ type: "oauth", id: "go", label: "Sign in with OpenCode" }],
+    id: "eisencode-go",
+    name: "Eisencode Go",
+    methods: [{ type: "oauth", id: "go", label: "Sign in with Eisencode" }],
     connections: [],
   },
   {
@@ -413,7 +413,7 @@ function jsonResponse<T>(body: T, status = 200) {
 }
 
 function errorResponse(tag: string, message: string, status: number) {
-  // SAFETY: the server's HTTP wire body for a tagged error, decoded at the OpenCode client boundary.
+  // SAFETY: the server's HTTP wire body for a tagged error, decoded at the Eisencode client boundary.
   // oxlint-disable-next-line anti-slop-effect/no-manual-tagged-construction -- see SAFETY above
   return jsonResponse({ _tag: tag, message }, status)
 }
@@ -507,19 +507,19 @@ const REDIRECT_PASTE = ["openai", "gitlab", "snowflake-cortex"]
 const storyPlugins: PluginInfo[] = [
   {
     id: "wakatime",
-    source: { type: "package", target: "opencode-wakatime@latest", version: "1.2.0", outdated: true },
+    source: { type: "package", target: "eisencode-wakatime@latest", version: "1.2.0", outdated: true },
     features: { server: true },
     state: { status: "active" },
   },
   {
     id: "notifier",
-    source: { type: "package", target: "opencode-notifier@latest", version: "0.4.1", outdated: true },
+    source: { type: "package", target: "eisencode-notifier@latest", version: "0.4.1", outdated: true },
     features: { server: true, tui: true },
     state: { status: "active" },
   },
   {
     id: "review",
-    source: { type: "package", target: "@acme/opencode-review@latest", version: "2.0.3" },
+    source: { type: "package", target: "@acme/eisencode-review@latest", version: "2.0.3" },
     features: { server: true },
     state: { status: "active" },
   },
@@ -576,7 +576,7 @@ export function createStoryFetch(overrides: IntegrationInfo[] = []): typeof fetc
         pid: 1,
         hostname: "MacBook-Pro",
         urls: [STORY_SERVER_URL],
-        paths: { tmp: "/tmp/opencode" },
+        paths: { tmp: "/tmp/eisencode" },
       })
     }
 

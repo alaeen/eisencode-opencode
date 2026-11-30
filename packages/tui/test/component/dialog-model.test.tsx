@@ -91,7 +91,7 @@ test("lists every provider of the integration just connected", async () => {
     config: { experimental: { "new-designs": true } },
     models: [
       { ...model("zen"), providerID: "eisencode", name: "Zen Model" },
-      { ...model("go"), providerID: "opencode-go", name: "Go Model" },
+      { ...model("go"), providerID: "eisencode-go", name: "Go Model" },
       { ...model("local"), providerID: "ollama", name: "Local Model" },
     ],
     fetch: (url) => {
@@ -102,7 +102,7 @@ test("lists every provider of the integration just connected", async () => {
             {
               id: "eisencode",
               name: "eisencode",
-              methods: [{ type: "oauth", label: "OpenCode account" }],
+              methods: [{ type: "oauth", label: "Eisencode account" }],
               connections: [{ type: "credential", id: "cred_1", label: "Personal", active: true }],
             },
           ],
@@ -113,14 +113,14 @@ test("lists every provider of the integration just connected", async () => {
           data: [
             {
               id: "eisencode",
-              name: "Personal / OpenCode",
+              name: "Personal / Eisencode",
               integrationID: "eisencode",
               activation: "enabled",
               package: "eisencode",
             },
             {
-              id: "opencode-go",
-              name: "OpenCode Go",
+              id: "eisencode-go",
+              name: "Eisencode Go",
               integrationID: "eisencode",
               activation: "enabled",
               package: "eisencode",

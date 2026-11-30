@@ -4,7 +4,7 @@ import { render, useRenderer, useTerminalDimensions } from "@opentui/solid"
 import "./component/spinner-renderable"
 import { Effect, Latch } from "effect"
 import { Service, type Endpoint } from "@eisencode/client/effect/service"
-import { OpenCode, type SessionInfo } from "@eisencode/client"
+import { Eisencode, type SessionInfo } from "@eisencode/client"
 import { Global } from "@eisencode/util/global"
 import { noTimeoutFetch } from "@eisencode/util/no-timeout-fetch"
 import { ClipboardProvider, useClipboard } from "./context/clipboard"
@@ -166,13 +166,13 @@ const appBindingCommands = [
   "speed.cycle",
   "speed.list",
   "provider.connect",
-  "opencode.settings",
-  "opencode.status",
-  "opencode.update",
+  "eisencode.settings",
+  "eisencode.status",
+  "eisencode.update",
   "server.pair",
   "service.restart",
   "location.reload",
-  "opencode.debug",
+  "eisencode.debug",
   "theme.switch",
   "theme.switch_mode",
   "theme.mode.lock",
@@ -226,7 +226,7 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
     headers,
     fetch: noTimeoutFetch,
   }
-  const api = OpenCode.make(options)
+  const api = Eisencode.make(options)
   const location = yield* Effect.tryPromise(() => api.file.list({ location: { directory: process.cwd() } })).pipe(
     Effect.map((response) => response.location),
     Effect.catch(() => Effect.tryPromise(() => api.location.get())),
@@ -240,7 +240,7 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
         reconnect: async (signal: AbortSignal) => {
           const endpoint = await managed.reconnect(signal)
           const next = { baseUrl: endpoint.url, headers: Service.headers(endpoint), fetch: noTimeoutFetch }
-          return { api: OpenCode.make(next), url: endpoint.url, headers: next.headers }
+          return { api: Eisencode.make(next), url: endpoint.url, headers: next.headers }
         },
         restart: managed.restart,
       }
@@ -1074,7 +1074,7 @@ function App() {
       ...(app.highlights?.length
         ? [
             {
-              name: "opencode.highlights",
+              name: "eisencode.highlights",
               title: "Show release highlights",
               slash: { name: "highlights" },
               run: () => dialog.replace(() => <DialogHighlights version={app.version} items={app.highlights ?? []} />),
@@ -1083,7 +1083,7 @@ function App() {
           ]
         : []),
       {
-        name: "opencode.settings",
+        name: "eisencode.settings",
         title: "Open settings",
         suggested: true,
         slash: { name: "settings" },
@@ -1093,7 +1093,7 @@ function App() {
         category: "System",
       },
       {
-        name: "opencode.status",
+        name: "eisencode.status",
         title: "View status",
         slash: { name: "status" },
         run: () => {
@@ -1104,8 +1104,8 @@ function App() {
       ...(updater.open
         ? [
             {
-              name: "opencode.update",
-              title: "Update OpenCode",
+              name: "eisencode.update",
+              title: "Update Eisencode",
               slash: { name: "update" },
               run: () => updater.open?.("manual"),
               category: "System",
@@ -1159,7 +1159,7 @@ function App() {
         category: "System",
       },
       {
-        name: "opencode.debug",
+        name: "eisencode.debug",
         title: "View debug info",
         slash: { name: "debug" },
         run: () => {
@@ -1511,7 +1511,7 @@ function App() {
           <PaneResizeHandle resize={tabsResize} left={tabsResize.size() - 1} />
         </Show>
       </box>
-      <Show when={devtools() && !(route.data.type === "plugin" && route.data.id === "opencode.stats")}>
+      <Show when={devtools() && !(route.data.type === "plugin" && route.data.id === "eisencode.stats")}>
         <DevToolsBar />
       </Show>
       <Show when={!startup.skipInitialLoading}>

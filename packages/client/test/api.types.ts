@@ -1,10 +1,10 @@
 import { Effect } from "effect"
-import { OpenCode as EffectOpenCode, type AppApi as EffectApi } from "../src/effect"
+import { Eisencode as EffectEisencode, type AppApi as EffectApi } from "../src/effect"
 import type { Session } from "@eisencode/schema/session"
 import type { DiscoverOptions } from "../src/service"
 
-type EffectClient = Effect.Success<ReturnType<typeof EffectOpenCode.make>>
-type PromiseClient = ReturnType<typeof import("../src/promise").OpenCode.make>
+type EffectClient = Effect.Success<ReturnType<typeof EffectEisencode.make>>
+type PromiseClient = ReturnType<typeof import("../src/promise").Eisencode.make>
 
 declare const effectClient: EffectClient
 declare const promiseClient: PromiseClient

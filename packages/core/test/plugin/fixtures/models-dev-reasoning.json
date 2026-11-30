@@ -243,9 +243,9 @@
       }
     }
   },
-  "opencode-go": {
-    "id": "opencode-go",
-    "name": "OpenCode Go",
+  "eisencode-go": {
+    "id": "eisencode-go",
+    "name": "Eisencode Go",
     "env": ["EISENCODE_API_KEY"],
     "models": {
       "minimax-m3": {

@@ -2,7 +2,7 @@
 // moving, so the frame loop steps the switch, the dock's heights and the footer every frame. At 1440×900.
 import { bench, web } from "@hona/strobe"
 import { sessionHref } from "../e2e/utils/app"
-import { mockOpenCodeServer } from "../e2e/utils/mock-server"
+import { mockEisencodeServer } from "../e2e/utils/mock-server"
 import { fixture } from "../e2e/utils/session-fixture"
 import { cached } from "./fixtures/mock"
 
@@ -22,7 +22,7 @@ export default bench({
         const server = new URL(url).origin
         const page = cached(ctx)
 
-        await mockOpenCodeServer(page, {
+        await mockEisencodeServer(page, {
           server,
           directory: fixture.directory,
           project: fixture.project,
@@ -52,7 +52,7 @@ export default bench({
         })
         await page.addInitScript(() => {
           localStorage.setItem("settings.v3", JSON.stringify({ general: { newQuestionUI: true } }))
-          localStorage.setItem("opencode.motion.v2", JSON.stringify({ "question.motion": 1 }))
+          localStorage.setItem("eisencode.motion.v2", JSON.stringify({ "question.motion": 1 }))
         })
 
         return { path: sessionHref(sessionID, server) }

@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 
-// Writes the `opencode` skill's API reference (`skill://eisencode/api.md` and `api/<group>.md`) from the protocol's
+// Writes the `eisencode` skill's API reference (`skill://eisencode/api.md` and `api/<group>.md`) from the protocol's
 // OpenAPI document. Protocol's `bun run generate` runs it after writing openapi.json; `bun run generate:api-skill` from
-// packages/core runs it alone. test/opencode-api-skill.test.ts fails when the files are stale.
+// packages/core runs it alone. test/eisencode-api-skill.test.ts fails when the files are stale.
 
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -102,7 +102,7 @@ const SHOWN = [
 ]
 
 const INDEX_HEADER = [
-  "# OpenCode HTTP API",
+  "# Eisencode HTTP API",
   "",
   'Call any endpoint below from Code Mode with `fetch("eisencode:///api/...")`. Each group\'s file lists its parameters, bodies and responses.',
   "",
@@ -116,7 +116,7 @@ const METHODS = ["get", "post", "put", "patch", "delete"]
 // Types written out longer than this list only their field names.
 const COMPACT = 240
 
-export const directory = path.join(import.meta.dir, "../src/plugin/skill/opencode")
+export const directory = path.join(import.meta.dir, "../src/plugin/skill/eisencode")
 
 export async function render(): Promise<Record<string, string>> {
   const document: Document = await Bun.file(path.join(import.meta.dir, "../../protocol/openapi.json")).json()

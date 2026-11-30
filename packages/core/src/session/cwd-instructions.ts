@@ -38,7 +38,7 @@ export interface Interface {
   ) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionCwdInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SessionCwdInstructions") {}
 
 const source = (read: Effect.Effect<InstructionDiscovery.File | Instructions.Unavailable | Instructions.Removed>) =>
   Instructions.make<InstructionDiscovery.File>({

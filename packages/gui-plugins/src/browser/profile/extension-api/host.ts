@@ -65,11 +65,11 @@ export async function createExtensionHost(input: {
   const instance = crypto.randomUUID()
 
   const preloads = [
-    input.session.registerPreloadScript({ type: "frame", filePath: file, id: `opencode-extension-frame-${instance}` }),
+    input.session.registerPreloadScript({ type: "frame", filePath: file, id: `eisencode-extension-frame-${instance}` }),
     input.session.registerPreloadScript({
       type: "service-worker",
       filePath: file,
-      id: `opencode-extension-worker-${instance}`,
+      id: `eisencode-extension-worker-${instance}`,
     }),
   ]
 

@@ -12,7 +12,7 @@ import {
 } from "@eisencode/plugin/effect"
 import { Tool } from "@eisencode/schema/tool"
 
-const key = Symbol.for("opencode.plugin.v2.effect")
+const key = Symbol.for("eisencode.plugin.v2.effect")
 ;(globalThis as typeof globalThis & { [key]?: unknown })[key] = {
   Agent,
   Command,

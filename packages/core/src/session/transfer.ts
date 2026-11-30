@@ -44,7 +44,7 @@ export interface Interface {
   }) => Effect.Effect<Session.Info, ImportConflictError | Session.NotFoundError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionTransfer") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SessionTransfer") {}
 
 const layer = Layer.effect(
   Service,

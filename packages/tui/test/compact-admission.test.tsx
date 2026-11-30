@@ -63,7 +63,7 @@ test.each([70, 120])(
           get: async () => ({
             animations: false,
             experimental: { "new-designs": false },
-            theme: { name: "opencode-classic" },
+            theme: { name: "eisencode-classic" },
           }),
           update: async () => ({}),
         },
@@ -196,7 +196,7 @@ test.each(["first", "second"])(
           get: async () => ({
             animations: false,
             experimental: { "new-designs": false },
-            theme: { name: "opencode-classic" },
+            theme: { name: "eisencode-classic" },
           }),
           update: async () => ({}),
         },

@@ -29,13 +29,13 @@ describe("Provider", () => {
     const manifest = await Bun.file(path.join(import.meta.dir, "../../ai/package.json")).json()
     const snapshot: Record<
       string,
-      { models?: Record<string, { api?: Record<string, { sdk?: { opencodeai?: string } }> }> }
+      { models?: Record<string, { api?: Record<string, { sdk?: { eisencodeai?: string } }> }> }
     > = await Bun.file(path.join(import.meta.dir, "../src/models-dev/snapshot.txt")).json()
     const specifiers = new Set(
       Object.values(snapshot)
         .flatMap((provider) => Object.values(provider.models ?? {}))
         .flatMap((model) => Object.values(model.api ?? {}))
-        .map((api) => api.sdk?.opencodeai)
+        .map((api) => api.sdk?.eisencodeai)
         .filter((specifier): specifier is string => specifier?.startsWith("@eisencode/ai/") === true),
     )
     // Protocol entrypoints export no model(), so Core skips the APIs that name them.

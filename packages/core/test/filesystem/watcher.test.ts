@@ -100,7 +100,7 @@ describe("Watcher lifecycle", () => {
             Effect.gen(function* () {
               counts.ready++
               const notify = yield* Deferred.await(publish)
-              notify({ path: "/shared/opencode.json", type: "create" })
+              notify({ path: "/shared/eisencode.json", type: "create" })
             }),
           )
           .pipe(Effect.flatMap(Stream.runHead), Effect.forkScoped({ startImmediately: true }))
@@ -108,7 +108,7 @@ describe("Watcher lifecycle", () => {
         expect(counts.ready).toBe(0)
         yield* Deferred.succeed(acquired, undefined)
         expect(Option.getOrUndefined(yield* Fiber.join(consumer))).toEqual({
-          path: "/shared/opencode.json",
+          path: "/shared/eisencode.json",
           type: "create",
         })
         expect(counts).toEqual({ ready: 1, closed: 1 })

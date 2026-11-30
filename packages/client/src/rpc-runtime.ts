@@ -1,11 +1,11 @@
 export * as RpcRuntime from "./rpc-runtime.js"
 
 import type { Rpc } from "@eisencode/schema/rpc"
-import type { OpenCodeEvent } from "@eisencode/protocol/groups/event"
+import type { EisencodeEvent } from "@eisencode/protocol/groups/event"
 import { RpcError, RpcInternalError } from "@eisencode/protocol/errors"
 import { Effect, Schema } from "effect"
 
-type RpcEvent = Extract<OpenCodeEvent, { type: `rpc.${string}` }>
+type RpcEvent = Extract<EisencodeEvent, { type: `rpc.${string}` }>
 
 export function read(schema: Rpc.Method["output"], value: unknown) {
   // Standard Schema results have already been parsed by the server.

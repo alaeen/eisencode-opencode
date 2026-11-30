@@ -629,7 +629,7 @@ const permissions = permissionLayer({
     }),
 })
 const events = Layer.mock(Bus.Service, { subscribe: () => Stream.never })
-const outputData = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-mcp-output-"))
+const outputData = await fs.mkdtemp(path.join(os.tmpdir(), "eisencode-mcp-output-"))
 const it = testEffect(
   AppNodeBuilder.build(LayerNode.group([Tool.node, McpTool.node]), [
     ...toolNodeReplacements(permissions),
@@ -1746,7 +1746,7 @@ it.live("discovers and reads MCP resources through Code Mode", () =>
       assertion = yield* Deferred.make<Permission.AssertInput>()
       const everywhere = yield* run("return await tools.eisencode.list_mcp_resources({})")
       expect(yield* Deferred.await(assertion)).toMatchObject({
-        action: "opencode_list_mcp_resources",
+        action: "eisencode_list_mcp_resources",
         resources: ["resources"],
         save: ["resources"],
       })
@@ -1783,14 +1783,14 @@ it.live("discovers and reads MCP resources through Code Mode", () =>
       ])
       expect(read.metadata?.toolCalls).toMatchObject([
         {
-          tool: "opencode.read_mcp_resource",
+          tool: "eisencode.read_mcp_resource",
           status: "completed",
           input: { server: "resources", uri: "docs://readme" },
         },
       ])
       expect(server.state.resourceReads).toEqual(["docs://readme"])
       expect(yield* Deferred.await(assertion)).toEqual({
-        action: "opencode_read_mcp_resource",
+        action: "eisencode_read_mcp_resource",
         resources: ["resources:docs://readme"],
         save: ["resources:*"],
         metadata: { server: "resources", uri: "docs://readme" },
@@ -1835,7 +1835,7 @@ it.live("discovers and reads MCP resources through Code Mode", () =>
 
       const reads = server.state.resourceReads.length
       decision = Effect.fail(
-        new Permission.BlockedError({ rules: [], permission: "opencode_read_mcp_resource", resources: ["*"] }),
+        new Permission.BlockedError({ rules: [], permission: "eisencode_read_mcp_resource", resources: ["*"] }),
       )
       const denied = yield* run(
         'return await tools.eisencode.read_mcp_resource({ server: "resources", uri: "docs://denied" })',
@@ -3540,7 +3540,7 @@ describe("MCP pool", () => {
       const probes: Array<ChildProcess.Command> = []
       const spawns: Array<ChildProcess.Command> = []
       const pool = yield* recordingPool(probes)
-      const config = new ConfigMCP.Local({ type: "local", command: ["opencode-missing-mcp-server"], pool: true })
+      const config = new ConfigMCP.Local({ type: "local", command: ["eisencode-missing-mcp-server"], pool: true })
       const a = yield* open(config, pool, directories[0], { environment: recordingEnvironmentLayer(spawns) })
       expect((yield* status(a.mcp))?.status).toBe("failed")
       expect(probes).toHaveLength(1)

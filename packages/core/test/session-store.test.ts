@@ -170,7 +170,7 @@ describe("SessionStore", () => {
     Effect.gen(function* () {
       yield* seedSessions([
         { id: "ses_cyrillic", updated: 10, title: "Тестова сесия" },
-        { id: "ses_ascii", updated: 20, title: "OpenCode notes" },
+        { id: "ses_ascii", updated: 20, title: "Eisencode notes" },
         { id: "ses_percent", updated: 30, title: "100% done" },
         { id: "ses_underscore", updated: 40, title: "file_name [draft]" },
       ])
@@ -181,7 +181,7 @@ describe("SessionStore", () => {
       expect(yield* search("тестова")).toEqual(["ses_cyrillic"])
       expect(yield* search("ТЕСТОВА СЕСИЯ")).toEqual(["ses_cyrillic"])
       expect(yield* search("eisencode")).toEqual(["ses_ascii"])
-      expect(yield* search("OPENCODE")).toEqual(["ses_ascii"])
+      expect(yield* search("EISENCODE")).toEqual(["ses_ascii"])
       expect(yield* search("тест%сия")).toEqual(["ses_cyrillic"])
       expect(yield* search("OP_NCODE")).toEqual(["ses_ascii"])
       expect(yield* search("100%")).toEqual(["ses_percent"])

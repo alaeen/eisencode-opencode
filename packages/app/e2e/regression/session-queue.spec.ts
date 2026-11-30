@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import type { OpenCodeEvent, SessionInboxInfo, SessionMessageInfo, ShellInfo } from "@eisencode/client/promise"
+import type { EisencodeEvent, SessionInboxInfo, SessionMessageInfo, ShellInfo } from "@eisencode/client/promise"
 import { PromptInput } from "@eisencode/schema/prompt-input"
 import { SessionInbox } from "@eisencode/schema/session-inbox"
 import { SessionMessage } from "@eisencode/schema/session-message"
@@ -63,7 +63,7 @@ function createQueueMock(seed: string[], messages: SessionMessageInfo[] = []) {
     delivery: "queue",
   }))
 
-  const events: OpenCodeEvent[] = []
+  const events: EisencodeEvent[] = []
   const prompts: (typeof PromptBody.Type)[] = []
   const compactions: SessionInboxInfo[] = []
   const changes: { inboxID: string; action: "cancel" | "steer" | "queue" }[] = []
@@ -72,19 +72,19 @@ function createQueueMock(seed: string[], messages: SessionMessageInfo[] = []) {
   const shells: ShellInfo[] = []
   let sequence = 0
 
-  const emit = <Type extends OpenCodeEvent["type"]>(
+  const emit = <Type extends EisencodeEvent["type"]>(
     type: Type,
-    data: Extract<OpenCodeEvent, { type: Type }>["data"],
+    data: Extract<EisencodeEvent, { type: Type }>["data"],
   ) => {
     sequence += 1
-    // SAFETY: `type` selects `data` from the same OpenCodeEvent member, so the pair is that member.
+    // SAFETY: `type` selects `data` from the same EisencodeEvent member, so the pair is that member.
     events.push({
       id: `evt_queue_${sequence}`,
       type,
       created: Date.now(),
       durable: { aggregateID: sessionID, seq: sequence, version: type === "session.tool.success" ? 2 : 1 },
       data,
-    } as OpenCodeEvent)
+    } as EisencodeEvent)
   }
 
   return {
@@ -1611,7 +1611,7 @@ test("a steer moves a blocking shell to the background after its admission, so t
     id: "sh_steer_background",
     status: "running",
     command: "bun test --timeout 600000",
-    cwd: "C:/OpenCode/SessionQueueRegression",
+    cwd: "C:/Eisencode/SessionQueueRegression",
     shell: "bash",
     file: "/tmp/steer-background.out",
     metadata: { sessionID },

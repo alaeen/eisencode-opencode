@@ -54,7 +54,7 @@ export const Options = Schema.Struct({
 })
 export type Options = typeof Options.Type
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionDiscovery") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/InstructionDiscovery") {}
 
 export const layer = (options?: Options) =>
   Layer.effect(

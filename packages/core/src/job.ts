@@ -29,7 +29,7 @@ import { SessionSchema } from "./session/schema.js"
 export type { Recovery }
 
 /** A session-wide background request releases the outer blocker; its nested waits keep their own deadlines. */
-export const BlockingParent = Context.Reference<string | undefined>("@opencode/Job/BlockingParent", {
+export const BlockingParent = Context.Reference<string | undefined>("@eisencode/Job/BlockingParent", {
   defaultValue: () => undefined,
 })
 
@@ -188,7 +188,7 @@ export interface Interface {
   readonly deleteBackgroundRow: (notificationID: SessionMessage.ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Job") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Job") {}
 
 function snapshot(job: Active): Info {
   return {

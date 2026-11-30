@@ -1,5 +1,5 @@
 import { getDirectory, getFilename } from "@eisencode/util/path"
-import type { OpenCodeClient } from "@eisencode/client/promise"
+import type { EisencodeClient } from "@eisencode/client/promise"
 
 const types = new Map([
   ["png", "image/png"],
@@ -14,7 +14,7 @@ const types = new Map([
 ])
 
 export async function readLocalImage(
-  api: Pick<OpenCodeClient, "file">,
+  api: Pick<EisencodeClient, "file">,
   directory: string,
   path: string,
   signal: AbortSignal,

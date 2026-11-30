@@ -9,7 +9,7 @@ const windows = test.skipIf(process.platform !== "win32")
 const payloadHash = "0123456789ABCDEF0123456789ABCDEF"
 
 // The installer clears the uninstall entry of an install it moves; the tests point it at their own key.
-const uninstallKey = "Software\\OpenCodeInstallerTest"
+const uninstallKey = "Software\\EisencodeInstallerTest"
 
 async function harness() {
   const { getMakeNsisPath, getNsisPluginsPath } = await import("app-builder-lib/out/toolsets/windows")
@@ -18,7 +18,7 @@ async function harness() {
   const config = (await import("../electron-builder.config")).default
   const compiler = await getMakeNsisPath(config.toolsets?.nsis, config.nsis?.customNsisBinary)
   const plugins = await getNsisPluginsPath(config.toolsets?.nsis, config.nsis?.customNsisResources)
-  const dir = await mkdtemp(path.join(os.tmpdir(), "opencode-installer-"))
+  const dir = await mkdtemp(path.join(os.tmpdir(), "eisencode-installer-"))
   // electron-builder generates the command-line flags such as ${isUpdated}.
   const flags = new NsisScriptGenerator()
   flags.flags(["updated"])
@@ -54,12 +54,12 @@ LoadLanguageFile "\${NSISDIR}\\Contrib\\Language files\\English.nlf"
 LangString appRunning \${LANG_ENGLISH} "running"
 LangString appClosing \${LANG_ENGLISH} "closing"
 LangString appCannotBeClosed \${LANG_ENGLISH} "cannot close"
-!define APP_EXECUTABLE_FILENAME "OpenCode.exe"
-!define APP_ID "ai.opencode.desktop"
-!define APP_FILENAME "@opencodedesktop"
-!define UNINSTALL_FILENAME "Uninstall OpenCode.exe"
+!define APP_EXECUTABLE_FILENAME "Eisencode.exe"
+!define APP_ID "ai.eisencode.desktop"
+!define APP_FILENAME "@eisencodedesktop"
+!define UNINSTALL_FILENAME "Uninstall Eisencode.exe"
 !define UNINSTALL_REGISTRY_KEY "${uninstallKey}"
-!define SHORTCUT_NAME "OpenCode Installer Test"
+!define SHORTCUT_NAME "Eisencode Installer Test"
 !define APP_64 "${path.join(dir, "app.7z")}"
 !define APP_64_HASH "${payloadHash}"
 !define APP_64_UNPACKED_SIZE 1
@@ -133,28 +133,28 @@ const stagedCases = [
   {
     name: "moves the staged app into the emptied install directory",
     installed: [],
-    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["OpenCode.exe", "resources/app.asar"] },
+    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["Eisencode.exe", "resources/app.asar"] },
     moved: true,
-    expected: ["OpenCode.exe", "resources/app.asar"],
+    expected: ["Eisencode.exe", "resources/app.asar"],
   },
   {
     name: "keeps an install directory that still holds files",
     installed: ["locked.dll"],
-    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["OpenCode.exe"] },
+    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["Eisencode.exe"] },
     moved: false,
     expected: ["locked.dll"],
   },
   {
     name: "discards an update staged from another payload",
     installed: [],
-    staged: { "update-FEDCBA9876543210": ["OpenCode.exe"] },
+    staged: { "update-FEDCBA9876543210": ["Eisencode.exe"] },
     moved: false,
     expected: [],
   },
   {
     name: "discards staging that never finished",
     installed: [],
-    staged: { staging: ["OpenCode.exe"] },
+    staged: { staging: ["Eisencode.exe"] },
     moved: false,
     expected: [],
   },
@@ -214,40 +214,40 @@ windows(
 const directoryCases = [
   {
     name: "a first install uses the app ID",
-    from: "@opencodedesktop",
+    from: "@eisencodedesktop",
     shared: [],
-    expected: "ai.opencode.desktop",
+    expected: "ai.eisencode.desktop",
     left: undefined,
     uninstallKept: true,
   },
   {
     name: "leaving the shared directory keeps the other channels",
-    from: "@opencodedesktop",
+    from: "@eisencodedesktop",
     shared: [
-      "OpenCode.exe",
-      "Uninstall OpenCode.exe",
-      "OpenCode Beta.exe",
-      "Uninstall OpenCode Beta.exe",
+      "Eisencode.exe",
+      "Uninstall Eisencode.exe",
+      "Eisencode Beta.exe",
+      "Uninstall Eisencode Beta.exe",
       "resources/app.asar",
     ],
-    expected: "ai.opencode.desktop",
-    left: ["OpenCode Beta.exe", "Uninstall OpenCode Beta.exe", "resources/app.asar"],
+    expected: "ai.eisencode.desktop",
+    left: ["Eisencode Beta.exe", "Uninstall Eisencode Beta.exe", "resources/app.asar"],
     uninstallKept: false,
   },
   {
     name: "the last channel removes the shared directory",
-    from: "@opencodedesktop",
-    shared: ["OpenCode.exe", "Uninstall OpenCode.exe", "resources/app.asar"],
-    expected: "ai.opencode.desktop",
+    from: "@eisencodedesktop",
+    shared: ["Eisencode.exe", "Uninstall Eisencode.exe", "resources/app.asar"],
+    expected: "ai.eisencode.desktop",
     left: undefined,
     uninstallKept: false,
   },
   {
     name: "an install elsewhere stays where it is",
     from: "custom",
-    shared: ["OpenCode.exe", "Uninstall OpenCode.exe"],
+    shared: ["Eisencode.exe", "Uninstall Eisencode.exe"],
     expected: "custom",
-    left: ["OpenCode.exe", "Uninstall OpenCode.exe"],
+    left: ["Eisencode.exe", "Uninstall Eisencode.exe"],
     uninstallKept: true,
   },
 ]

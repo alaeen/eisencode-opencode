@@ -63,10 +63,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 dist/cli-*/bin/opencode $out/bin/opencode
+    install -Dm755 dist/cli-*/bin/eisencode $out/bin/eisencode
 
     # OpenTUI dlopens Wayland for clipboard images.
-    wrapProgram $out/bin/opencode \
+    wrapProgram $out/bin/eisencode \
       --prefix PATH : ${
         lib.makeBinPath (
           [
@@ -79,7 +79,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ wayland ]}
       ''}
 
-    ln -s opencode $out/bin/opencode2
+    ln -s eisencode $out/bin/eisencode2
 
     runHook postInstall
   '';
@@ -88,27 +88,27 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # v2 dropped the `completion` subcommand; --completions is the global flag.
     # --completions also accepts sh, which emits the same script as bash.
     # staged to files, substitute below rejects anything that is not a regular file
-    $out/bin/opencode --completions bash > opencode.bash
-    $out/bin/opencode --completions zsh > _opencode
-    $out/bin/opencode --completions fish > opencode.fish
+    $out/bin/eisencode --completions bash > eisencode.bash
+    $out/bin/eisencode --completions zsh > _eisencode
+    $out/bin/eisencode --completions fish > eisencode.fish
 
-    installShellCompletion --cmd opencode \
-      --bash opencode.bash \
-      --fish opencode.fish \
-      --zsh _opencode
+    installShellCompletion --cmd eisencode \
+      --bash eisencode.bash \
+      --fish eisencode.fish \
+      --zsh _eisencode
 
-    # EISENCODE_CLI_NAME is a build-time define, so the opencode2 copies are
+    # EISENCODE_CLI_NAME is a build-time define, so the eisencode2 copies are
     # renamed rather than regenerated. --replace-fail is a global literal
-    # substitution, so any lowercase opencode that later appears in a
-    # description or help text ships as opencode2 in the opencode2 copy.
-    substitute opencode.bash opencode2.bash --replace-fail opencode opencode2
-    substitute _opencode _opencode2 --replace-fail opencode opencode2
-    substitute opencode.fish opencode2.fish --replace-fail opencode opencode2
+    # substitution, so any lowercase eisencode that later appears in a
+    # description or help text ships as eisencode2 in the eisencode2 copy.
+    substitute eisencode.bash eisencode2.bash --replace-fail eisencode eisencode2
+    substitute _eisencode _eisencode2 --replace-fail eisencode eisencode2
+    substitute eisencode.fish eisencode2.fish --replace-fail eisencode eisencode2
 
-    installShellCompletion --cmd opencode2 \
-      --bash opencode2.bash \
-      --fish opencode2.fish \
-      --zsh _opencode2
+    installShellCompletion --cmd eisencode2 \
+      --bash eisencode2.bash \
+      --fish eisencode2.fish \
+      --zsh _eisencode2
   '';
 
   nativeInstallCheckInputs = [

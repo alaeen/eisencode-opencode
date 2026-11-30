@@ -15,7 +15,7 @@ import { makeGlobalNode } from "@eisencode/util/effect/app-node"
 
 const isSessionEvent = Schema.is(SessionEvent.Durable)
 
-export class Service extends Context.Service<Service, {}>()("@opencode/LocationActivity") {}
+export class Service extends Context.Service<Service, {}>()("@eisencode/LocationActivity") {}
 
 export function layer(options: { readonly timeToLive?: Duration.Input; readonly sweepInterval?: Duration.Input } = {}) {
   return Layer.effect(

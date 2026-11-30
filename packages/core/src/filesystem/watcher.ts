@@ -57,7 +57,7 @@ export interface NativeInterface {
 }
 
 /** Uses fs.watch for immediate entries and Parcel for recursive directories. */
-export class Native extends Context.Service<Native, NativeInterface>()("@opencode/Watcher/Native") {}
+export class Native extends Context.Service<Native, NativeInterface>()("@eisencode/Watcher/Native") {}
 
 export interface Interface {
   /** onReady runs after native acquisition and listener registration, when the stream is consumed. */
@@ -68,7 +68,7 @@ export interface Options {
   readonly enabled?: boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Watcher") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Watcher") {}
 
 interface TestInterface extends Interface {
   /** Delivers one update to every active watch whose target covers `update.path`. */
@@ -77,7 +77,7 @@ interface TestInterface extends Interface {
   readonly subscriptions: () => Effect.Effect<readonly WatchInput[]>
 }
 
-export class Test extends Context.Service<Test, TestInterface>()("@opencode/Watcher/Test") {}
+export class Test extends Context.Service<Test, TestInterface>()("@eisencode/Watcher/Test") {}
 
 export const layer = (options?: Options) =>
   Layer.effect(

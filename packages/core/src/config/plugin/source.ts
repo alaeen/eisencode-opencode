@@ -31,7 +31,7 @@ export interface Interface {
   readonly changes: () => Stream.Stream<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ConfigPluginSource") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/ConfigPluginSource") {}
 
 export const layer = Layer.effect(
   Service,

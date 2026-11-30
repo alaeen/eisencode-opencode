@@ -43,7 +43,7 @@ export interface Interface {
   readonly unwatch: (input: Input) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/FileWatch") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/FileWatch") {}
 
 export const Options = Schema.Struct({
   enabled: Schema.optional(Schema.Boolean),

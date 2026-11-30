@@ -26,12 +26,12 @@ function setup(
 describe("readLocalImage", () => {
   test.each([
     ["images/screen #1 + 50% ?.PNG", "/workspace/project", "images/screen%20%231%20%2B%2050%25%20%3F.PNG"],
-    ["C:/tmp/opencode/screen #1.png", "C:/tmp/opencode/", "screen%20%231.png"],
+    ["C:/tmp/eisencode/screen #1.png", "C:/tmp/eisencode/", "screen%20%231.png"],
     ["d:/screen.png", "d:/", "screen.png"],
     ["D:/charts/screen.png", "D:/charts/", "screen.png"],
     ["Z:/charts/screen.png", "Z:/charts/", "screen.png"],
     ["C:\\Users\\me\\screen #1.png", "C:/Users/me/", "screen%20%231.png"],
-    ["/tmp/opencode/screen #1.png", "/tmp/opencode/", "screen%20%231.png"],
+    ["/tmp/eisencode/screen #1.png", "/tmp/eisencode/", "screen%20%231.png"],
     ["/screen.png", "/", "screen.png"],
   ])("reads %s with the correct location and authentication", async (path, directory, encoded) => {
     const { api, requests } = setup()
@@ -46,7 +46,7 @@ describe("readLocalImage", () => {
     expect(requests[0].url.pathname).toBe(`/api/fs/read/${encoded}`)
     expect([...requests[0].url.searchParams]).toEqual([["location[directory]", directory]])
     expect(requests[0].init?.method).toBe("GET")
-    expect(new Headers(requests[0].init?.headers).get("authorization")).toBe(`Basic ${btoa("opencode:secret")}`)
+    expect(new Headers(requests[0].init?.headers).get("authorization")).toBe(`Basic ${btoa("eisencode:secret")}`)
     expect(new Headers(requests[0].init?.headers).has("x-eisencode-capabilities")).toBe(false)
     expect(requests[0].init?.signal).toBe(signal)
   })
@@ -181,7 +181,7 @@ describe("readLocalImage", () => {
       expect(cache.peek(`media:${hashA}`, "image/png")).toBe(first)
       expect(requests).toHaveLength(1)
       expect(requests[0].url.pathname).toBe(`/api/experimental/media/${hashA}`)
-      expect(new Headers(requests[0].init?.headers).get("authorization")).toBe(`Basic ${btoa("opencode:secret")}`)
+      expect(new Headers(requests[0].init?.headers).get("authorization")).toBe(`Basic ${btoa("eisencode:secret")}`)
 
       const urlB = await cache.load(`media:${hashB}`, "image/png")
       expect(urlB).toStartWith("blob:")

@@ -15,10 +15,10 @@ test("groups the CLI choices like /connect while keeping stable login IDs", () =
       integration({ id: "openai", name: "OpenAI" }),
       integration({ id: "linear", name: "Linear", metadata: { source: "mcp" } }),
       integration({ id: "github", name: "GitHub", metadata: { source: "mcp" } }),
-      integration({ id: "eisencode", name: "OpenCode Console" }),
+      integration({ id: "eisencode", name: "Eisencode Console" }),
       integration({
-        id: "opencode-go",
-        name: "OpenCode Go",
+        id: "eisencode-go",
+        name: "Eisencode Go",
         connections: [{ type: "credential", id: "go", label: "Go", method: "key" }],
       }),
       integration({ id: "unused", name: "Unused", methods: [{ type: "env", names: ["UNUSED_KEY"] }] }),
@@ -26,18 +26,18 @@ test("groups the CLI choices like /connect while keeping stable login IDs", () =
   ).toEqual([
     { value: "github", label: "GitHub", category: "MCP", connected: false },
     { value: "linear", label: "Linear", category: "MCP", connected: false },
-    { value: "opencode-go", label: "OpenCode Go", category: "Popular", connected: true },
-    { value: "eisencode", label: "OpenCode Console", category: "Popular", connected: false },
+    { value: "eisencode-go", label: "Eisencode Go", category: "Popular", connected: true },
+    { value: "eisencode", label: "Eisencode Console", category: "Popular", connected: false },
     { value: "openai", label: "OpenAI", category: "Popular", connected: false },
     { value: "mistral", label: "Mistral", category: "Services", connected: false },
   ])
 })
 
-test("hides OpenCode Go until a Go key is saved", () => {
+test("hides Eisencode Go until a Go key is saved", () => {
   expect(
     loginChoices([
-      integration({ id: "eisencode", name: "OpenCode Console" }),
-      integration({ id: "opencode-go", name: "OpenCode Go", connections: [{ type: "env", name: "EISENCODE_API_KEY" }] }),
+      integration({ id: "eisencode", name: "Eisencode Console" }),
+      integration({ id: "eisencode-go", name: "Eisencode Go", connections: [{ type: "env", name: "EISENCODE_API_KEY" }] }),
     ]).map((choice) => choice.value),
   ).toEqual(["eisencode"])
 })

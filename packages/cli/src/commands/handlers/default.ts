@@ -13,7 +13,7 @@ import { Npm } from "@eisencode/util/npm"
 import { EISENCODE_ARTIFACT, EISENCODE_CHANNEL, EISENCODE_HIGHLIGHTS, EISENCODE_VERSION } from "../../version"
 import { Env } from "../../env"
 import { Service } from "@eisencode/client/effect/service"
-import { OpenCode } from "@eisencode/client/promise"
+import { Eisencode } from "@eisencode/client/promise"
 import { findSession } from "../../session-target"
 import { errorMessage } from "../../util/error"
 
@@ -27,7 +27,7 @@ export default Runtime.handler(Commands, (input) =>
         Effect.map((info) => info.type === "Directory"),
         Effect.orElseSucceed(() => false),
       )
-      // `opencode login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
+      // `eisencode login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
       if (!isDirectory)
         return yield* new CliError.ShowHelp({
           commandPath: [Commands.name],
@@ -61,7 +61,7 @@ export default Runtime.handler(Commands, (input) =>
       },
     }).pipe(
       Effect.tapError(() =>
-        Effect.promise(() => preflight.fail("OpenCode update could not start the new background service")),
+        Effect.promise(() => preflight.fail("Eisencode update could not start the new background service")),
       ),
     )
     const session = Option.getOrUndefined(input.session)
@@ -70,7 +70,7 @@ export default Runtime.handler(Commands, (input) =>
       session !== undefined &&
       (yield* Effect.tryPromise({
         try: () =>
-          findSession(OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }), session),
+          findSession(Eisencode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }), session),
         catch: (cause) => new Error(errorMessage(cause)),
       })) !== undefined
     const updater = yield* Updater.Service

@@ -582,7 +582,7 @@ it.effect("validates permission, push capability and arguments before creating a
       sessionID,
       permissions: [
         {
-          action: "opencode_watch_mcp_event",
+          action: "eisencode_watch_mcp_event",
           resource: "ci",
           effect: "deny",
         },
@@ -661,7 +661,7 @@ for (const stop of ["terminated", "permission revoked", "expired"]) {
             sessionID,
             permissions: [
               {
-                action: "opencode_watch_mcp_event",
+                action: "eisencode_watch_mcp_event",
                 resource: "ci",
                 effect: "deny",
               },

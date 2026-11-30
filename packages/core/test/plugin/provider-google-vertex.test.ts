@@ -27,14 +27,14 @@ describe("GoogleVertexPlugin", () => {
     Effect.gen(function* () {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) =>
-        catalog.update(Provider.ID.opencode, (provider) => {
+        catalog.update(Provider.ID.eisencode, (provider) => {
           provider.package = "@eisencode/ai/providers/openai-compatible"
           provider.settings = { ...provider.settings, baseURL: "https://eisencode.waivy.dev/zen/v1" }
         }),
       )
       yield* addPlugin()
 
-      const provider = required(yield* catalog.get(Provider.ID.opencode))
+      const provider = required(yield* catalog.get(Provider.ID.eisencode))
       expect(provider.settings).toEqual({ baseURL: "https://eisencode.waivy.dev/zen/v1" })
     }),
   )

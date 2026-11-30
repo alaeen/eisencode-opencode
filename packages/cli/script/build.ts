@@ -12,7 +12,7 @@ import pkg from "../package.json"
 import { discoverPluginRuntimeSpecifiers, pluginRuntimeLoaderCode } from "@eisencode/plugin/runtime-modules"
 import { buildAppArchive } from "./app-assets"
 import { verifyArtifact, verifySimulationGraph } from "./verify-artifact"
-import { resolveOpencodePty } from "./opencode-pty"
+import { resolveEisencodePty } from "./eisencode-pty"
 import { NativeArch } from "../../../script/native-arch"
 import { bundledModelsSnapshot, modelsSnapshotPlugin } from "../../core/script/models-snapshot"
 
@@ -109,7 +109,7 @@ const pluginRuntimePlugin: BunPlugin = {
     }))
     build.onLoad({ filter: /[/\\]internal[/\\]httpApi(?:Scalar|Swagger)\.js$/ }, () => ({
       contents:
-        'export const css = ""; export const javascript = \'document.body.textContent = "Scalar/Swagger UI assets are not bundled in OpenCode"\'',
+        'export const css = ""; export const javascript = \'document.body.textContent = "Scalar/Swagger UI assets are not bundled in Eisencode"\'',
       loader: "js",
     }))
   },
@@ -128,19 +128,19 @@ const wsReexportPlugin: BunPlugin = {
 }
 
 for (const item of targets) {
-  const opencodePty = await resolveOpencodePty({
+  const eisencodePty = await resolveEisencodePty({
     platform: item.os,
     arch: item.arch,
     ...(item.os === "linux" ? { libc: item.abi ?? "glibc" } : {}),
   })
-  const opencodePtyPlugin: BunPlugin = {
+  const eisencodePtyPlugin: BunPlugin = {
     name: "eisencode-pty-binary",
     setup(build) {
       build.onLoad({ filter: /persistent-pty[/\\]pty-binding\.ts$/ }, () => ({
         loader: "js",
-        contents: opencodePty
-          ? `import file from ${JSON.stringify(opencodePty.source)} with { type: "file" }
-export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sha256: ${JSON.stringify(opencodePty.sha256)} }`
+        contents: eisencodePty
+          ? `import file from ${JSON.stringify(eisencodePty.source)} with { type: "file" }
+export default { path: file, version: ${JSON.stringify(eisencodePty.version)}, sha256: ${JSON.stringify(eisencodePty.sha256)} }`
           : "export default undefined",
       }))
     },
@@ -192,7 +192,7 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
       solidPlugin,
       parcelWatcherPlugin,
       irohBindingPlugin,
-      opencodePtyPlugin,
+      eisencodePtyPlugin,
       pluginRuntimePlugin,
       wsReexportPlugin,
       simulationGraphPlugin,
@@ -214,7 +214,7 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
       outfile: path.join(outdir, name, "bin", binary),
       execArgv: [
         "--smol",
-        `--user-agent=opencode/${Script.channel}/${Script.version}/cli`,
+        `--user-agent=eisencode/${Script.channel}/${Script.version}/cli`,
         "--use-system-ca",
         "--no-warnings",
         "--",
@@ -223,7 +223,7 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
     },
     define: {
       EISENCODE_VERSION: `'${Script.version}'`,
-      EISENCODE_CLI_NAME: "'opencode'",
+      EISENCODE_CLI_NAME: "'eisencode'",
       EISENCODE_CHANNEL: `'${Script.channel}'`,
       EISENCODE_ARTIFACT: `'cli'`,
       ...(highlights ? { EISENCODE_RELEASE_HIGHLIGHTS: JSON.stringify(highlights) } : {}),
@@ -248,7 +248,7 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
         name: `@eisencode/${name}`,
         version: Script.version,
         license: "MIT",
-        repository: { type: "git", url: "git+https://github.com/anomalyco/opencode.git" },
+        repository: { type: "git", url: "git+https://github.com/eisen0xx/eisencode-eisencode.git" },
         os: [item.os],
         cpu: [item.arch],
       },

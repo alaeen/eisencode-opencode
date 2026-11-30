@@ -37,7 +37,7 @@ const serve = (dir: string) =>
   ServerFetch.make(
     {
       app: { version: "test" },
-      database: { path: path.join(dir, "opencode.db") },
+      database: { path: path.join(dir, "eisencode.db") },
       config: {
         directory: dir,
         project: false,
@@ -59,7 +59,7 @@ const unknown = `video_${"0".repeat(12)}${"A".repeat(14)}`
 
 it.live("generates a video in the background and serves its blob with Range and ETag support", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-video-route-")).path
+    const dir = (yield* tmpdirScoped("eisencode-video-route-")).path
     const handler = yield* serve(dir)
     const call = (url: string, init?: RequestInit) => Effect.promise(() => handler(new Request(url, init)))
 

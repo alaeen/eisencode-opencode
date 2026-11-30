@@ -240,7 +240,7 @@ const unsupportedCompaction = (model: LanguageModel, mechanism: string | undefin
   })
 }
 
-export class LLMClientService extends Context.Service<LLMClientService, Interface>()("@opencode/LLMClient") {}
+export class LLMClientService extends Context.Service<LLMClientService, Interface>()("@eisencode/LLMClient") {}
 export const Service = LLMClientService
 export type Service = LLMClientService
 

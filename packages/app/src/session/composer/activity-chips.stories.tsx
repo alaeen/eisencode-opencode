@@ -77,7 +77,7 @@ function Preview(props: PreviewArgs) {
   return (
     <SessionPreview
       title="Run background work"
-      description="opencode · activity chips"
+      description="eisencode · activity chips"
       document={value()}
       timelineDetail={timelineDetail}
       activity={activity()}
@@ -218,7 +218,7 @@ function LiveActivity(props: PreviewArgs) {
   return (
     <SessionPreview
       title="Audit the activity chips"
-      description="opencode · activity chips"
+      description="eisencode · activity chips"
       document={value()}
       timelineDetail={timelineDetail}
       activity={{
@@ -245,7 +245,7 @@ function LiveActivity(props: PreviewArgs) {
 }
 
 export default {
-  title: "OpenCode/Session/Activity chips",
+  title: "Eisencode/Session/Activity chips",
   id: "session-activity-chips",
   render: (args: PreviewArgs) => <Preview {...args} />,
   args: { stage: 0, subagents: 0, shells: 0 },

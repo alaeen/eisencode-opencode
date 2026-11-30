@@ -7,9 +7,9 @@ import { Flag } from "@eisencode/core/flag"
 import { Integration } from "@eisencode/core/integration"
 import { Plugin } from "@eisencode/core/plugin"
 import { PluginHost } from "@eisencode/core/plugin/host"
-import { OpencodePlugin } from "@eisencode/core/plugin/provider/opencode"
-import { OpencodeArtifacts } from "@eisencode/core/plugin/provider/opencode-artifacts"
-import { OpencodeWatches } from "@eisencode/core/plugin/provider/opencode-watches"
+import { EisencodePlugin } from "@eisencode/core/plugin/provider/eisencode"
+import { EisencodeArtifacts } from "@eisencode/core/plugin/provider/eisencode-artifacts"
+import { EisencodeWatches } from "@eisencode/core/plugin/provider/eisencode-watches"
 import { eventually } from "../lib/eventually"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
@@ -39,8 +39,8 @@ function fakeConsole() {
           {},
           {
             headers: {
-              ...(state.artifacts ? { [OpencodeArtifacts.header]: "1" } : {}),
-              ...(state.watches ? { [OpencodeWatches.header]: "1" } : {}),
+              ...(state.artifacts ? { [EisencodeArtifacts.header]: "1" } : {}),
+              ...(state.watches ? { [EisencodeWatches.header]: "1" } : {}),
             },
           },
         )
@@ -97,7 +97,7 @@ const start = Effect.fnUntraced(function* (console: ReturnType<typeof fakeConsol
     value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: console.server.url.origin } }),
   })
   const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-  yield* OpencodePlugin.effect(host)
+  yield* EisencodePlugin.effect(host)
   return host
 })
 
@@ -108,7 +108,7 @@ const defaultProvider = Effect.gen(function* () {
 
 const files = { "index.html": "<h1>Hi</h1>", "app.js": "console.log(1)" }
 
-describe("OpencodePlugin artifacts", () => {
+describe("EisencodePlugin artifacts", () => {
   it.effect("adds no Console provider while the Console config doesn't advertise artifacts", () =>
     withConsole((console) =>
       Effect.gen(function* () {
@@ -127,7 +127,7 @@ describe("OpencodePlugin artifacts", () => {
         expect(yield* artifacts.providers()).toContainEqual(
           Artifact.Provider.make({
             id: Artifact.ProviderID.make("console"),
-            name: "OpenCode Console",
+            name: "Eisencode Console",
             capabilities: ["static"],
             default: true,
           }),
@@ -202,7 +202,7 @@ describe("OpencodePlugin artifacts", () => {
         const created = yield* artifacts.create({ title: "Report", files })
         console.state.gone = true
         const error = yield* Effect.flip(artifacts.get(created.id))
-        expect(String(error)).toContain(`OpenCode Console has no artifact named ${console.state.published[0]?.slug}`)
+        expect(String(error)).toContain(`Eisencode Console has no artifact named ${console.state.published[0]?.slug}`)
       }),
     ),
   )

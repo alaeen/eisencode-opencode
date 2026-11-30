@@ -10,7 +10,7 @@ import { AbsolutePath } from "@eisencode/schema/schema"
 
 it.live("returns ordered config entries for the requested directory", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-config-endpoint-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("eisencode-config-endpoint-")))
     const global = path.join(tmp.path, "global")
     const project = path.join(tmp.path, "project")
     const config = path.join(project, "eisencode.json")
@@ -61,7 +61,7 @@ it.live("returns ordered config entries for the requested directory", () =>
 
 it.live("updates the global shell without replacing unrelated JSONC", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-config-shells-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("eisencode-config-shells-")))
     const global = path.join(tmp.path, "global")
     const config = path.join(global, "eisencode.jsonc")
     yield* Effect.promise(() => fs.mkdir(global, { recursive: true }))

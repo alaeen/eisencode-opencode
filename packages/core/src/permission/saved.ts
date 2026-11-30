@@ -49,7 +49,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PermissionSaved") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/PermissionSaved") {}
 
 const layer = Layer.effect(
   Service,

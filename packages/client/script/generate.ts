@@ -141,8 +141,8 @@ await Effect.runPromise(
           typeReferences: effectTypeReferences,
           outputTypes: {
             "event.subscribe": {
-              name: "OpenCodeEvent",
-              import: 'import type { OpenCodeEvent } from "@eisencode/protocol/groups/event"',
+              name: "EisencodeEvent",
+              import: 'import type { EisencodeEvent } from "@eisencode/protocol/groups/event"',
             },
           },
         }),

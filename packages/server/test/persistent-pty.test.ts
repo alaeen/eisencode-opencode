@@ -8,7 +8,7 @@ import { PersistentPty } from "@eisencode/schema/persistent-pty"
 import { Session } from "@eisencode/schema/session"
 import { Effect, Exit, Schema, Scope } from "effect"
 import { HttpServer } from "effect/http"
-import { OpenCode } from "../../client/src/promise/index"
+import { Eisencode } from "../../client/src/promise/index"
 import { fakeDaemon } from "../../core/test/fixture/persistent-pty-daemon"
 import { it } from "../../core/test/lib/effect"
 import { ServerProcess } from "../src/process"
@@ -32,14 +32,14 @@ smoke(
         fs: { filewatcher: false },
       })
       const base = HttpServer.formatAddress(server.address)
-      const client = OpenCode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("opencode:secret")}` } })
+      const client = Eisencode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("eisencode:secret")}` } })
       const sessionID = "ses_terminal_read"
       expect(yield* Effect.promise(() => client.experimental.persistentPty.read({ sessionID }))).toBeNull()
       expect(existsSync(fixture.directory)).toBeFalse()
       yield* Effect.promise(async () => {
         for (const lines of ["0", "-1", "1.5", "65536", "nope"]) {
           const response = await fetch(`${base}/api/experimental/session/${sessionID}/terminal/read?lines=${lines}`, {
-            headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+            headers: { authorization: `Basic ${btoa("eisencode:secret")}` },
           })
           expect(response.status).toBe(400)
           await response.arrayBuffer()
@@ -148,7 +148,7 @@ smoke(
         fs: { filewatcher: false },
       })
       const base = HttpServer.formatAddress(server.address)
-      const client = OpenCode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("opencode:secret")}` } })
+      const client = Eisencode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("eisencode:secret")}` } })
       const sessionID = Session.ID.make("ses_persistent_pty_rename")
       const terminal = yield* Effect.promise(() =>
         client.experimental.persistentPty.create({
@@ -196,7 +196,7 @@ smoke(
       const missing = yield* Effect.promise(async () => {
         const response = await fetch(new URL("/api/experimental/persistent-pty/pty_persistent_1", base), {
           method: "PUT",
-          headers: { authorization: `Basic ${btoa("opencode:secret")}`, "content-type": "application/json" },
+          headers: { authorization: `Basic ${btoa("eisencode:secret")}`, "content-type": "application/json" },
           body: JSON.stringify({ title: "nope" }),
         })
         await response.arrayBuffer()
@@ -238,7 +238,7 @@ it.live("renames without a feature check and hides unknown terminals", () =>
 
     const missing = yield* Effect.promise(async () => {
       const response = await fetch(new URL("/api/experimental/persistent-pty/pty_persistent_99", base), {
-        headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+        headers: { authorization: `Basic ${btoa("eisencode:secret")}` },
       })
       await response.arrayBuffer()
       return response.status
@@ -247,7 +247,7 @@ it.live("renames without a feature check and hides unknown terminals", () =>
   }),
 )
 
-async function waitForTitle(client: ReturnType<typeof OpenCode.make>, ptyID: string, title: string) {
+async function waitForTitle(client: ReturnType<typeof Eisencode.make>, ptyID: string, title: string) {
   for (let attempt = 0; attempt < 100; attempt++) {
     if ((await client.experimental.persistentPty.get({ ptyID })).title === title) return
     await Bun.sleep(20)
@@ -255,7 +255,7 @@ async function waitForTitle(client: ReturnType<typeof OpenCode.make>, ptyID: str
   throw new Error(`Terminal ${ptyID} did not report the title ${title}`)
 }
 
-async function waitForRead(client: ReturnType<typeof OpenCode.make>, sessionID: string, ptyID: string) {
+async function waitForRead(client: ReturnType<typeof Eisencode.make>, sessionID: string, ptyID: string) {
   for (let attempt = 0; attempt < 100; attempt++) {
     const result = await client.experimental.persistentPty.read({ sessionID })
     if (result?.ptyID === ptyID) return result
@@ -286,7 +286,7 @@ smoke(
         const response = yield* Effect.promise(async () => {
           const response = await fetch(new URL(createPath, base), {
             method: "POST",
-            headers: { authorization: `Basic ${btoa("opencode:secret")}`, "content-type": "application/json" },
+            headers: { authorization: `Basic ${btoa("eisencode:secret")}`, "content-type": "application/json" },
             body: JSON.stringify({ command: "/bin/sh", args: [], cwd, title: "invalid", env: {} }),
           })
           return { status: response.status, body: await response.json() }
@@ -622,11 +622,11 @@ function testDirectory() {
   return Effect.acquireRelease(
     Effect.promise(async () => {
       const environment = { binary: process.env.EISENCODE_PTY_BIN, shell: process.env.SHELL }
-      const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-pty-server-test-"))
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), "eisencode-pty-server-test-"))
       process.env.EISENCODE_PTY_BIN = binary
       process.env.SHELL = "/bin/sh"
       return {
-        database: path.join(root, "opencode.db"),
+        database: path.join(root, "eisencode.db"),
         directory: path.join(root, "runtime"),
         environment,
         root,
@@ -662,7 +662,7 @@ function request(base: string, method: string, pathname: string, body?: unknown,
       const response = await fetch(new URL(pathname, base), {
         method,
         headers: {
-          authorization: `Basic ${btoa("opencode:secret")}`,
+          authorization: `Basic ${btoa("eisencode:secret")}`,
           ...headers,
           ...(body === undefined ? {} : { "content-type": "application/json" }),
         },
@@ -680,7 +680,7 @@ function request(base: string, method: string, pathname: string, body?: unknown,
 
 async function openEventStream(base: string) {
   const response = await fetch(new URL("/api/event", base), {
-    headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+    headers: { authorization: `Basic ${btoa("eisencode:secret")}` },
   })
   if (!response.ok || !response.body) throw new Error(`Persistent PTY event stream failed (${response.status})`)
   const reader = response.body.getReader()
@@ -792,7 +792,7 @@ async function verifySharedControl(base: string, ptyID: string) {
     second.socket.send(inputFrame(70, 20, "from-second\n"))
     await waitForSocketOutput([first, second], "from-second")
 
-    // opencode-pty reads the foreground process from /proc on Linux and reports none elsewhere
+    // eisencode-pty reads the foreground process from /proc on Linux and reports none elsewhere
     // (foreground_process in packages/process-daemon/src/service.rs).
     if (process.platform === "linux") await waitForForegroundProcess([first, second], "cat")
     if (process.platform !== "linux") {

@@ -75,7 +75,7 @@ class Run extends Context.Service<
     readonly executeTool: (name: string, tool: Info, input: unknown) => Effect.Effect<unknown, unknown>
     readonly hooks: CodeMode.Hooks
   }
->()("@opencode/CodeModeTool/Run") {}
+>()("@eisencode/CodeModeTool/Run") {}
 
 /** The session's Location and file services, which a run with the experimental `path` and `Bun` globals acts through. */
 export type Services = Location.Service | CodeModeBun.Services
@@ -86,7 +86,7 @@ export const services = Effect.map(
   Context.pick(Location.Service, FileAccess.Service, FileMutation.Service, FileWrite.Service),
 )
 
-/** What `eisencode://` fetch acts through: this process's OpenCode API and the session's Location. */
+/** What `eisencode://` fetch acts through: this process's Eisencode API and the session's Location. */
 export type Api = CodeModeApi.Service | Location.Service
 
 export type Inventory = {
@@ -504,7 +504,7 @@ function flattenTools(node: ToolNode, path: ReadonlyArray<string>, tools: Tools)
   for (const [name, child] of node.children) flattenTools(child, [...path, name], tools)
 }
 
-/** An inventory tool and its registry ID, by registry ID or by the path a program calls it at (`opencode.session.search`). */
+/** An inventory tool and its registry ID, by registry ID or by the path a program calls it at (`eisencode.session.search`). */
 export const find = (inventory: Inventory, name: string) => {
   const registration = inventory.tools.get(name)
   if (registration) return { id: name, registration }

@@ -121,7 +121,7 @@ serviceTest(
         process.platform !== "win32" && Bun.which("lsof") ? `PID ${process.pid} (` : "another process"
       }`,
     )
-    expect(conflict).toContain("opencode service set port <port>")
+    expect(conflict).toContain("eisencode service set port <port>")
     expect(await servers(home)).toEqual([])
     expect(await Bun.file(home.registration).exists()).toBe(false)
 
@@ -177,14 +177,14 @@ type Snapshot = Awaited<ReturnType<typeof snapshot>>
 
 async function serviceHome(options: { readonly failBoot?: boolean } = {}) {
   // Bun resolves symlinks in the entry path, so process command lines carry the real directory.
-  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-lifecycle-")))
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "eisencode-service-lifecycle-")))
   const port = await availablePort()
   await fs.mkdir(path.join(root, "config"), { recursive: true })
   await fs.writeFile(path.join(root, "config", "service-local.json"), JSON.stringify({ port }))
   // A directory where the database file belongs makes boot fail after the server registers.
   if (options.failBoot) await fs.mkdir(path.join(root, "database"))
   // Servers spawned through this home's entry carry its path, so `servers()` sees only this home.
-  const homeEntry = path.join(root, "opencode.ts")
+  const homeEntry = path.join(root, "eisencode.ts")
   await fs.writeFile(homeEntry, `import ${JSON.stringify(entry)}\n`)
   const overrides = options.failBoot ? { EISENCODE_DB: path.join(root, "database") } : {}
   const home = {
@@ -213,7 +213,7 @@ async function cli(home: Home, ...args: string[]) {
     new Response(child.stdout).text(),
     new Response(child.stderr).text(),
   ])
-  if (code !== 0) throw new Error(`opencode ${args.join(" ")} exited ${code}: ${stderr.trim()}`)
+  if (code !== 0) throw new Error(`eisencode ${args.join(" ")} exited ${code}: ${stderr.trim()}`)
   return stdout.trim()
 }
 

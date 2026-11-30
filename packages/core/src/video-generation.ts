@@ -56,7 +56,7 @@ export interface Interface {
   readonly cancel: (id: VideoID) => Effect.Effect<void, NotFoundError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/VideoGeneration") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/VideoGeneration") {}
 
 // `remote` is the provider's ID for the job; it never leaves this service.
 const fields = { model: Model.Ref, location: Location.Ref, created: Schema.Finite }

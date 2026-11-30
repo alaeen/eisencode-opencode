@@ -1,10 +1,10 @@
 // TODO: Keep additional network capabilities inside Schema and Protocol as the client grows; /effect must never import
 // Core or Server. Preserve these datatype exports so internal model reorganizations do not require caller migrations.
 import type { Effect } from "effect"
-import type { OpenCode } from "./client.js"
+import type { Eisencode } from "./client.js"
 
 export * from "./generated/index"
-export { OpenCode } from "./client.js"
+export { Eisencode } from "./client.js"
 export type {
   AgentApi,
   AppApi,
@@ -50,5 +50,5 @@ export { SessionMessage } from "@eisencode/schema/session-message"
 export { Skill } from "@eisencode/schema/skill"
 export { Prompt } from "@eisencode/schema/prompt"
 export { PromptInput } from "@eisencode/schema/prompt-input"
-export type { OpenCodeEvent } from "@eisencode/protocol/groups/event"
-export type OpenCodeClient = Effect.Success<ReturnType<typeof OpenCode.make>>
+export type { EisencodeEvent } from "@eisencode/protocol/groups/event"
+export type EisencodeClient = Effect.Success<ReturnType<typeof Eisencode.make>>

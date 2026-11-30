@@ -19,7 +19,7 @@ import { timelinePresets, type TimelinePlacement } from "./detail"
 import { SessionTimeline } from "./session-timeline"
 
 export default {
-  title: "OpenCode/Work/Research and agents",
+  title: "Eisencode/Work/Research and agents",
   id: "current-session-research-agents",
   component: SessionTimeline,
   parameters: {

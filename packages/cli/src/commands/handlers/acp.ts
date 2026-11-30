@@ -1,5 +1,5 @@
 import { MessageTooLargeError, ndJsonStream } from "@agentclientprotocol/sdk"
-import { OpenCode } from "@eisencode/client/effect"
+import { Eisencode } from "@eisencode/client/effect"
 import { Service } from "@eisencode/client/effect/service"
 import { CrossSpawnSpawner } from "@eisencode/util/cross-spawn-spawner"
 import { Effect, Option } from "effect"
@@ -23,7 +23,7 @@ export default Runtime.handler(
     }
     process.env.EISENCODE_CLIENT = "acp"
     const endpoint = yield* Standalone.start()
-    const client = yield* OpenCode.make({ baseUrl: endpoint.url }).pipe(
+    const client = yield* Eisencode.make({ baseUrl: endpoint.url }).pipe(
       Effect.provideServiceEffect(
         HttpClient.HttpClient,
         HttpClient.HttpClient.pipe(
@@ -52,7 +52,7 @@ export default Runtime.handler(
     )
     // Exit directly: closing the scope would wait on the server's graceful shutdown, and its lease pipe ends it anyway.
     yield* Effect.sync(() => {
-      if (failure) process.stderr.write(`opencode acp: ${failure}\n`)
+      if (failure) process.stderr.write(`eisencode acp: ${failure}\n`)
       process.exit(failure ? 1 : 0)
     })
   }),

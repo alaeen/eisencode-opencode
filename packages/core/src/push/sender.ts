@@ -30,7 +30,7 @@ export interface Interface {
   readonly clearSession: (sessionID: string) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PushSender") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/PushSender") {}
 
 const maxMessageBytes = 2600
 const attempts = 3

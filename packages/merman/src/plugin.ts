@@ -1,6 +1,6 @@
 import { Plugin } from "@eisencode/plugin/tui"
 import { createMermaidCodeBlockRenderer } from "./markdown.js"
-import { resolveOpenCodeDiagramPalette } from "./palette.js"
+import { resolveEisencodeDiagramPalette } from "./palette.js"
 
 export default Plugin.define({
   id: "eisencode.merman",
@@ -8,7 +8,7 @@ export default Plugin.define({
     context.markdown.registerCodeBlockRenderer(
       "mermaid",
       createMermaidCodeBlockRenderer(context.renderer, () => ({
-        colors: resolveOpenCodeDiagramPalette(context.theme, context.themeMode),
+        colors: resolveEisencodeDiagramPalette(context.theme, context.themeMode),
       })),
     )
   },

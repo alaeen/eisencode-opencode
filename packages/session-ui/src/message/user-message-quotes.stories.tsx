@@ -31,7 +31,7 @@ type Case = {
 }
 
 export default {
-  title: "OpenCode/Conversation/Prompt quotes",
+  title: "Eisencode/Conversation/Prompt quotes",
   id: "current-prompt-quotes",
   parameters: { layout: "fullscreen" },
   args: { width: 480, scheme: "lab", direction: "ltr", fold: false, touch: false },
@@ -163,7 +163,7 @@ const cases = {
     description: "A URL or hash with no spaces must wrap instead of widening the bubble.",
     comments: [
       quote(
-        "https://github.com/anomalyco/opencode/actions/runs/19283746501/job/55128374650#step:7:1342-the-flaky-upload-test",
+        "https://github.com/eisen0xx/eisencode-eisencode/actions/runs/19283746501/job/55128374650#step:7:1342-the-flaky-upload-test",
         "is this the same failure as yesterday?",
       ),
     ],

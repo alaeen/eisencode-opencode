@@ -33,7 +33,7 @@ export interface Interface {
   readonly seed: () => Effect.Effect<Uint8Array, InvalidKey>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Identity") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Identity") {}
 
 const invalid = (file: string, reason: string) => new InvalidKey({ file, reason })
 

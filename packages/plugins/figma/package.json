@@ -2,12 +2,12 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@eisencode/plugin-figma",
   "version": "2.4.1",
-  "description": "Figma MCP integration and official Figma skills for OpenCode",
+  "description": "Figma MCP integration and official Figma skills for Eisencode",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/eisen0xx/eisencode-eisencode.git",
     "directory": "packages/plugins/figma"
   },
   "publishConfig": {

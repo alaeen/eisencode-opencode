@@ -369,7 +369,7 @@ test("session lifecycle updates the terminal title and prints the epilogue after
     await task
 
     expect(stdout).toContain("Renamed session")
-    expect(stdout).toContain("opencode -s dummy")
+    expect(stdout).toContain("eisencode -s dummy")
     expect(promptRequests).toBe(0)
   } finally {
     process.stdout.write = originalWrite
@@ -1364,7 +1364,7 @@ test("new session inherits the active session model", async () => {
 
 test("keeps the prompt display stable while a new location catalog loads", async () => {
   const source = process.cwd()
-  const target = path.join(path.parse(source).root, "opencode-target")
+  const target = path.join(path.parse(source).root, "eisencode-target")
   const locationCatalog = Promise.withResolvers<void>()
   const catalog = Promise.withResolvers<void>()
   const providerCatalog = Promise.withResolvers<void>()
@@ -1471,7 +1471,7 @@ test("keeps the prompt display stable while a new location catalog loads", async
 
 test("configured app binding opens settings", async () => {
   await using setup = await createAppFixture({
-    config: { animations: false, keybinds: { "opencode.settings": "f6" } },
+    config: { animations: false, keybinds: { "eisencode.settings": "f6" } },
   })
   await setup.ready
   await setup.waitForFrame((frame) => frame.includes("commands"))
@@ -1822,7 +1822,7 @@ test("server plugin failures share one notice and use source names before an ID 
   expect(setup.captureCharFrame()).toContain("Open plugins")
 })
 
-test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to Connect Go, and restores focus", async () => {
+test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe to Connect Go, and restores focus", async () => {
   await using state = await tmpdir()
   const baseNow = 1_700_000_000_000
   let currentNow = baseNow
@@ -1851,7 +1851,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   }
   const goModel = {
     id: "glm-5-go",
-    providerID: "opencode-go",
+    providerID: "eisencode-go",
     name: "GLM-5 Go",
     status: "active",
     cost: [{ input: 1, output: 2, cache: { read: 0, write: 0 } }],
@@ -1890,8 +1890,8 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
         return json({
           location,
           data: [
-            { id: "eisencode", name: "OpenCode Zen" },
-            ...(authorized ? [{ id: "opencode-go", integrationID: "eisencode", name: "OpenCode Go" }] : []),
+            { id: "eisencode", name: "Eisencode Zen" },
+            ...(authorized ? [{ id: "eisencode-go", integrationID: "eisencode", name: "Eisencode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model")
@@ -1905,12 +1905,12 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
           data: [
             {
               id: "eisencode",
-              name: "OpenCode Console",
+              name: "Eisencode Console",
               methods: [
                 {
                   id: "device",
                   type: "oauth",
-                  label: "OpenCode Console account",
+                  label: "Eisencode Console account",
                   form: [
                     {
                       key: "server",
@@ -1928,14 +1928,14 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
                 : [],
             },
             {
-              id: "opencode-go",
-              name: "OpenCode Go",
+              id: "eisencode-go",
+              name: "Eisencode Go",
               methods: [{ type: "key", label: "Enter Go API key" }],
               connections: [],
             },
           ],
         })
-      if (url.pathname === "/api/integration/opencode/connect/oauth" && request.method === "POST") {
+      if (url.pathname === "/api/integration/eisencode/connect/oauth" && request.method === "POST") {
         oauthRequests.push(await request.json())
         return json({
           location,
@@ -1947,7 +1947,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
           },
         })
       }
-      if (url.pathname === "/api/integration/opencode/connect/oauth/attempt_go") {
+      if (url.pathname === "/api/integration/eisencode/connect/oauth/attempt_go") {
         if (request.method === "DELETE") return new Response(null, { status: 204 })
         await oauthGate
         authorized = true
@@ -2013,13 +2013,13 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   using openSpy = spyOn(Open, "openUrl").mockResolvedValue(undefined as never)
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   const upsell = setup.captureCharFrame()
-  expect(upsell).toContain("OpenCode Go gives you reliable access")
+  expect(upsell).toContain("Eisencode Go gives you reliable access")
   expect(upsell).toContain("▀▀▀▀ ▀▀▀▀")
-  expect(upsell).toContain("opencode.ai/go")
+  expect(upsell).toContain("eisencode.ai/go")
   expect(upsell).toContain("don't show again")
   expect(upsell).toContain("dismiss")
   expect(upsell).toContain("subscribe")
-  expect(upsell).not.toContain("Connect OpenCode Go")
+  expect(upsell).not.toContain("Connect Eisencode Go")
   expect(upsell).not.toContain("Session failed")
   // Dismiss closes the modal, leaves the muted notice, and restores focus to the composer.
   setup.mockInput.pressArrow("left")
@@ -2027,7 +2027,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   await setup.waitForFrame((frame) => !frame.includes("Free limit reached"))
   const frame = setup.captureCharFrame()
   expect(frame).toContain("You've used today's free messages. They reset at")
-  expect(frame).toContain("Upgrade to OpenCode Go → /connect · Switch model → /models")
+  expect(frame).toContain("Upgrade to Eisencode Go → /connect · Switch model → /models")
   expect(frame).not.toContain("Error:")
   expect(frame).not.toContain("Session failed")
   // The delivered prompt (not the queued one) shows once in the transcript and once more back in the composer.
@@ -2080,9 +2080,9 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
       frame.split("You've used today's free messages").length === 3 && frame.split("Queued follow-up").length === 3,
   )
   expect(setup.captureCharFrame()).not.toContain("Free limit reached")
-  expect(setup.captureCharFrame()).not.toContain("Connect OpenCode Go")
+  expect(setup.captureCharFrame()).not.toContain("Connect Eisencode Go")
 
-  // Exactly at 24h (86_400_000 ms) with an empty composer: reopens Free limit reached, and Subscribe starts OpenCode device OAuth directly, selects Go, and resends the saved prompt.
+  // Exactly at 24h (86_400_000 ms) with an empty composer: reopens Free limit reached, and Subscribe starts Eisencode device OAuth directly, selects Go, and resends the saved prompt.
   currentNow = baseNow + 86_400_000
   setup.mockInput.pressKey("c", { ctrl: true })
   await setup.waitForFrame((frame) => frame.split("Queued follow-up").length === 2)
@@ -2108,13 +2108,13 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
     { methodID: "device", answer: { server: "https://eisencode.waivy.dev/console" } },
   ])
   const connectFrame = setup.captureCharFrame()
-  expect(connectFrame).toContain("OpenCode Console account")
+  expect(connectFrame).toContain("Eisencode Console account")
   expect(connectFrame).not.toContain("Enter Go API key")
   expect(connectFrame).not.toContain("API key (service account)")
   releaseOAuth()
   await promptResent.promise
   await setup.waitForFrame((frame) => !frame.includes("GOGO-1234") && frame.includes("GLM-5 Go"))
-  expect(switchedModels).toEqual([{ model: { providerID: "opencode-go", id: "glm-5-go" } }])
+  expect(switchedModels).toEqual([{ model: { providerID: "eisencode-go", id: "glm-5-go" } }])
   expect(resentPrompts).toHaveLength(1)
   expect(resentPrompts[0]).toMatchObject({
     text: "Queued follow-up",
@@ -2151,7 +2151,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   }
   const goModel = {
     id: "glm-5-go",
-    providerID: "opencode-go",
+    providerID: "eisencode-go",
     name: "GLM-5 Go",
     status: "active",
     cost: [{ input: 1, output: 2, cache: { read: 0, write: 0 } }],
@@ -2196,8 +2196,8 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
         return json({
           location,
           data: [
-            { id: "eisencode", name: "OpenCode Zen" },
-            ...(goEntitled ? [{ id: "opencode-go", integrationID: "eisencode", name: "OpenCode Go" }] : []),
+            { id: "eisencode", name: "Eisencode Zen" },
+            ...(goEntitled ? [{ id: "eisencode-go", integrationID: "eisencode", name: "Eisencode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model") {
@@ -2213,9 +2213,9 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           data: [
             {
               id: "eisencode",
-              name: "OpenCode Console",
+              name: "Eisencode Console",
               methods: [
-                { id: "device", type: "oauth", label: "OpenCode Console account" },
+                { id: "device", type: "oauth", label: "Eisencode Console account" },
                 { type: "key", label: "API key (service account)" },
               ],
               connections: connected
@@ -2234,7 +2234,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           ],
         })
       }
-      if (url.pathname === "/api/integration/opencode/connect/oauth" && request.method === "POST") {
+      if (url.pathname === "/api/integration/eisencode/connect/oauth" && request.method === "POST") {
         oauthConnectCalls += 1
         return json({
           location,
@@ -2246,7 +2246,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           },
         })
       }
-      if (url.pathname === "/api/integration/opencode/connect/oauth/attempt_no_go") {
+      if (url.pathname === "/api/integration/eisencode/connect/oauth/attempt_no_go") {
         if (request.method === "DELETE") return new Response(null, { status: 204 })
         await oauthGate
         if (failModelSync) connected = true
@@ -2471,7 +2471,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   await promptResent.promise
   await setup.waitForFrame((frame) => !frame.includes("Free limit reached") && frame.includes("GLM-5 Go"))
   expect(oauthConnectCalls).toBe(oauthCallsBeforeAlreadyConnected)
-  expect(switchedModels).toEqual([{ model: { providerID: "opencode-go", id: "glm-5-go" } }])
+  expect(switchedModels).toEqual([{ model: { providerID: "eisencode-go", id: "glm-5-go" } }])
   expect(resentPrompts).toHaveLength(1)
   expect(resentPrompts[0]).toMatchObject({ text: "Refactor the parser" })
 
@@ -2510,7 +2510,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
       if (url.pathname === "/api/integration")
         return json({
           location: { directory, project: { id: "proj_test", directory, canonical: directory } },
-          data: [{ id: "opencode-go", name: "OpenCode Go", methods: [{ type: "key" }], connections: [] }],
+          data: [{ id: "eisencode-go", name: "Eisencode Go", methods: [{ type: "key" }], connections: [] }],
         })
       if (url.pathname === `/api/session/${session.id}/message`)
         return json({
@@ -2573,9 +2573,9 @@ test("free usage limit claims suppression atomically across two TUI instances an
         location: { directory, project: { id: "proj_test", directory, canonical: directory } },
         data: [
           {
-            id: "opencode-go",
-            name: "OpenCode Go",
-            methods: [{ id: "device", type: "oauth", label: "Sign in with your OpenCode account" }, { type: "key" }],
+            id: "eisencode-go",
+            name: "Eisencode Go",
+            methods: [{ id: "device", type: "oauth", label: "Sign in with your Eisencode account" }, { type: "key" }],
             connections: [],
           },
         ],
@@ -2663,7 +2663,7 @@ test("free usage limit claims suppression atomically across two TUI instances an
   expect(frame).toContain("Draft in progress")
   expect(frame.split("Refactor the parser").length).toBe(2)
   expect(frame).not.toContain("Free limit reached")
-  expect(frame).not.toContain("Connect OpenCode Go")
+  expect(frame).not.toContain("Connect Eisencode Go")
 })
 
 test("Go usage limit restores the prompt and explains the limit with its reset time instead of an error", async () => {
@@ -2679,7 +2679,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   }
   const error = {
     type: "provider.go-limit",
-    message: "OpenCode Go 5 hour usage limit reached.",
+    message: "Eisencode Go 5 hour usage limit reached.",
     status: 429,
     response: {
       body: JSON.stringify({
@@ -2705,7 +2705,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
               id: "msg_go_assistant",
               type: "assistant",
               agent: "build",
-              model: { id: "glm-5-go", providerID: "opencode-go" },
+              model: { id: "glm-5-go", providerID: "eisencode-go" },
               content: [],
               time: { created: 2 },
             },
@@ -2729,7 +2729,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   })
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("OpenCode Go 5 hour usage limit reached") &&
+      frame.includes("Eisencode Go 5 hour usage limit reached") &&
       frame.includes("Resets ") &&
       frame.split("Refactor the parser").length === 3,
   )

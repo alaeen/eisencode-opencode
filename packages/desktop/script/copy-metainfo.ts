@@ -26,7 +26,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <description>
     <p>
-      eisencode is the branded opencode agent with the eisen model series built in.
+      eisencode is the branded eisencode agent with the eisen model series built in.
     </p>
   </description>
 
@@ -35,7 +35,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <content_rating type="oars-1.1" />
 
   <url type="homepage">https://eisencode.waivy.dev</url>
-  <url type="vcs-browser">https://github.com/eisen0xx/eisencode-opencode</url>
+  <url type="vcs-browser">https://github.com/eisen0xx/eisencode-eisencode</url>
 
   <screenshots>
     <screenshot type="default">

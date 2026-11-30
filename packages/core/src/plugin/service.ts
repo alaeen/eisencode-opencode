@@ -32,7 +32,7 @@ export type Generation = PluginDefinition & {
   readonly gui?: { readonly file: string; readonly revision: string; readonly options: Plugin.GuiBundle["options"] }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Plugin") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Plugin") {}
 
 /**
  * Session entry points wait here before reading plugin-provided state such as commands, skills, hooks,

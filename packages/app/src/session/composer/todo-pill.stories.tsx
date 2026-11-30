@@ -112,7 +112,7 @@ function Preview(props: PreviewArgs) {
   return (
     <SessionPreview
       title="Bring back the todo dock"
-      description="opencode · todo pill"
+      description="eisencode · todo pill"
       document={value()}
       timelineDetail={timelineDetail}
       activity={props.activity ? activity : undefined}
@@ -122,7 +122,7 @@ function Preview(props: PreviewArgs) {
 }
 
 export default {
-  title: "OpenCode/Session/Todo pill",
+  title: "Eisencode/Session/Todo pill",
   id: "session-todo-pill",
   render: (args: PreviewArgs) => <Preview {...args} />,
   args: { progress: 3, scenario: "plan", open: false, activity: true },

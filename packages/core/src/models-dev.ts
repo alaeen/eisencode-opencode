@@ -19,7 +19,7 @@ import { KV } from "./kv.js"
 import snapshotText from "./models-dev/snapshot.txt" with { type: "text" }
 import { isV1, toV2 } from "./models-dev/v1.js"
 
-// Only the fields opencode reads are decoded. Unknown keys are ignored, and a model that
+// Only the fields eisencode reads are decoded. Unknown keys are ignored, and a model that
 // doesn't match is skipped rather than failing the whole catalog.
 const Price = Money.USDPerMillionTokens
 const CacheWrite = Schema.Union([Price, Schema.Record(Schema.String, Price)])
@@ -77,7 +77,7 @@ const SourceApi = Schema.Struct({
     }),
   ),
   sdk: Schema.optional(
-    Schema.Struct({ aisdk: Schema.optional(Schema.String), opencodeai: Schema.optional(Schema.String) }),
+    Schema.Struct({ aisdk: Schema.optional(Schema.String), eisencodeai: Schema.optional(Schema.String) }),
   ),
   compatibility: Schema.optional(
     Schema.Struct({
@@ -135,7 +135,7 @@ const SourceProvider = Schema.Struct({
   models: Schema.Record(Schema.String, Schema.Unknown),
 })
 
-// The model types opencode keeps. Only chat models are offered for sessions; the others are listed on request,
+// The model types eisencode keeps. Only chat models are offered for sessions; the others are listed on request,
 // realtime ones as voice models.
 const TYPES: readonly string[] = ["chat", "decision", "image", "video", "realtime"]
 
@@ -366,19 +366,19 @@ function entries<A>(record: Record<string, unknown> | undefined, decode: (input:
 
 function route(providerID: Provider.ID, model: SourceModel, unknown: Set<string>, recommended: boolean) {
   // A chat model uses its first API with a package. Other types (image, decision…) only run through the
-  // opencode entrypoint for their type (`providers/<P>/images`) that this build can load, and are skipped
+  // eisencode entrypoint for their type (`providers/<P>/images`) that this build can load, and are skipped
   // without one: a chat entrypoint loads a chat model, which can't generate images or decisions.
   const apis = entries(model.api, decodeApi).map(
-    ([protocol, entry]) => [protocol, entry, loadable(entry.sdk?.opencodeai, unknown)] as const,
+    ([protocol, entry]) => [protocol, entry, loadable(entry.sdk?.eisencodeai, unknown)] as const,
   )
-  const eligible = ([, entry, opencodeai]: (typeof apis)[number]) =>
-    model.type === "chat" ? opencodeai || entry.sdk?.aisdk : opencodeai?.endsWith(`/${model.type}s`)
+  const eligible = ([, entry, eisencodeai]: (typeof apis)[number]) =>
+    model.type === "chat" ? eisencodeai || entry.sdk?.aisdk : eisencodeai?.endsWith(`/${model.type}s`)
   const preferred = recommended ? apis.find((api) => api[0] === model.recommended_api && eligible(api)) : undefined
-  const [protocol, api, opencodeai] = preferred ?? apis.find(eligible) ?? []
+  const [protocol, api, eisencodeai] = preferred ?? apis.find(eligible) ?? []
   if (!protocol || !api) return undefined
   const aisdk = api.sdk?.aisdk
   const packageName =
-    opencodeai ??
+    eisencodeai ??
     (aisdk &&
       (AISDKNative.native(aisdk, {
         providerID,
@@ -405,9 +405,9 @@ function route(providerID: Provider.ID, model: SourceModel, unknown: Set<string>
 }
 
 // Newer catalogs may name @eisencode/ai entrypoints that older builds don't ship, so those count as no package.
-function loadable(opencodeai: string | undefined, unknown: Set<string>) {
-  const name = Provider.packageName(opencodeai)
-  if (!name?.startsWith("@eisencode/ai/") || Provider.builtinPackages.has(name)) return opencodeai
+function loadable(eisencodeai: string | undefined, unknown: Set<string>) {
+  const name = Provider.packageName(eisencodeai)
+  if (!name?.startsWith("@eisencode/ai/") || Provider.builtinPackages.has(name)) return eisencodeai
   unknown.add(name)
   return undefined
 }
@@ -431,7 +431,7 @@ const COMPATIBLE = new Set(["@eisencode/ai/providers/openai-compatible", "@eisen
 const zero = Money.USDPerMillionTokens.zero
 
 // Only per-token text prices are kept: per-image, per-second and similar prices have
-// no place in opencode's cost yet. Context overrides become tiers; other conditions
+// no place in eisencode's cost yet. Context overrides become tiers; other conditions
 // (service tier, time of day…) are left out.
 function cost(input: SourceCost | undefined): Model.Info["cost"] {
   const text = perTokenText(input)
@@ -472,7 +472,7 @@ function cost(input: SourceCost | undefined): Model.Info["cost"] {
   return [base, ...tiers.values()]
 }
 
-// Both text prices, when both are set and per token; otherwise opencode can't price the model.
+// Both text prices, when both are set and per token; otherwise eisencode can't price the model.
 function perTokenText(source: SourceCost | undefined) {
   const text = source?.text
   const perToken = (unit: string | undefined) => unit === undefined || unit === "token"
@@ -480,7 +480,7 @@ function perTokenText(source: SourceCost | undefined) {
   return { input: text.input, output: text.output }
 }
 
-// opencode has one cache write price: the first TTL listed, else the explicit cache's.
+// eisencode has one cache write price: the first TTL listed, else the explicit cache's.
 function cacheWrite(cache: typeof CachePrices.Type | undefined) {
   const first = (write: typeof CacheWrite.Type | undefined) =>
     typeof write === "object" ? Object.values(write)[0] : write
@@ -569,12 +569,12 @@ function factorAt(factor: Factor, path: readonly string[]): number {
   )
   if (node === undefined) return 1
   if (typeof node === "number") return node
-  // A cache write factor is keyed by TTL; opencode keeps the first one.
+  // A cache write factor is keyed by TTL; eisencode keeps the first one.
   const first = Object.values(node)[0]
   return typeof first === "number" ? first : 1
 }
 
-// v2 lists exact MIME types; opencode's capabilities use the broad kind.
+// v2 lists exact MIME types; eisencode's capabilities use the broad kind.
 function modality(value: string) {
   if (value === "application/pdf") return "pdf"
   const kind = value.split("/")[0]
@@ -661,7 +661,7 @@ export const Options = Schema.Struct({
 })
 export type Options = typeof Options.Type
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelsDev") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/ModelsDev") {}
 
 const CatalogJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown))
 const decodeCatalog = (text: string) => Schema.decodeUnknownEffect(CatalogJson)(text)
@@ -681,7 +681,7 @@ const CacheMeta = Schema.Struct({
 // provider is always present alongside the upstream catalog.
 const defaultSource = "https://eisencode.waivy.dev/api/models-dev"
 
-// The experimental v2 API, limited to the model types opencode keeps, with the hidden OpenAI subscription lists included.
+// The experimental v2 API, limited to the model types eisencode keeps, with the hidden OpenAI subscription lists included.
 export const catalogPath = `/experimental/v2.0/api.json?type=${TYPES.join(",")}&include=${OPENAI_SUBSCRIPTIONS.join(",")}`
 
 export const decodeSnapshot = (text: string, recommended = false, speeds = false) =>

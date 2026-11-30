@@ -62,10 +62,10 @@ function SessionCardStory(props: {
           <InboxSessionCard
             project={
               props.projectKnown
-                ? { id: "lab-opencode", name: props.project, worktree: "/workspace/opencode", icon: { color: "blue" } }
+                ? { id: "lab-eisencode", name: props.project, worktree: "/workspace/eisencode", icon: { color: "blue" } }
                 : undefined
             }
-            directory={props.worktree ? "/workspace/opencode/worktrees/tooltip-status" : "/workspace/opencode"}
+            directory={props.worktree ? "/workspace/eisencode/worktrees/tooltip-status" : "/workspace/eisencode"}
             title={props.title}
             status={state.status}
             selected={state.selected}

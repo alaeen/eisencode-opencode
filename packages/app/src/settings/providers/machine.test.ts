@@ -16,7 +16,7 @@ type Item = { readonly id: string }
 
 const openai = { id: "openai" }
 
-const opencode = { id: "eisencode" }
+const eisencode = { id: "eisencode" }
 
 const consoleGoogle = { id: "console-google" }
 
@@ -39,7 +39,7 @@ const work: ProviderAccount = { type: "credential", id: "cred_work", label: "Wor
 const personal: ProviderAccount = { type: "credential", id: "cred_personal", label: "Personal", method: "oauth" }
 
 // The Console list before a switch, and the transient catalog in which the workspace providers dropped.
-const before = [opencode, consoleGoogle, openai]
+const before = [eisencode, consoleGoogle, openai]
 
 const transient = [openai]
 
@@ -100,7 +100,7 @@ test("a failed request restores every Console provider with one toast", () => {
     { type: "disconnect.failed", attempt: 1, reason: { kind: "request", error } },
   ])
 
-  expect(connectedProviders(result.state, [opencode, consoleGoogle])).toEqual([opencode, consoleGoogle])
+  expect(connectedProviders(result.state, [eisencode, consoleGoogle])).toEqual([eisencode, consoleGoogle])
   expect(result.effects.filter((effect) => effect.type === "toast.failed")).toEqual([
     { type: "toast.failed", providerName: "eisencode", reason: { kind: "request", error } },
   ])
@@ -153,7 +153,7 @@ test("reconnecting the Console clears its providers only", () => {
     { type: "provider.reconnected", providerID: "eisencode" },
   ])
 
-  expect(connectedProviders(result.state, [opencode, consoleGoogle, openai])).toEqual([opencode, consoleGoogle])
+  expect(connectedProviders(result.state, [eisencode, consoleGoogle, openai])).toEqual([eisencode, consoleGoogle])
   expect(providerRow(result.state, "openai")).toMatchObject({ status: "removing", attempt: 2 })
 })
 

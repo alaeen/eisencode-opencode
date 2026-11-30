@@ -5,7 +5,7 @@ import { expect, test } from "bun:test"
 import { resolveThemeDocument } from "@eisencode/theme/tui"
 import { ConfigProvider, useConfig, type Info } from "../../src/config"
 import { ThemeProvider, useTheme, useThemes } from "../../src/context/theme"
-import { getOpenCodeTheme, getOpenCodeClassicTheme } from "../../src/theme"
+import { getEisencodeTheme, getEisencodeClassicTheme } from "../../src/theme"
 import { emptyThemeSource, tmpdir } from "../fixture/fixture"
 import { TestTuiContexts } from "../fixture/tui-environment"
 import { createTuiResolvedConfig } from "../fixture/tui-runtime"
@@ -58,7 +58,7 @@ test("the system theme follows a palette reply that arrives after the query", as
   }
 })
 
-test("names the new theme opencode and the previous one opencode-classic", async () => {
+test("names the new theme eisencode and the previous one eisencode-classic", async () => {
   await using temporary = await tmpdir()
   const settings: Info = { theme: { name: "eisencode" } }
   let config!: ReturnType<typeof useConfig>
@@ -92,12 +92,12 @@ test("names the new theme opencode and the previous one opencode-classic", async
   try {
     app.renderer.start()
     await app.waitForFrame(() => themes !== undefined)
-    const newTheme = resolveThemeDocument(getOpenCodeTheme(), "dark").background.base
-    const classic = resolveThemeDocument(getOpenCodeClassicTheme(), "dark").background.base
+    const newTheme = resolveThemeDocument(getEisencodeTheme(), "dark").background.base
+    const classic = resolveThemeDocument(getEisencodeClassicTheme(), "dark").background.base
     expect(theme.background.base.equals(newTheme)).toBeTrue()
-    expect(themes.set("opencode-classic")).toBeTrue()
+    expect(themes.set("eisencode-classic")).toBeTrue()
     expect(theme.background.base.equals(classic)).toBeTrue()
-    expect(themes.set("opencode2")).toBeTrue()
+    expect(themes.set("eisencode2")).toBeTrue()
     expect(theme.background.base.equals(newTheme)).toBeTrue()
 
     // The names do not depend on the new designs experiment.
@@ -105,13 +105,13 @@ test("names the new theme opencode and the previous one opencode-classic", async
       draft.experimental = { "new-designs": false }
     })
     expect(theme.background.base.equals(newTheme)).toBeTrue()
-    expect(themes.has("opencode-classic")).toBeTrue()
+    expect(themes.has("eisencode-classic")).toBeTrue()
   } finally {
     app.renderer.destroy()
   }
 })
 
-test("removing theme or theme.name from config reverts to opencode", async () => {
+test("removing theme or theme.name from config reverts to eisencode", async () => {
   await using temporary = await tmpdir()
   let settings: Info = { theme: { name: "gruvbox", mode: "light" } }
   let config!: ReturnType<typeof useConfig>
@@ -149,34 +149,34 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
 
   try {
     await app.renderOnce()
-    const opencodeLight = resolveThemeDocument(getOpenCodeTheme(), "light").background.base
+    const eisencodeLight = resolveThemeDocument(getEisencodeTheme(), "light").background.base
     expect(themes.selected).toBe("gruvbox")
     expect(themes.mode()).toBe("light")
-    expect(theme.background.base.equals(opencodeLight)).toBeFalse()
+    expect(theme.background.base.equals(eisencodeLight)).toBeFalse()
 
-    // Removing theme.name reverts to opencode while preserving pinned mode.
+    // Removing theme.name reverts to eisencode while preserving pinned mode.
     await config.update((draft) => {
       delete draft.theme?.name
     })
     await app.renderOnce()
     expect(themes.selected).toBe("eisencode")
     expect(themes.mode()).toBe("light")
-    expect(theme.background.base.equals(opencodeLight)).toBeTrue()
+    expect(theme.background.base.equals(eisencodeLight)).toBeTrue()
 
-    // Re-applying a theme and removing the entire theme block also reverts to opencode.
+    // Re-applying a theme and removing the entire theme block also reverts to eisencode.
     await config.update((draft) => {
       draft.theme = { name: "gruvbox", mode: "light" }
     })
     await app.renderOnce()
     expect(themes.selected).toBe("gruvbox")
-    expect(theme.background.base.equals(opencodeLight)).toBeFalse()
+    expect(theme.background.base.equals(eisencodeLight)).toBeFalse()
 
     await config.update((draft) => {
       delete draft.theme
     })
     await app.renderOnce()
     expect(themes.selected).toBe("eisencode")
-    expect(theme.background.base.equals(opencodeLight)).toBeTrue()
+    expect(theme.background.base.equals(eisencodeLight)).toBeTrue()
   } finally {
     app.renderer.destroy()
   }

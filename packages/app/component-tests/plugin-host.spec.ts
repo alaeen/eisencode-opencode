@@ -524,7 +524,7 @@ story("ctx.ui renders the app's components in a contribution, a host menu and a 
   }, fixture)
 
   const root = page.getByTestId("ui-host")
-  await expect(root.locator('svg[data-slot="icon-svg"] > use[href="#opencode-v2-icon-branch"]')).toHaveCount(1)
+  await expect(root.locator('svg[data-slot="icon-svg"] > use[href="#eisencode-v2-icon-branch"]')).toHaveCount(1)
   await expect(root.locator('svg[data-component="loader-v2"]')).toHaveAttribute("width", "20")
   await expect(root.locator('[data-component="keybind-v2"]')).toHaveText("CtrlK")
   await expect(root.locator('[data-component="markdown"] h1')).toHaveText("Fixture heading")
@@ -535,7 +535,7 @@ story("ctx.ui renders the app's components in a contribution, a host menu and a 
 
   const apply = root.getByRole("button", { name: "Apply" })
   await expect(apply).toHaveAttribute("data-component", "button-v2")
-  await expect(apply.locator('use[href="#opencode-v2-icon-check"]')).toHaveCount(1)
+  await expect(apply.locator('use[href="#eisencode-v2-icon-check"]')).toHaveCount(1)
   await apply.click()
 
   const reload = root.getByRole("button", { name: "Reload" })
@@ -587,7 +587,7 @@ story("ctx.ui renders the app's components in a contribution, a host menu and a 
   await expect(project.getByRole("separator")).toHaveCount(1)
   const usage = project.getByRole("menuitem", { name: "Usage" })
   await expect(usage).toHaveAttribute("data-component", "menu-v2-item")
-  await expect(usage.locator('use[href="#opencode-v2-icon-status"]')).toHaveCount(1)
+  await expect(usage.locator('use[href="#eisencode-v2-icon-status"]')).toHaveCount(1)
   await expect(usage.locator('[data-component="keybind-v2"]')).toHaveText("U")
   await usage.click()
   await expect(project).toHaveCount(0)
@@ -1419,7 +1419,7 @@ story("Extensions › Plugins merges the own server's plugins with the desktop G
         // A plugin without a GUI lists its name only.
         listed("lint-rules", { server: true }),
         // The server's own built-ins are not listed, as on every server.
-        { ...listed("opencode-builtin", { server: true }), source: { type: "builtin" } },
+        { ...listed("eisencode-builtin", { server: true }), source: { type: "builtin" } },
       ],
       definitions: [
         { id: "review", windowEntry: async () => ({ default: () => {} }) },
@@ -1752,7 +1752,7 @@ story(
       const withdrawn = {
         listed: host.options().some((option: { id: string }) => option.id === "acme:midnight"),
         selected: host.selected(),
-        stored: localStorage.getItem("opencode-theme-id"),
+        stored: localStorage.getItem("eisencode-theme-id"),
       }
 
       host.enable()
@@ -1780,10 +1780,10 @@ story("a theme preview survives a system light/dark flip and a plugin theme arri
   const host: JSHandle<ThemesHost> = await page.evaluateHandle(async (fixture) => {
     const { mountThemes, Theme } = await import(fixture)
     // The frame's own provider saved its scheme; this window follows the system.
-    localStorage.setItem("opencode-color-scheme", "system")
-    localStorage.removeItem("opencode-theme-id")
-    localStorage.removeItem("opencode-theme-css-light")
-    localStorage.removeItem("opencode-theme-css-dark")
+    localStorage.setItem("eisencode-color-scheme", "system")
+    localStorage.removeItem("eisencode-theme-id")
+    localStorage.removeItem("eisencode-theme-css-light")
+    localStorage.removeItem("eisencode-theme-css-dark")
 
     const variant = {
       palette: {
@@ -1825,9 +1825,9 @@ story("a theme preview survives a system light/dark flip and a plugin theme arri
       theme: document.documentElement.dataset.theme,
       shown: document.documentElement.dataset.colorScheme,
       mode: host.mode(),
-      scheme: localStorage.getItem("opencode-color-scheme"),
-      id: localStorage.getItem("opencode-theme-id"),
-      cached: [localStorage.getItem("opencode-theme-css-light"), localStorage.getItem("opencode-theme-css-dark")].map(
+      scheme: localStorage.getItem("eisencode-color-scheme"),
+      id: localStorage.getItem("eisencode-theme-id"),
+      cached: [localStorage.getItem("eisencode-theme-css-light"), localStorage.getItem("eisencode-theme-css-dark")].map(
         (css) => css !== null,
       ),
     }))
@@ -1893,9 +1893,9 @@ story("a selected plugin theme that never returns shows the default theme once p
     const { mountThemes, until } = await import(fixture)
     const root = document.documentElement
     // The last run picked a theme whose plugin is now uninstalled, and cached its colors.
-    localStorage.setItem("opencode-theme-id", "gone:midnight")
-    localStorage.setItem("opencode-theme-css-dark", "--background-base:#010203;")
-    localStorage.setItem("opencode-theme-css-light", "--background-base:#010203;")
+    localStorage.setItem("eisencode-theme-id", "gone:midnight")
+    localStorage.setItem("eisencode-theme-css-dark", "--background-base:#010203;")
+    localStorage.setItem("eisencode-theme-css-light", "--background-base:#010203;")
 
     const host = mountThemes({ definitions: [], pending: true })
     // The window is ready to show on the cached colors while the plugin list is still on its way.
@@ -1909,8 +1909,8 @@ story("a selected plugin theme that never returns shows the default theme once p
 
     const settled = {
       selected: host.selected(),
-      stored: localStorage.getItem("opencode-theme-id"),
-      cached: localStorage.getItem("opencode-theme-css-dark") ?? localStorage.getItem("opencode-theme-css-light"),
+      stored: localStorage.getItem("eisencode-theme-id"),
+      cached: localStorage.getItem("eisencode-theme-css-dark") ?? localStorage.getItem("eisencode-theme-css-light"),
     }
 
     host.unmount()

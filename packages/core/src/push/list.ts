@@ -68,7 +68,7 @@ export interface Targets {
   readonly sessions: Record<string, Push.Bell>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PushList") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/PushList") {}
 
 const deviceKey = (id: Push.DeviceID) => `push:device:${id}`
 const devicePrefix = "push:device:"
@@ -81,7 +81,7 @@ const decodeSettings = Schema.decodeUnknownOption(Push.Settings)
 const decodeBell = Schema.decodeUnknownOption(Push.Bell)
 
 /** The production and dev notification relays, the only origins a phone's callback URL may be on. */
-export const relays = ["https://opencode-notify-relay.anomalyco.workers.dev", "https://notify.dev.opencode.ai"]
+export const relays = ["https://eisencode-notify-relay.anomalyco.workers.dev", "https://notify.dev.eisencode.ai"]
 
 // The token is base64url, the only characters the relay routes.
 const notifyPath = /^\/v2\/notify\/[A-Za-z0-9_-]+$/

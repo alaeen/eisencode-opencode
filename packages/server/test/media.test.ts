@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode, type SessionMessageInfo } from "@eisencode/client"
+import { Eisencode, type SessionMessageInfo } from "@eisencode/client"
 import { Session } from "@eisencode/schema/session"
 import { Effect } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
@@ -74,9 +74,9 @@ const serve = (database: string, mediaBlob: boolean) =>
   })
 
 const client = (handler: (request: Request) => Promise<Response>, capabilities?: string) =>
-  OpenCode.make({
+  Eisencode.make({
     baseUrl: "http://eisencode.local",
-    ...(capabilities === undefined ? {} : { headers: { "X-OpenCode-Capabilities": capabilities } }),
+    ...(capabilities === undefined ? {} : { headers: { "X-Eisencode-Capabilities": capabilities } }),
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
     }),
@@ -88,9 +88,9 @@ const route = (base64: string) => `http://eisencode.local/api/experimental/media
 it.live("serves stored media as refs only to clients that opt in while experimental.media_blob is on", () =>
   Effect.gen(function* () {
     // Acquired first so it is removed after the servers below are released; Windows can't delete an open db.
-    const dir = (yield* tmpdirScoped("opencode-media-wire-")).path
+    const dir = (yield* tmpdirScoped("eisencode-media-wire-")).path
     yield* Effect.gen(function* () {
-      const database = path.join(dir, "opencode.db")
+      const database = path.join(dir, "eisencode.db")
       const handler = yield* serve(database, true)
       const plain = client(handler)
       const opted = client(handler, "other, Experimental-Media-URI")
@@ -282,9 +282,9 @@ it.live("serves stored media as refs only to clients that opt in while experimen
 
 it.live("follows experimental.media_blob from the session's project config and serves only referenced blobs", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-media-project-")).path
+    const dir = (yield* tmpdirScoped("eisencode-media-project-")).path
     yield* Effect.gen(function* () {
-      const database = path.join(dir, "opencode.db")
+      const database = path.join(dir, "eisencode.db")
       const global = path.join(dir, "global")
       const project = path.join(dir, "project")
       yield* Effect.promise(async () => {

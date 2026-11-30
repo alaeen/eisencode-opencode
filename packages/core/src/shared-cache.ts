@@ -28,7 +28,7 @@ export interface Interface {
   readonly get: <A, E>(input: Input<A, E>) => Effect.Effect<A, E>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SharedCache") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SharedCache") {}
 
 /** A short, one-way stand-in for a secret in a cache key, so a secret changed in place loads again. */
 export const fingerprint = (secret: string) => Hash.sha256(secret).slice(0, 16)

@@ -12,7 +12,7 @@ export const registry = {
   media_blob: "Store new session media once in a deduplicated blob table instead of inline in every message row.",
   artifacts: "Enable experimental artifacts backed by pluggable providers.",
   console_watches:
-    "Watch Slack threads, GitHub pull requests, issues, commits and Actions runs, and the workspace's MCP servers' events through OpenCode Console, and wake sessions when they change.",
+    "Watch Slack threads, GitHub pull requests, issues, commits and Actions runs, and the workspace's MCP servers' events through Eisencode Console, and wake sessions when they change.",
   recommended_api: "Use each model's recommended API from models.dev instead of the first API it lists.",
   model_speeds:
     "Offer a model's faster and slower service tiers (fast, flex…) as speeds of that model: one entry in the model picker with a speed selector, instead of a separate entry per tier such as gpt-5.5-fast.",
@@ -21,15 +21,15 @@ export const registry = {
   home_memory:
     "Give sessions in the home folder a persistent memory/, docs/ and scripts/ workspace the agent can use freely, tidied by a daily maintenance session that reads the day's home-folder conversations.",
   project_overlay:
-    "Load a personal config dir for each project from ~/.config/opencode/project/<project-id>/, read like an extra .opencode dir that ranks above the repo's own, and let home memory keep the skills it builds for the user there.",
+    "Load a personal config dir for each project from ~/.config/eisencode/project/<project-id>/, read like an extra .eisencode dir that ranks above the repo's own, and let home memory keep the skills it builds for the user there.",
   eisencode_api:
-    'Let Code Mode scripts call the OpenCode HTTP API with fetch("eisencode:///api/..."), in-process and already signed in, with no permission checks. Only in local and dev builds, and off there until you opt in with EISENCODE_FLAGS=eisencode_api or experimental.eisencode_api: true.',
+    'Let Code Mode scripts call the Eisencode HTTP API with fetch("eisencode:///api/..."), in-process and already signed in, with no permission checks. Only in local and dev builds, and off there until you opt in with EISENCODE_FLAGS=eisencode_api or experimental.eisencode_api: true.',
   mcp_skills:
     "Load skills from MCP servers that offer them (the io.modelcontextprotocol/skills extension), named <server>:<skill>. A server that offers skills no longer has its instructions included.",
   compaction_jobs:
     "List a session's subagents, with their session IDs, and its running background jobs in its compaction checkpoints, so the agent can still continue or account for them after compacting.",
   sqlite_fts:
-    "Build an SQLite full-text index of session titles and message text in the background, and enable the opencode.session.search and opencode.session.read tools. The index covers every session in the database and starts while any loaded location enables it; SQLite keeps it current from then on, also after this is turned off.",
+    "Build an SQLite full-text index of session titles and message text in the background, and enable the eisencode.session.search and eisencode.session.read tools. The index covers every session in the database and starts while any loaded location enables it; SQLite keeps it current from then on, also after this is turned off.",
 } as const satisfies Record<string, string>
 export type Key = keyof typeof registry
 

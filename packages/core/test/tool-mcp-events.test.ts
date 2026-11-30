@@ -49,7 +49,7 @@ const setup = Effect.fnUntraced(function* () {
         tools.execute({
           sessionID: Session.ID.make("ses_mcp_events"),
           ...toolIdentity,
-          call: { type: "tool-call", id: "call_list", name: "opencode_list_mcp_events", input },
+          call: { type: "tool-call", id: "call_list", name: "eisencode_list_mcp_events", input },
         }),
       ),
     )
@@ -73,9 +73,9 @@ describe("list_mcp_events", () => {
   it.live("lists one server's push events after asking permission", () =>
     Effect.gen(function* () {
       const { list, asserts, registry } = yield* setup()
-      expect((yield* registry.list()).map((tool) => tool.id)).not.toContain("opencode_watch_mcp_event")
+      expect((yield* registry.list()).map((tool) => tool.id)).not.toContain("eisencode_watch_mcp_event")
       expect((yield* list({ server: "jobs" })).output).toEqual({ events: [jobFinished] })
-      expect(asserts).toMatchObject([{ action: "opencode_list_mcp_events", resources: ["jobs"], save: ["jobs"] }])
+      expect(asserts).toMatchObject([{ action: "eisencode_list_mcp_events", resources: ["jobs"], save: ["jobs"] }])
     }),
   )
 

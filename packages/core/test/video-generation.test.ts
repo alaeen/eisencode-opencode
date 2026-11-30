@@ -41,7 +41,7 @@ const app = (dir: string, state: State) =>
     LayerNode.group([VideoGeneration.node, BlobStore.node, Database.node, KV.node, LocationServiceMap.node]),
     [
       Global.node.replace(Global.layerWith({ data: path.join(dir, "data"), config: path.join(dir, "config") })),
-      Database.node.replace(Database.configured({ path: "opencode.db" })),
+      Database.node.replace(Database.configured({ path: "eisencode.db" })),
       offlineModels,
       Watcher.node.replace(Watcher.configured({ enabled: false })),
       Generate.node.replace(
@@ -84,7 +84,7 @@ const records = KV.Service.pipe(Effect.flatMap((kv) => kv.scan({ prefix: "video:
 
 it.effect("keeps video jobs across restarts and forgets them a day after they finish", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-generation-")).path
+    const dir = (yield* tmpdirScoped("eisencode-generation-")).path
     const state = provider()
     const first = yield* Effect.gen(function* () {
       const generations = yield* VideoGeneration.Service
@@ -123,7 +123,7 @@ it.effect("keeps video jobs across restarts and forgets them a day after they fi
 
 it.effect("waits for a job to finish and cancels a running one", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-generation-")).path
+    const dir = (yield* tmpdirScoped("eisencode-generation-")).path
     const state = provider()
     yield* Effect.gen(function* () {
       const generations = yield* VideoGeneration.Service

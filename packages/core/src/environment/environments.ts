@@ -26,7 +26,7 @@ export interface Interface {
   readonly ready: (id: Environment.ID) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Environments") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Environments") {}
 
 const layer = Layer.effect(
   Service,

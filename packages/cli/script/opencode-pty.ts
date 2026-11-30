@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
 import path from "node:path"
 
-export type OpencodePtyAsset = {
+export type EisencodePtyAsset = {
   readonly source: string
   readonly version: string
   readonly sha256: string
@@ -18,7 +18,7 @@ type Target = {
 const core = createRequire(path.resolve(import.meta.dirname, "../../core/package.json"))
 const pty = createRequire(core.resolve("@opencode/pty/package.json"))
 
-export async function resolveOpencodePty(target: Target): Promise<OpencodePtyAsset | undefined> {
+export async function resolveEisencodePty(target: Target): Promise<EisencodePtyAsset | undefined> {
   if (target.platform !== "darwin" && target.platform !== "linux" && target.platform !== "win32") return undefined
   if (target.arch !== "arm64" && target.arch !== "x64") return undefined
 
@@ -32,7 +32,7 @@ export async function resolveOpencodePty(target: Target): Promise<OpencodePtyAss
     throw new Error("EISENCODE_PTY_BIN can only be embedded in a build for the current platform and architecture")
   const source = local
     ? path.resolve(local)
-    : pty.resolve(`${name}/bin/${target.platform === "win32" ? "opencode-pty.exe" : "opencode-pty"}`)
+    : pty.resolve(`${name}/bin/${target.platform === "win32" ? "eisencode-pty.exe" : "eisencode-pty"}`)
   const manifest: unknown = local
     ? { version: "local" }
     : JSON.parse(await readFile(pty.resolve(`${name}/package.json`), "utf8"))

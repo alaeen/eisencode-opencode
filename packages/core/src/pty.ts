@@ -88,7 +88,7 @@ export interface Interface {
   readonly attach: (id: ID, input: AttachInput) => Effect.Effect<Attachment, NotFoundError | ExitedError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Pty") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Pty") {}
 
 const layer = Layer.effect(
   Service,

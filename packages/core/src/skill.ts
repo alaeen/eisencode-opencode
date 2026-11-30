@@ -159,7 +159,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly instructions: (id: ID) => Effect.Effect<string, LoadError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Skill") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Skill") {}
 
 const layer = Layer.effect(
   Service,

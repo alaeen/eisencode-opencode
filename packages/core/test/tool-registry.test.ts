@@ -1067,8 +1067,8 @@ describe("Tool", () => {
 
       const codeMode = yield* service.snapshot(deny)
       const paths = codeModeListings(codeMode.codeModeCatalog!).map((entry) => entry.path)
-      expect(paths).toContain("opencode.session.rename")
-      expect(paths).not.toContain("opencode.session.move")
+      expect(paths).toContain("eisencode.session.rename")
+      expect(paths).not.toContain("eisencode.session.move")
 
       const direct = yield* service.snapshot(
         Permission.Policy.override(deny, [{ action: "execute", resource: "*", effect: "deny" }]),

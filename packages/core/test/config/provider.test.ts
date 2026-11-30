@@ -690,7 +690,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
         npm: "@eisencode/ai/providers/google-vertex",
         options: { project: "my-project", location: "europe-west4" },
         models: {
-          chat: { provider: { npm: "@opencode-ai/ai/providers/google-vertex/mistral" } },
+          chat: { provider: { npm: "@eisencode-ai/ai/providers/google-vertex/mistral" } },
         },
       },
       native: {
@@ -1088,16 +1088,16 @@ describe("ConfigProviderPlugin.Plugin", () => {
   it.effect("keeps configured model variant bodies unchanged", () =>
     Effect.gen(function* () {
       const models = yield* Model.Service
-      const providerID = Provider.ID.opencode
+      const providerID = Provider.ID.eisencode
       const modelID = Model.ID.make("alpha-gpt-next")
       const entries = [
         new Document({
           type: "document",
           info: decode({
             providers: {
-              opencode: {
+              eisencode: {
                 package: "aisdk:@ai-sdk/openai",
-                settings: { baseURL: "https://opencode.test/v1" },
+                settings: { baseURL: "https://eisencode.test/v1" },
                 models: {
                   "alpha-gpt-next": {
                     variants: [
@@ -1137,16 +1137,16 @@ describe("ConfigProviderPlugin.Plugin", () => {
   it.effect("keeps layered model variant bodies unchanged", () =>
     Effect.gen(function* () {
       const models = yield* Model.Service
-      const providerID = Provider.ID.opencode
+      const providerID = Provider.ID.eisencode
       const modelID = Model.ID.make("alpha-gpt-next")
       const entries = [
         new Document({
           type: "document",
           info: decode({
             providers: {
-              opencode: {
+              eisencode: {
                 package: "aisdk:@ai-sdk/openai",
-                settings: { baseURL: "https://opencode.test/v1" },
+                settings: { baseURL: "https://eisencode.test/v1" },
               },
             },
           }),
@@ -1155,7 +1155,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
           type: "document",
           info: decode({
             providers: {
-              opencode: {
+              eisencode: {
                 models: {
                   "alpha-gpt-next": {
                     variants: [{ id: "high", body: { reasoningEffort: "high" } }],

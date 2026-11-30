@@ -14,7 +14,7 @@ export interface State {
  * `EISENCODE_FLAGS`, a comma-separated list such as `artifacts,-media_blob`; a leading `-` turns a flag off, and
  * `all` enables all flags except opt-in-only flags and any disabled in the same list, as in `all,-media_blob`.
  */
-export const Overrides = Context.Reference<string | undefined>("@opencode/Flag/Overrides", {
+export const Overrides = Context.Reference<string | undefined>("@eisencode/Flag/Overrides", {
   defaultValue: () => process.env.EISENCODE_FLAGS,
 })
 

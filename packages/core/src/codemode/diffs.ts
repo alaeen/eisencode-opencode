@@ -24,7 +24,7 @@ export type File = {
 export type Collector = ReturnType<typeof make>
 
 /** The changes a Code Mode program made to files. Nothing here reads a file: each change brings its own diff. */
-export class Service extends Context.Service<Service, Collector>()("@opencode/CodeModeDiffs") {}
+export class Service extends Context.Service<Service, Collector>()("@eisencode/CodeModeDiffs") {}
 
 // Each change is kept as it arrives, within the budget: past MAX_FILES it is dropped, and past the patch budget it
 // keeps only its counts.

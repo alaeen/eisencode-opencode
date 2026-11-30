@@ -387,7 +387,7 @@ export default function PierreFileTree(props: {
     if (effect.collapse.length > 0) run({ type: "sync-expansion", expand: [], collapse: effect.collapse })
     created.render({ containerWrapper: wrapper })
     widthHost = created.getFileTreeContainer()
-    widthHost?.classList.add("opencode-pierre-file-tree")
+    widthHost?.classList.add("eisencode-pierre-file-tree")
     const list = widthHost?.shadowRoot?.querySelector<HTMLElement>("[data-file-tree-virtualized-list]")
     const scroller = list?.closest<HTMLElement>("[data-file-tree-virtualized-scroll]")
 

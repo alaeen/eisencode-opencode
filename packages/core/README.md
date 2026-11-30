@@ -1,3 +1,3 @@
 # @eisencode/core
 
-Core runtime services for OpenCode.
+Core runtime services for Eisencode.

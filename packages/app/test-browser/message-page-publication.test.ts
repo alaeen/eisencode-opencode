@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
 import { createComputed, createRoot } from "solid-js"
-import { OpenCode } from "@eisencode/client/promise"
+import { Eisencode } from "@eisencode/client/promise"
 import { createData } from "@eisencode/client/solid"
 
 test("publishes an initial message page, its index, and its cursor together", async () => {
   const observed: { ids: string[]; more: boolean; text: string | undefined }[] = []
 
-  const api = OpenCode.make({
+  const api = Eisencode.make({
     baseUrl: "http://eisencode.local",
     fetch: async () =>
       Response.json({

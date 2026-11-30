@@ -822,7 +822,7 @@ describe("Code Mode eisencode:// fetch", () => {
     ])
   })
 
-  test("asks as the opencode api command that would make the same call", async () => {
+  test("asks as the eisencode api command that would make the same call", async () => {
     const asked: Array<{ action: string; resources: ReadonlyArray<string>; save?: ReadonlyArray<string> }> = []
     const sent: Array<string> = []
     const handle = api((request) => Effect.sync(() => (sent.push(request.url), Response.json({ ok: true }))))
@@ -840,8 +840,8 @@ describe("Code Mode eisencode:// fetch", () => {
     expect(asked).toEqual([
       expect.objectContaining({
         action: "shell",
-        resources: [`opencode api post /api/session/${context.sessionID}/prompt`],
-        save: ["opencode *"],
+        resources: [`eisencode api post /api/session/${context.sessionID}/prompt`],
+        save: ["eisencode *"],
       }),
     ])
     const denied = permissionService({
@@ -858,7 +858,7 @@ describe("Code Mode eisencode:// fetch", () => {
         (result) => result.output.output,
       )
     const never = api(() => Effect.die("never sent"))
-    for (const url of ["eisencode://api/session", "opencode:x@evil.com/api/info", "eisencode:///openapi.json"])
+    for (const url of ["eisencode://api/session", "eisencode:x@evil.com/api/info", "eisencode:///openapi.json"])
       expect(await run(`try { await fetch(${JSON.stringify(url)}) } catch (e) { return e.message }`, never)).toContain(
         "use eisencode:///api/...",
       )

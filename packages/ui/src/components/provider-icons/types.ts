@@ -37,7 +37,7 @@ export const iconNames = [
   "openrouter",
   "llmgateway",
   "eisencode",
-  "opencode-go",
+  "eisencode-go",
   "openai",
   "ollama-cloud",
   "nvidia",

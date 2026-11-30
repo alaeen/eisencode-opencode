@@ -1,5 +1,5 @@
 interface ImportMetaEnv {
-  /** Vite's `base`, the path the build is served under, such as `/opencode/`; `/` at the root. */
+  /** Vite's `base`, the path the build is served under, such as `/eisencode/`; `/` at the root. */
   readonly BASE_URL: string
   readonly VITE_EISENCODE_SERVER_MODE?: "none" | "origin"
   readonly VITE_EISENCODE_SERVER_HOST: string

@@ -515,7 +515,7 @@ test("places a running compaction barrier before every queued user message", () 
 })
 
 test("shows an execution failure that happened before any step", () => {
-  const unavailable = { type: "provider.no-route", message: "Model unavailable: opencode/gpt-5.5" }
+  const unavailable = { type: "provider.no-route", message: "Model unavailable: eisencode/gpt-5.5" }
 
   expect(
     reduceSessionRows([

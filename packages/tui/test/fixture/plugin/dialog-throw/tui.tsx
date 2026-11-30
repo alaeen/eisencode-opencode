@@ -1,6 +1,6 @@
 import { Plugin } from "@eisencode/plugin/tui"
 
-// A dialog that throws while rendering (anomalyco/opencode#61101).
+// A dialog that throws while rendering (eisen0xx/eisencode-eisencode#61101).
 export default Plugin.define({
   id: "fixture.dialog-throw",
   setup(context) {

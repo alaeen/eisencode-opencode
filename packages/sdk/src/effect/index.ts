@@ -1,4 +1,4 @@
-export * as OpenCode from "./opencode"
+export * as Eisencode from "./eisencode"
 export * as Tool from "./tool"
 export { EnvironmentDriver } from "@eisencode/core/environment/driver"
 export { EnvironmentFiles } from "@eisencode/core/environment/files"
@@ -7,5 +7,5 @@ export { WorkerClient } from "@eisencode/core/machine/worker-client"
 export { WorkspaceDriver } from "@eisencode/core/workspace/driver"
 
 export { ClientError } from "@eisencode/client/effect"
-export type { OpenCodeEvent } from "@eisencode/client/effect"
+export type { EisencodeEvent } from "@eisencode/client/effect"
 export * from "../contracts"

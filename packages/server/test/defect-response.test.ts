@@ -1,6 +1,6 @@
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode } from "@eisencode/client"
+import { Eisencode } from "@eisencode/client"
 import { Database } from "@eisencode/core/database/database"
 import { Global } from "@eisencode/util/global"
 import { Context, Effect } from "effect"
@@ -12,11 +12,11 @@ import { serveRoutes } from "./fixture/routes"
 const large = "x".repeat(60_000)
 
 const boot = Effect.gen(function* () {
-  const dir = yield* tmpdirScoped("opencode-defect-response-")
+  const dir = yield* tmpdirScoped("eisencode-defect-response-")
   const server = yield* serveRoutes(
     {
       app: { version: "test" },
-      database: { path: path.join(dir.path, "opencode.db") },
+      database: { path: path.join(dir.path, "eisencode.db") },
       models: { fetch: false },
       fs: { filewatcher: false },
     },
@@ -35,7 +35,7 @@ const boot = Effect.gen(function* () {
         })
         return { status: response.status, body: await response.text() }
       }),
-    api: OpenCode.make({
+    api: Eisencode.make({
       baseUrl: "http://eisencode.local",
       fetch: Object.assign(
         (input: string | URL | Request, init?: RequestInit) => server.handler(new Request(input, init)),

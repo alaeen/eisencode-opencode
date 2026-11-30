@@ -2,7 +2,7 @@
 
 import { codeToTokens, isSupportedLanguage, LiveTokenizer, type ThemedToken } from "@pierre/highlights"
 import { createMarkdownParser } from "@eisencode/ui/context/marked-parser"
-import { OpenCodeTheme } from "@eisencode/ui/context/highlight-theme"
+import { EisencodeTheme } from "@eisencode/ui/context/highlight-theme"
 import {
   diffProjectionBlocks,
   type MarkdownToken,
@@ -101,7 +101,7 @@ function highlight(request: Extract<MarkdownWorkerRequest, { type: "highlight" }
     const lang = isSupportedLanguage(language) ? language : "text"
 
     if (request.complete) {
-      const result = codeToTokens(request.text, { lang, theme: OpenCodeTheme })
+      const result = codeToTokens(request.text, { lang, theme: EisencodeTheme })
       closeStream(request.key)
       post({
         type: "highlight",
@@ -127,7 +127,7 @@ function highlight(request: Extract<MarkdownWorkerRequest, { type: "highlight" }
 
     const stream =
       reset || !previous
-        ? { language, source: "", tokenizer: new LiveTokenizer({ lang, theme: OpenCodeTheme }) }
+        ? { language, source: "", tokenizer: new LiveTokenizer({ lang, theme: EisencodeTheme }) }
         : previous
 
     // Lines before the last are final because a lexer only carries state forward; the last line can still grow.

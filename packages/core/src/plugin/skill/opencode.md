@@ -1,8 +1,8 @@
-# OpenCode
+# Eisencode
 
-Use this guide as the starting point for work involving OpenCode itself. It
-covers the core concepts needed to configure and customize OpenCode, extend it
-with plugins, and build integrations with the OpenCode SDK, clients, and API.
+Use this guide as the starting point for work involving Eisencode itself. It
+covers the core concepts needed to configure and customize Eisencode, extend it
+with plugins, and build integrations with the Eisencode SDK, clients, and API.
 
 Full documentation is available at <https://eisencode.waivy.dev/docs/>. This overview is
 only an index of core concepts. Before answering a question about a topic below,
@@ -16,8 +16,8 @@ A machine-readable documentation index is available at
 
 ## Version policy
 
-Always answer for OpenCode V2 unless the user explicitly asks about V1,
-legacy OpenCode, or migrating from V1.
+Always answer for Eisencode V2 unless the user explicitly asks about V1,
+legacy Eisencode, or migrating from V1.
 
 Use only <https://eisencode.waivy.dev/docs/> documentation as the source of truth for V2.
 Do not use <https://eisencode.waivy.dev/v1/docs/>, which documents V1, and do not use
@@ -38,9 +38,9 @@ For questions about the terminal interface, command-line invocation, `run`,
 [CLI guide](https://eisencode.waivy.dev/docs/cli) and the relevant page linked from
 that section.
 
-CLI and TUI preferences are separate from OpenCode's server and project
-configuration. They live in the global `~/.config/opencode/cli.json`, or
-`$XDG_CONFIG_HOME/opencode/cli.json` when `XDG_CONFIG_HOME` is set. There is no
+CLI and TUI preferences are separate from Eisencode's server and project
+configuration. They live in the global `~/.config/eisencode/cli.json`, or
+`$XDG_CONFIG_HOME/eisencode/cli.json` when `XDG_CONFIG_HOME` is set. There is no
 project-local CLI configuration. Set `EISENCODE_CLI_CONFIG_CONTENT` to merge
 inline JSON over the global settings. Most preferences can also be changed from
 the TUI by pressing `Ctrl+P` and selecting **Open settings**.
@@ -51,7 +51,7 @@ Fetch the full [CLI settings reference](https://eisencode.waivy.dev/docs/cli/con
 before editing `cli.json`. It documents every terminal-only setting, accepted
 values, and examples, including themes, input, sessions, tabs, diffs, alerts,
 Mini, keybindings, terminal plugins, and debugging. Do not put these settings
-in `opencode.json(c)`.
+in `eisencode.json(c)`.
 
 ### [Keybinds](https://eisencode.waivy.dev/docs/cli/keybinds)
 
@@ -65,9 +65,9 @@ Never guess a command ID, default binding, or accepted key syntax. Fetch the
 full [keybind reference](https://eisencode.waivy.dev/docs/cli/keybinds), which lists
 the current IDs and defaults, before answering or editing a binding.
 
-## [OpenCode configuration](https://eisencode.waivy.dev/docs/config)
+## [Eisencode configuration](https://eisencode.waivy.dev/docs/config)
 
-OpenCode's server and project configuration uses JSON or JSONC. Include the
+Eisencode's server and project configuration uses JSON or JSONC. Include the
 published schema so the user's editor can validate fields and provide
 autocomplete:
 
@@ -77,17 +77,17 @@ autocomplete:
 }
 ```
 
-Global configuration lives at `~/.config/opencode/opencode.json(c)` and applies
+Global configuration lives at `~/.config/eisencode/eisencode.json(c)` and applies
 to every project for that user. Project configuration can live in any directory
-as `opencode.json(c)` or `.opencode/opencode.json(c)`, including nested packages
+as `eisencode.json(c)` or `.eisencode/eisencode.json(c)`, including nested packages
 in a monorepo.
 
-During ordinary project discovery, OpenCode searches the current Location
+During ordinary project discovery, Eisencode searches the current Location
 directory and every ancestor through the filesystem root, including directories
 above the detected project or repository root. It merges direct
-`opencode.json(c)` files from the farthest ancestor to the current directory,
-then does the same for `.opencode/opencode.json(c)` files. This means every
-discovered `.opencode` config overrides every discovered direct config. Global
+`eisencode.json(c)` files from the farthest ancestor to the current directory,
+then does the same for `.eisencode/eisencode.json(c)` files. This means every
+discovered `.eisencode` config overrides every discovered direct config. Global
 filesystem configuration has lower precedence than these discovered documents.
 
 Common configuration fields include `model`, `default_agent`, `permissions`,
@@ -98,10 +98,10 @@ This configuration is distinct from `cli.json`. Use the
 [CLI settings reference](https://eisencode.waivy.dev/docs/cli/config) for terminal
 preferences, especially themes and keybindings.
 
-Config changes apply without a restart. OpenCode watches config files and
+Config changes apply without a restart. Eisencode watches config files and
 reloads agents, commands, skills, MCP servers, and plugins after a save. The TUI
 does the same for `cli.json`. To force a full reload, use `/reload`. Don't tell
-the user to restart OpenCode after editing config.
+the user to restart Eisencode after editing config.
 
 Do not guess field names or shapes. Fetch the V2 configuration guide and its
 linked topic guide as the source of truth, and preserve unrelated settings when
@@ -119,20 +119,20 @@ for themselves without limiting it to the current project; omit it when they
 explicitly want project-local configuration.
 
 ```sh
-opencode mcp add <name> --global --url <remote-url>
-opencode mcp list
+eisencode mcp add <name> --global --url <remote-url>
+eisencode mcp list
 ```
 
 Remote servers use OAuth by default. If `mcp list` reports that a server needs
 authentication, tell the user to run `/mcps`, select the server, and sign in.
-Do not run `opencode mcp auth` through the shell tool: it starts an interactive
+Do not run `eisencode mcp auth` through the shell tool: it starts an interactive
 flow whose authorization link can be hidden in background process output.
 Use the user-facing MCP interface instead.
 
 Report the server as configured but awaiting sign-in until its connection
 status confirms it is connected.
 
-OAuth credentials are stored outside the OpenCode configuration. Do not ask for or
+OAuth credentials are stored outside the Eisencode configuration. Do not ask for or
 store an API key when the server supports OAuth. Use header-based credentials
 only when OAuth is unavailable or the user explicitly requires them, and use an
 environment substitution such as `{env:MCP_API_KEY}` instead of writing a
@@ -140,11 +140,11 @@ secret into configuration.
 
 ## [V1 to V2 migration](https://eisencode.waivy.dev/docs/migrate-v1)
 
-For any request to migrate OpenCode configuration, agents, commands, skills,
+For any request to migrate Eisencode configuration, agents, commands, skills,
 plugins, integrations, or other behavior from V1 to V2, read the full
 [migration guide](https://eisencode.waivy.dev/docs/migrate-v1) before acting.
 
-V1 config files and `.opencode/` definitions are intended to remain compatible.
+V1 config files and `.eisencode/` definitions are intended to remain compatible.
 The only intentional breaking changes are the server API and plugin API. Native
 V2 config uses more ergonomic shapes, but conversion is optional. When the user
 requests conversion, inspect the complete configuration, preserve behavior and
@@ -167,34 +167,34 @@ For custom methods and events shared with other plugins or clients, fetch the
 
 ## [Service](https://eisencode.waivy.dev/docs/troubleshooting#check-the-background-service)
 
-OpenCode uses a client-server architecture. Interfaces such as the TUI connect
-to a background OpenCode service, which owns sessions, configuration, plugins,
+Eisencode uses a client-server architecture. Interfaces such as the TUI connect
+to a background Eisencode service, which owns sessions, configuration, plugins,
 permissions, and tool execution.
 
-OpenCode normally discovers or starts the shared background service
+Eisencode normally discovers or starts the shared background service
 automatically. Restart it only if it is stuck or unhealthy, not to apply
 configuration changes:
 
 ```sh
-opencode service restart
+eisencode service restart
 ```
 
 Check its status after restarting:
 
 ```sh
-opencode service status
+eisencode service status
 ```
 
 ## [API](https://eisencode.waivy.dev/docs/api)
 
-OpenCode exposes an HTTP API from its server. The API is described by an
+Eisencode exposes an HTTP API from its server. The API is described by an
 OpenAPI document available from the running server at `/openapi.json`.
 
-In Code Mode, use the built-in `opencode` tool namespace first, called inside
-`execute` as `tools.opencode.*`. These tools skip the shell round-trip and
+In Code Mode, use the built-in `eisencode` tool namespace first, called inside
+`execute` as `tools.eisencode.*`. These tools skip the shell round-trip and
 handle discovery and authentication; find its tools with Code Mode's `search`,
-for example `search({ namespace: "opencode" })`. For anything they do not cover,
-use the `opencode api` command. It uses the same discovery and authentication
+for example `search({ namespace: "eisencode" })`. For anything they do not cover,
+use the `eisencode api` command. It uses the same discovery and authentication
 flow as the TUI and may start the background service when no compatible healthy
 service is available. It accepts either an HTTP method and path or an OpenAPI
 operation ID.
@@ -202,18 +202,18 @@ operation ID.
 Call an endpoint with an HTTP method and path:
 
 ```sh
-opencode api get /api/info
+eisencode api get /api/info
 ```
 
 Pass a request body with `--data` or `-d`, and additional headers with
 `--header` or `-H`:
 
 ```sh
-opencode api post /api/example --data '{"key":"value"}'
-opencode api get /api/example --header 'X-Example:value'
+eisencode api post /api/example --data '{"key":"value"}'
+eisencode api get /api/example --header 'X-Example:value'
 ```
 
-Request bodies default to `Content-Type: application/json`. When OpenCode is
+Request bodies default to `Content-Type: application/json`. When Eisencode is
 connected to an explicit server instead of its managed background service, use
 the same configured server and authentication context rather than constructing
 an unauthenticated request separately.
@@ -225,23 +225,23 @@ available for code generation and other tooling.
 
 ## [Client](https://eisencode.waivy.dev/docs/build/client)
 
-For questions about connecting an application to OpenCode over the network,
+For questions about connecting an application to Eisencode over the network,
 fetch the full [client guide](https://eisencode.waivy.dev/docs/build/client) before
 answering.
 
-`@eisencode/client` is the generated TypeScript client for the OpenCode HTTP
+`@eisencode/client` is the generated TypeScript client for the Eisencode HTTP
 API. Its methods and types come from the same contract as the API reference.
 The default entrypoint exposes Promise-based resource clients and async
 iterables for streaming endpoints. The `@eisencode/client/effect` entrypoint
-exposes typed Effects, Streams, and decoded OpenCode schema values. Its
+exposes typed Effects, Streams, and decoded Eisencode schema values. Its
 `Service` API can discover, start, stop, and authenticate with the local
 background service from a Node application.
 
 ## [SDK](https://eisencode.waivy.dev/docs/build/sdk)
 
-For questions about embedding OpenCode directly in an application, fetch the
+For questions about embedding Eisencode directly in an application, fetch the
 full [SDK guide](https://eisencode.waivy.dev/docs/build/sdk) before answering. The SDK
-hosts OpenCode in the application without opening an HTTP listener.
+hosts Eisencode in the application without opening an HTTP listener.
 
 Use the [Effect SDK guide](https://eisencode.waivy.dev/docs/build/sdk/effect) for
 Effect applications. For Cloudflare Durable Objects, use the
@@ -249,14 +249,14 @@ Effect applications. For Cloudflare Durable Objects, use the
 
 ## [Troubleshooting](https://eisencode.waivy.dev/docs/troubleshooting)
 
-OpenCode runs a client and a background server. Start by determining whether a
+Eisencode runs a client and a background server. Start by determining whether a
 problem belongs to the client, the shared server, or one project.
 
-- Check the service with `opencode service status` and verify the API with
-  `opencode api get /api/info`.
-- Compare with `opencode --standalone`, which runs the TUI with a private
+- Check the service with `eisencode service status` and verify the API with
+  `eisencode api get /api/info`.
+- Compare with `eisencode --standalone`, which runs the TUI with a private
   server, to isolate shared-service issues.
-- Inspect `~/.local/share/opencode/log/opencode.log`. Filter `role=cli` for
+- Inspect `~/.local/share/eisencode/log/eisencode.log`. Filter `role=cli` for
   client startup and `role=server` for sessions, providers, plugins,
   permissions, and tools.
 - Run one reproduction with `EISENCODE_LOG_LEVEL=DEBUG` when normal logs are not

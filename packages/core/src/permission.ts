@@ -61,7 +61,7 @@ export { Event } from "@eisencode/schema/permission"
  * Rules that settle a request which would otherwise ask, for work nobody is present to answer, such as a schedule's
  * check. A request they do not allow is denied. Configured denies still win, as they are evaluated first.
  */
-export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@opencode/Permission/Unattended", {
+export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@eisencode/Permission/Unattended", {
   defaultValue: () => undefined,
 })
 
@@ -139,7 +139,7 @@ export interface Interface {
   readonly nested: (call: Tool.CallID, parent: Tool.CallID) => Effect.Effect<void, never, Scope.Scope>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Permission") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Permission") {}
 
 interface Pending {
   readonly request: Request

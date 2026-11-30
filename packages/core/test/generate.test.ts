@@ -283,7 +283,7 @@ describe("image and decision generation", () => {
       package: "@eisencode/ai/providers/openai/images",
     }),
     Info.make({
-      ...Info.default(Provider.ID.opencode, ID.make("gpt-image-2.5-sunburst")),
+      ...Info.default(Provider.ID.eisencode, ID.make("gpt-image-2.5-sunburst")),
       type: "image",
       package: "@eisencode/ai/providers/openai/images",
     }),
@@ -340,7 +340,7 @@ describe("image and decision generation", () => {
       ),
     available: (types) => Effect.succeed(catalog.filter((model) => (types ?? ["chat"]).includes(model.type ?? "chat"))),
   })
-  // An OpenCode Console login keeps its server and organization as credential metadata.
+  // An Eisencode Console login keeps its server and organization as credential metadata.
   const mediaIntegrations = Layer.mock(Integration.Service, {
     revision: () => 0,
     connection: {
@@ -702,7 +702,7 @@ function decisionCatalog() {
     api: {
       systemone: {
         base_url: "https://api.typesafe.ai/v1",
-        sdk: { opencodeai: "@eisencode/ai/providers/typesafe-ai/decisions" },
+        sdk: { eisencodeai: "@eisencode/ai/providers/typesafe-ai/decisions" },
         ...(compatibility ? { compatibility } : {}),
       },
     },
@@ -725,7 +725,7 @@ function decisionCatalog() {
               api: {
                 "gemini-decisions": {
                   base_url: "https://gemini.test/v1beta",
-                  sdk: { opencodeai: "@eisencode/ai/providers/google/decisions" },
+                  sdk: { eisencodeai: "@eisencode/ai/providers/google/decisions" },
                 },
               },
             },

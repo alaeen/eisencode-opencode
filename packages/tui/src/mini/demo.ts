@@ -793,7 +793,7 @@ function demoForm(kind: FormKind): { title: string; fields: MiniFormRequest["fie
       {
         key: "authorization",
         type: "external",
-        url: "https://example.com/opencode-demo",
+        url: "https://example.com/eisencode-demo",
         title: "Authorize demo MCP server",
         description: "Complete authorization in your browser",
       },

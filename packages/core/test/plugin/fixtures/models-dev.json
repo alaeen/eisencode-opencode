@@ -31,13 +31,13 @@
           "generate-content": {
             "base_url": "https://api.acme.test/v1",
             "sdk": {
-              "opencodeai": "@eisencode/ai/providers/google"
+              "eisencodeai": "@eisencode/ai/providers/google"
             }
           },
           "interactions": {
             "base_url": "https://api.acme.test/v1beta",
             "sdk": {
-              "opencodeai": "@eisencode/ai/providers/google/interactions"
+              "eisencodeai": "@eisencode/ai/providers/google/interactions"
             }
           }
         }
@@ -80,7 +80,7 @@
         },
         "api": {
           "responses": {
-            "base_url": "https://console.opencode.ai/inference/openai/v1",
+            "base_url": "https://app.eisencode.waivy.dev/inference/openai/v1",
             "sdk": {
               "aisdk": "@ai-sdk/openai"
             }

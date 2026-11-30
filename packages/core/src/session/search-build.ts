@@ -16,7 +16,7 @@ export interface Interface {
   readonly start: Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionSearchBuild") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SessionSearchBuild") {}
 
 /** Pause between transactions so requests waiting on the JS thread or the write lock get a turn. */
 const PAUSE = "5 millis"

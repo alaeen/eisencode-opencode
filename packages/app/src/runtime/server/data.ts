@@ -1,5 +1,5 @@
 import type { Data } from "@eisencode/client/solid"
-import { isSessionNotFoundError, type OpenCodeEvent, type SessionInfo } from "@eisencode/client/promise"
+import { isSessionNotFoundError, type EisencodeEvent, type SessionInfo } from "@eisencode/client/promise"
 import { onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { uuid } from "@eisencode/util/uuid"
@@ -21,7 +21,7 @@ const SESSION_EXECUTION_ENDED = [
   "session.execution.succeeded",
   "session.execution.failed",
   "session.execution.interrupted",
-] satisfies OpenCodeEvent["type"][]
+] satisfies EisencodeEvent["type"][]
 
 export function createDesktopData(input: { data: Data; remove: (sessionID: string) => Promise<void> }) {
   const mutation = createSessionMutations(input.remove)

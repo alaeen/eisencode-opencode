@@ -101,7 +101,7 @@ export interface Interface {
   ) => Effect.Effect<void, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Worktree") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Worktree") {}
 
 const layer = Layer.effect(
   Service,

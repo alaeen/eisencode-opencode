@@ -43,4 +43,4 @@ export interface Interface {
   }) => Effect.Effect<DrainResult, RunError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionRunner") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SessionRunner") {}

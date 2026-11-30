@@ -1,10 +1,10 @@
-import type { OpenCodeEvent } from "@eisencode/client"
+import type { EisencodeEvent } from "@eisencode/client"
 import type { SelectedEvent, SubscribeOptions } from "@eisencode/client/promise/api"
 
-type EventType = Exclude<OpenCodeEvent["type"], "server.connected">
+type EventType = Exclude<EisencodeEvent["type"], "server.connected">
 
 export interface EventDomain {
   readonly subscribe: <Type extends EventType = EventType>(
     options?: SubscribeOptions<Type>,
-  ) => AsyncIterable<SelectedEvent<OpenCodeEvent, Type>>
+  ) => AsyncIterable<SelectedEvent<EisencodeEvent, Type>>
 }

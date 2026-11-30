@@ -183,7 +183,7 @@ export interface Interface {
   readonly handoffPrepared: () => boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Shell") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Shell") {}
 
 export const cleanup = Effect.fn("Shell.cleanup")(function* () {
   const fs = yield* FSUtil.Service
@@ -276,7 +276,7 @@ export interface DaemonInterface {
 }
 
 /** The process daemon's shell commands, owned by the server and grouped by Location. */
-export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@opencode/Shell/Daemon") {}
+export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@eisencode/Shell/Daemon") {}
 
 /** Keeps commands running outside the server and finds them again after it restarts. */
 interface CommandHost<E> {
@@ -1235,11 +1235,11 @@ function splitCharacter(bytes: Buffer, cut: number, running: boolean) {
 function annotate(info: Info) {
   const sessionID = info.metadata.sessionID
   return Effect.annotateCurrentSpan({
-    "opencode.shell.id": info.id,
-    "opencode.shell.command": spanCommand(info.command),
+    "eisencode.shell.id": info.id,
+    "eisencode.shell.command": spanCommand(info.command),
     ...(typeof sessionID === "string" ? { "session.id": sessionID } : {}),
-    ...(info.metadata.background === true ? { "opencode.shell.background": true } : {}),
-    ...(info.status === "running" ? {} : { "opencode.shell.status": info.status }),
+    ...(info.metadata.background === true ? { "eisencode.shell.background": true } : {}),
+    ...(info.status === "running" ? {} : { "eisencode.shell.status": info.status }),
     ...(info.exit === undefined ? {} : { "process.exit.code": info.exit }),
   })
 }

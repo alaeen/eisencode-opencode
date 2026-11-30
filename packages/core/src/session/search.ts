@@ -147,7 +147,7 @@ export interface Interface {
   readonly read: (input: ReadInput) => Effect.Effect<ReadOutput, SessionNotFoundError | MessageNotFoundError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionSearch") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SessionSearch") {}
 
 export const layer = Layer.effect(
   Service,

@@ -5,8 +5,8 @@ import { json } from "./fixture/tui-client"
 type SessionInput = { id?: string; location?: { directory: string } }
 
 const location = {
-  directory: "/tmp/opencode/packages/tui",
-  project: { id: "project", directory: "/tmp/opencode", canonical: "/tmp/opencode" },
+  directory: "/tmp/eisencode/packages/tui",
+  project: { id: "project", directory: "/tmp/eisencode", canonical: "/tmp/eisencode" },
 }
 
 function sessionInfo(record: SessionInput) {

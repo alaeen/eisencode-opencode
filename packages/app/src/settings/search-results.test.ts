@@ -6,7 +6,7 @@ import { rankSettings } from "./search-results"
 
 const strings = new Map(Object.entries({ ...dict, ...en }))
 
-const project = { id: "proj_opencode", name: "eisencode", worktree: "/projects/opencode" }
+const project = { id: "proj_eisencode", name: "eisencode", worktree: "/projects/eisencode" }
 
 const servers: SettingsSearchServer[] = [
   { key: "local", name: "Local server", connected: true, projects: [project] },
@@ -94,7 +94,7 @@ describe("settings search index", () => {
     const withIcon = { ...project, icon: { color: "orange", override: "data:image/png;base64,example" } }
     const items = index({ servers: [{ ...servers[0], projects: [withIcon] }] })
     expect(rankSettings("eisencode", items)[0].projectInfo).toEqual(withIcon)
-    expect(rankSettings("opencode color", items)).toEqual([])
+    expect(rankSettings("eisencode color", items)).toEqual([])
   })
 })
 
@@ -112,11 +112,11 @@ describe("settings search ranking", () => {
   })
 
   test("qualifies project settings by project name on the selected server", () => {
-    expect(rankSettings("opencode name", index()).map((item) => item.view.target)).toEqual(["settings-project-name"])
-    expect(rankSettings("opencode name", index({ selected: "remote" })).map((item) => item.server)).toEqual([
+    expect(rankSettings("eisencode name", index()).map((item) => item.view.target)).toEqual(["settings-project-name"])
+    expect(rankSettings("eisencode name", index({ selected: "remote" })).map((item) => item.server)).toEqual([
       "remote",
     ])
-    expect(rankSettings("opencode skills", index()).map((item) => item.view.subtab)).toEqual(["skills"])
+    expect(rankSettings("eisencode skills", index()).map((item) => item.view.subtab)).toEqual(["skills"])
   })
 
   test("project names alone find projects, including names that are setting labels", () => {
@@ -139,7 +139,7 @@ describe("settings search ranking", () => {
   test("does not search paths or use the Projects category to match unrelated names", () => {
     const items = index({ servers: [{ ...servers[0], projects: [{ ...project, name: "codename" }] }] })
     expect(rankSettings("project name", items).some((item) => item.project)).toBe(false)
-    expect(rankSettings("/projects/opencode", items)).toEqual([])
+    expect(rankSettings("/projects/eisencode", items)).toEqual([])
   })
 
   test("supports synonyms and fuzzy title matches while rejecting unrelated queries", () => {

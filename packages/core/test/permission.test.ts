@@ -110,13 +110,13 @@ function waitForRequest(input: Partial<Permission.AssertInput> = {}) {
 
 test("Permission.site saves a web URL's site as written, and only the URL itself when its site isn't plain", () => {
   expect(Permission.site("https://eisencode.waivy.dev/docs/x?y#z")).toEqual(["https://eisencode.waivy.dev", "https://eisencode.waivy.dev/*"])
-  expect(Permission.site("HTTPS://OpenCode.ai:8443")).toEqual([
-    "HTTPS://OpenCode.ai:8443",
-    "HTTPS://OpenCode.ai:8443/*",
+  expect(Permission.site("HTTPS://Eisencode.ai:8443")).toEqual([
+    "HTTPS://Eisencode.ai:8443",
+    "HTTPS://Eisencode.ai:8443/*",
   ])
   // URL parsers end the site at a backslash, so this goes to evil.com.
-  expect(Permission.site("https://evil.com\\@opencode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
-  for (const url of ["https://eisencode.waivy.dev@evil.com/x", "https://eisencode.waivy.dev\t.evil.com/", "ftp://opencode.ai/x"])
+  expect(Permission.site("https://evil.com\\@eisencode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
+  for (const url of ["https://eisencode.waivy.dev@evil.com/x", "https://eisencode.waivy.dev\t.evil.com/", "ftp://eisencode.ai/x"])
     expect(Permission.site(url)).toEqual([url])
   for (const url of ["https://*/x", "https://*.com/x", "https://eisencode.waivy.dev@evil.com/x?y"])
     expect(Permission.site(url)).toEqual([])
@@ -397,14 +397,14 @@ describe("Permission", () => {
       { action: "shell", resource: "git push*", effect: "ask" },
     ]
     const files = process.platform === "darwin" || process.platform === "win32"
-    expect(Permission.evaluate("edit", ".OPENCODE/plugins/guard.ts", rules).effect).toBe(files ? "ask" : "allow")
+    expect(Permission.evaluate("edit", ".EISENCODE/plugins/guard.ts", rules).effect).toBe(files ? "ask" : "allow")
     expect(Permission.evaluate("read", "Secrets.ENV", rules).effect).toBe(files ? "deny" : "allow")
     // Commands and other resources keep their case outside Windows.
     expect(Permission.evaluate("shell", "GIT PUSH origin dev", rules).effect).toBe(
       process.platform === "win32" ? "ask" : "allow",
     )
-    expect(Wildcard.match(".OPENCODE/x", ".eisencode/*", true)).toBe(true)
-    expect(Wildcard.match(".OPENCODE/x", ".eisencode/*")).toBe(process.platform === "win32")
+    expect(Wildcard.match(".EISENCODE/x", ".eisencode/*", true)).toBe(true)
+    expect(Wildcard.match(".EISENCODE/x", ".eisencode/*")).toBe(process.platform === "win32")
   })
 
   for (const action of ["read", "edit", "external_directory"]) {

@@ -19,7 +19,7 @@ export function icons(channel: string): Plugin {
     })),
   ]
 
-  // Vite's resolved `base`, such as `/opencode/` for `vite build --base=/opencode/`.
+  // Vite's resolved `base`, such as `/eisencode/` for `vite build --base=/eisencode/`.
   let base = "/"
 
   const webManifest = () => ({
@@ -37,7 +37,7 @@ export function icons(channel: string): Plugin {
   const files = () => [...iconFiles, webManifest()]
 
   return {
-    name: "opencode-app:icons",
+    name: "eisencode-app:icons",
     configResolved(config) {
       base = config.base
     },

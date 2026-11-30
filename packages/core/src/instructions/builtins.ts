@@ -19,7 +19,7 @@ export interface Interface {
   readonly load: (input?: { readonly cwd?: Cwd }) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionBuiltIns") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/InstructionBuiltIns") {}
 
 const layer = Layer.effect(
   Service,

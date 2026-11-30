@@ -134,7 +134,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Generate") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Generate") {}
 
 // Image and decision clients are built here, on the shared request executor, so only Generate depends on them.
 export const layer = Layer.effect(
@@ -360,7 +360,7 @@ function resolutionError(ref: Model.Ref, type: string, error: ModelResolver.Erro
       providerID: ref.providerID,
       modelID: ref.id,
       capability: type,
-      message: `${ref.providerID}/${ref.id} has no ${type} API opencode can call (package ${error.package})`,
+      message: `${ref.providerID}/${ref.id} has no ${type} API eisencode can call (package ${error.package})`,
     })
   return new InvalidRequestError({ message: error.message, field: "model" })
 }

@@ -1,14 +1,14 @@
 @import "@eisencode/ui/document-surface.css";
 
 [data-slot="artifact-view"] {
-  --opencode-diffs-bg: var(--v2-background-bg-layer-01);
+  --eisencode-diffs-bg: var(--v2-background-bg-layer-01);
   container-type: inline-size;
   background-color: var(--v2-background-bg-layer-01);
 }
 
 /* Plain text and code sit on the code view's diff background, not the artifact surface. */
 [data-slot="artifact-view"][data-source-only] {
-  --opencode-diffs-bg: var(--color-background-stronger);
+  --eisencode-diffs-bg: var(--color-background-stronger);
   background-color: var(--color-background-stronger);
 }
 

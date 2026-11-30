@@ -1,7 +1,7 @@
 import { NodeHttpClient } from "@effect/platform-node"
 import { homedir } from "node:os"
 import { Browser } from "@eisencode/plugin-browser/rpc"
-import { OpenCode } from "@eisencode/client/effect"
+import { Eisencode } from "@eisencode/client/effect"
 import { SessionID } from "@eisencode/schema/session-id"
 import electron, { type BrowserWindow } from "electron"
 import { Cause, Deferred, Effect, ManagedRuntime, Option, Queue, Schedule, Schema, Stream } from "effect"
@@ -210,7 +210,7 @@ export function createBrowserPane(input: {
       // A server on this machine reaches the same network as this desktop, so its pages browse in the profile. Another
       // server's pages need its network through a proxy, which Chromium sets per partition.
       const shared = server.sameMachine
-      const partition = shared ? input.profile.partition : `opencode-browser-${crypto.randomUUID()}`
+      const partition = shared ? input.profile.partition : `eisencode-browser-${crypto.randomUUID()}`
 
       const remote = shared ? undefined : electron.session.fromPartition(partition)
       const abort = new AbortController()
@@ -271,7 +271,7 @@ export function createBrowserPane(input: {
 
             // The renderer never holds the managed sidecar's password; Node requests bypass
             // the webRequest header injection, so the host resolves the credential here in main.
-            const client = yield* OpenCode.make({ baseUrl: server.url }).pipe(
+            const client = yield* Eisencode.make({ baseUrl: server.url }).pipe(
               Effect.provideService(
                 HttpClient.HttpClient,
                 Object.keys(server.headers).length

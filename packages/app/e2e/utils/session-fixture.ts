@@ -3,7 +3,7 @@ import type { JsonValue, SessionMessageAssistant, SessionMessageInfo } from "@ei
 import { base64Encode } from "@eisencode/util/encode"
 import { createTwoFilesPatch } from "diff"
 import { SERVER, pageMessagesFrom } from "./app"
-import { mockOpenCodeServer, type MockServerConfig } from "./mock-server"
+import { mockEisencodeServer, type MockServerConfig } from "./mock-server"
 
 // A long stress transcript: source (12 turns, links a child), target (72 mixed turns), and child (4 turns).
 
@@ -36,7 +36,7 @@ const targetID = "ses_smoke_target"
 
 const childID = "ses_smoke_child"
 
-const directory = "C:/OpenCode/SmokeProject"
+const directory = "C:/Eisencode/SmokeProject"
 
 const projectID = "proj_smoke_timeline"
 
@@ -434,7 +434,7 @@ export async function installTimelineSettings(page: Page) {
 
 // Each call serves its own copies of the sessions, so creates and renames never leak into other tests.
 export function mockStressTimeline(page: Page, input: Partial<MockServerConfig> = {}) {
-  return mockOpenCodeServer(page, {
+  return mockEisencodeServer(page, {
     sessions: fixture.sessions.map((item) => ({ ...item })),
     provider: fixture.provider,
     directory: fixture.directory,
@@ -449,7 +449,7 @@ export async function installStressSessionTabs(page: Page, input?: { draftID?: s
   await page.addInitScript(
     ({ directory, sessionIDs, dirBase64, server, draftID }) => {
       localStorage.setItem(
-        "opencode.window.browser.dat:tabs",
+        "eisencode.window.browser.dat:tabs",
         JSON.stringify([
           ...sessionIDs.map((sessionId) => ({
             type: "session",

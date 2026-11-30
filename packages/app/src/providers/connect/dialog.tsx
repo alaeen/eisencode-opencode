@@ -294,7 +294,7 @@ const METHOD_ICON = {
 const POPULAR = ["eisen"]
 
 const providerNote = (id: string) => {
-  if (id === "opencode-go") return "dialog.provider.opencodeGo.tagline" as const
+  if (id === "eisencode-go") return "dialog.provider.eisencodeGo.tagline" as const
 }
 
 function ProviderPicker(props: { directory?: string; onSelect: (provider: string) => void; onPrepare?: () => void }) {
@@ -308,7 +308,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
     filter: "",
   })
 
-  // MCP servers are connected and managed from the MCP dialog, not here. OpenCode Go connects through OpenCode, so
+  // MCP servers are connected and managed from the MCP dialog, not here. Eisencode Go connects through Eisencode, so
   // it's only listed for people who already saved a Go key.
   const all = createMemo(() => {
     const query = store.filter.trim().toLowerCase()
@@ -318,7 +318,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
       // eisencode ships one provider: the eisen house series.
       .filter((row) => row.id === "eisen")
       .filter((row) => row.metadata?.source !== "mcp")
-      .filter((row) => row.id !== "opencode-go" || row.connections.some((item) => item.type === "credential"))
+      .filter((row) => row.id !== "eisencode-go" || row.connections.some((item) => item.type === "credential"))
       .filter((row) => !query || `${row.id} ${row.name}`.toLowerCase().includes(query))
   })
 

@@ -23,7 +23,7 @@ export interface Interface {
   readonly intervals: () => Stream.Stream<number>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PluginUpdate") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/PluginUpdate") {}
 
 const layer = Layer.effect(
   Service,

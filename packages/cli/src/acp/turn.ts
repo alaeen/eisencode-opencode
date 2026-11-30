@@ -1,5 +1,5 @@
 import type { CancelNotification, PromptRequest, PromptResponse, RequestError } from "@agentclientprotocol/sdk"
-import type { OpenCodeClient, OpenCodeEvent } from "@eisencode/client/effect"
+import type { EisencodeClient, EisencodeEvent } from "@eisencode/client/effect"
 import { TokenUsage } from "@eisencode/schema/token-usage"
 import {
   Cause,
@@ -50,7 +50,7 @@ export const CancelDrainTimeout = Context.Reference<Duration.Input>("@eisencode/
 
 type Subscription = {
   readonly scope: Scope.Closeable
-  readonly events: Queue.Dequeue<OpenCodeEvent, unknown>
+  readonly events: Queue.Dequeue<EisencodeEvent, unknown>
   readonly askQueue: Queue.Queue<Effect.Effect<void, ACPError.Error | RequestError>>
   readonly settled: Map<string, Deferred.Deferred<void>>
 }
@@ -68,7 +68,7 @@ type Background = {
 }
 
 export const make = Effect.fnUntraced(function* (input: {
-  readonly client: OpenCodeClient
+  readonly client: EisencodeClient
   readonly connection: ACPConnection.Interface
   readonly sessions: ACPSessions.Interface
   readonly catalog: ACPCatalog.Interface

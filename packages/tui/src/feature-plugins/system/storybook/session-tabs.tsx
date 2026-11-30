@@ -32,16 +32,16 @@ type FixtureStatus = ReturnType<SessionTabsController["status"]>
 const FIXTURE_TABS = [
   { sessionID: "fixture-1", title: "Implement session tabs", project: "eisencode" },
   { sessionID: "fixture-2", title: "Investigate rendering", project: "eisencode" },
-  { sessionID: "fixture-3", title: "A deliberately long session title for truncation", project: "opencode-slack" },
+  { sessionID: "fixture-3", title: "A deliberately long session title for truncation", project: "eisencode-slack" },
   { sessionID: "fixture-4", title: "Fix provider state", project: "eisencode" },
-  { sessionID: "fixture-5", title: "Review animation", project: "opencode-slack" },
-  { sessionID: "fixture-6", title: "Untitled behavior", project: "opencode-drive" },
+  { sessionID: "fixture-5", title: "Review animation", project: "eisencode-slack" },
+  { sessionID: "fixture-6", title: "Untitled behavior", project: "eisencode-drive" },
   { sessionID: "fixture-7", title: "Queue follow-up work", project: "eisencode" },
-  { sessionID: "fixture-8", title: "Check narrow layout", project: "opencode-drive" },
+  { sessionID: "fixture-8", title: "Check narrow layout", project: "eisencode-drive" },
   { sessionID: "fixture-9", title: "Profile terminal output", project: "eisencode" },
-  { sessionID: "fixture-10", title: "Handle permission", project: "opencode-slack" },
+  { sessionID: "fixture-10", title: "Handle permission", project: "eisencode-slack" },
   { sessionID: "fixture-11", title: "Run focused tests", project: "eisencode" },
-  { sessionID: "fixture-12", title: "Prepare review", project: "opencode-drive" },
+  { sessionID: "fixture-12", title: "Prepare review", project: "eisencode-drive" },
 ]
 
 const FIXTURE_STATUSES: Record<string, FixtureStatus> = {

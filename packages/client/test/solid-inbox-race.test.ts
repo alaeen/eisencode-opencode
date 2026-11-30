@@ -1,7 +1,7 @@
 import { afterEach, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, type CreateDataInput } from "../src/solid"
-import { OpenCode, type OpenCodeEvent, type SessionInboxItem } from "../src/promise"
+import { Eisencode, type EisencodeEvent, type SessionInboxItem } from "../src/promise"
 
 const item: SessionInboxItem = {
   id: "msg_remote",
@@ -14,7 +14,7 @@ const item: SessionInboxItem = {
 
 function fixture(fetch: (request: Request) => Promise<Response>) {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = Eisencode.make({
     baseUrl: "http://eisencode.local",
     fetch: (input, init) => fetch(input instanceof Request ? input : new Request(input, init)),
   })
@@ -30,12 +30,12 @@ function fixture(fetch: (request: Request) => Promise<Response>) {
         },
       },
     }),
-    emit: (event: OpenCodeEvent) => listeners.forEach((listener) => listener({ name: event.type, details: event })),
+    emit: (event: EisencodeEvent) => listeners.forEach((listener) => listener({ name: event.type, details: event })),
     dispose,
   }))
 }
 
-const enqueued: OpenCodeEvent = {
+const enqueued: EisencodeEvent = {
   id: "evt_enqueued",
   type: "session.inbox.enqueued",
   created: 1,

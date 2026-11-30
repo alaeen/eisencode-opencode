@@ -30,11 +30,11 @@ import { SharedCache } from "../../shared-cache.js"
 import { Skill } from "../../skill.js"
 import { SkillDiscovery } from "../../skill/discovery.js"
 import { WebSearch } from "../../websearch.js"
-import { OpencodeArtifacts } from "./opencode-artifacts.js"
-import { OpencodeWatches } from "./opencode-watches.js"
+import { EisencodeArtifacts } from "./eisencode-artifacts.js"
+import { EisencodeWatches } from "./eisencode-watches.js"
 import { ProviderRefresh } from "./refresh.js"
 
-const clientID = "opencode-cli"
+const clientID = "eisencode-cli"
 const methodID = Integration.MethodID.make("device")
 const Device = Schema.Struct({
   device_code: Schema.String,
@@ -80,11 +80,11 @@ type ConsoleConfig = NonNullable<Effect.Success<ReturnType<typeof fetchConfig>>>
   readonly instructions: (typeof ConsoleInstructions.Type)["instructions"]
   readonly skills: (typeof ConsoleSkills.Type)["skills"]
 }
-const signedOutMessage = "Reconnect OpenCode Console to continue"
+const signedOutMessage = "Reconnect Eisencode Console to continue"
 const ssoMessage = (organization: string | undefined) =>
-  `Sign in with SSO again to use ${organization ?? "your OpenCode Console organization"}`
+  `Sign in with SSO again to use ${organization ?? "your Eisencode Console organization"}`
 
-class SsoRequiredError extends Schema.TaggedError<SsoRequiredError>()("OpencodeConsole.SsoRequired", {
+class SsoRequiredError extends Schema.TaggedError<SsoRequiredError>()("EisencodeConsole.SsoRequired", {
   organization: Schema.optional(Schema.String),
   url: Schema.String,
 }) {
@@ -94,7 +94,7 @@ class SsoRequiredError extends Schema.TaggedError<SsoRequiredError>()("OpencodeC
 }
 
 // The Console session or refresh token was revoked or expired; only a new device login recovers.
-class SignedOutError extends Schema.TaggedError<SignedOutError>()("OpencodeConsole.SignedOut", {}) {
+class SignedOutError extends Schema.TaggedError<SignedOutError>()("EisencodeConsole.SignedOut", {}) {
   override get message() {
     return `${signedOutMessage}.`
   }
@@ -106,7 +106,7 @@ function oauth(http: HttpClient.HttpClient) {
     method: {
       id: methodID,
       type: "oauth",
-      label: "OpenCode account",
+      label: "Eisencode account",
       form: [
         {
           key: "server",
@@ -179,7 +179,7 @@ function oauth(http: HttpClient.HttpClient) {
   } satisfies IntegrationOAuthMethodRegistration
 }
 
-export const OpencodePlugin = define<
+export const EisencodePlugin = define<
   | HttpClient.HttpClient
   | Bus.Service
   | Config.Service
@@ -193,7 +193,7 @@ export const OpencodePlugin = define<
   effect: Effect.fn(function* (ctx) {
     const disableFree = ["1", "true"].includes(process.env.EISENCODE_DISABLE_FREE_MODELS?.toLowerCase() ?? "")
     const client = yield* HttpClient.HttpClient
-    // Every request here goes to the Console, which reads the User-Agent to tell which OpenCode a member runs
+    // Every request here goes to the Console, which reads the User-Agent to tell which Eisencode a member runs
     // and whether it evaluates the policies it is being sent.
     const http = HttpClient.mapRequest(client, HttpClientRequest.setHeader("User-Agent", App.useragent(ctx.app)))
     const config = yield* Config.Service
@@ -205,7 +205,7 @@ export const OpencodePlugin = define<
     const loading = Semaphore.makeUnsafe(1)
     type ActiveConnection = Effect.Success<ReturnType<typeof ctx.integration.connection.active>>
     let snapshot: {
-      // The Console's regular OpenCode config, merged as an integration config layer.
+      // The Console's regular Eisencode config, merged as an integration config layer.
       remote: ConsoleConfig | undefined
       connection: ActiveConnection
       organization: string | undefined
@@ -220,11 +220,11 @@ export const OpencodePlugin = define<
     // Status last reported for the active connection, so inference failures can name the fix.
     let reported: IntegrationConnection.Status | undefined
     let explainers: Effect.Success<ReturnType<typeof ctx.session.hook>>[] = []
-    const watches = yield* OpencodeWatches.make(ctx, http)
-    const artifacts = yield* OpencodeArtifacts.make(ctx, http)
+    const watches = yield* EisencodeWatches.make(ctx, http)
+    const artifacts = yield* EisencodeArtifacts.make(ctx, http)
 
     // Every project signed in to the same workspace shares one fetch, reused while it is younger than `maxAge`.
-    const load = Effect.fn("OpencodePlugin.load")(function* (maxAge: Duration.Input = Duration.minutes(1)) {
+    const load = Effect.fn("EisencodePlugin.load")(function* (maxAge: Duration.Input = Duration.minutes(1)) {
       const connection = yield* ctx.integration.connection.active("eisencode")
       if (!connection) {
         reported = undefined
@@ -243,11 +243,11 @@ export const OpencodePlugin = define<
           // holds back the config and its policies. `SharedCache` already logs the failure.
           const list = <A>(name: string, load: Effect.Effect<ReadonlyArray<A>, unknown>) =>
             cache
-              .get({ key: `opencode-console-${name}:${workspace}`, interval: maxAge, load })
+              .get({ key: `eisencode-console-${name}:${workspace}`, interval: maxAge, load })
               .pipe(Effect.orElseSucceed((): ReadonlyArray<A> => []))
           return cache
             .get({
-              key: `opencode-console:${workspace}`,
+              key: `eisencode-console:${workspace}`,
               interval: maxAge,
               // A sign-in error is Console's answer for this sign-in, so it is shared like a config rather than
               // replaced by the last config, as a network failure is.
@@ -296,7 +296,7 @@ export const OpencodePlugin = define<
             // Only well-formed Console errors change the connection status; anything else may be transient.
             const next = connectionStatus(cause)
             if (next) yield* status(next)
-            yield* Effect.logWarning("failed to load OpenCode provider config", { cause })
+            yield* Effect.logWarning("failed to load Eisencode provider config", { cause })
             // A load that fails for the connection already in place keeps its last config: dropping it
             // would lift organization policy while personal credentials keep working.
             return IntegrationConnection.key(connection) === IntegrationConnection.key(snapshot.connection)
@@ -357,7 +357,7 @@ export const OpencodePlugin = define<
               Effect.flatMap((current) =>
                 current && current.type !== "external"
                   ? Effect.succeed(ConsoleAccess.headers(current))
-                  : Effect.fail(new Error("OpenCode Console is not connected")),
+                  : Effect.fail(new Error("Eisencode Console is not connected")),
               ),
             ),
         })
@@ -368,7 +368,7 @@ export const OpencodePlugin = define<
       const remote = allowed ? next.remote : undefined
       instructions = (remote?.instructions ?? []).map(
         (item) =>
-          new InstructionDiscovery.File({ path: `OpenCode Console instruction ${item.id}`, content: item.content }),
+          new InstructionDiscovery.File({ path: `Eisencode Console instruction ${item.id}`, content: item.content }),
       )
       if (!allowed) consoleSkills = { owner: "", items: [] }
       // Skills download in the background, so startup and config changes never wait on them. The current ones stay
@@ -399,7 +399,7 @@ export const OpencodePlugin = define<
           listed,
           (item) => {
             const input = {
-              key: `opencode-console-skill:${workspace}:${item.slug}`,
+              key: `eisencode-console-skill:${workspace}:${item.slug}`,
               interval: Duration.infinity,
               load: downloadSkill(http, server, item.slug, ConsoleAccess.headers(credential)).pipe(
                 Effect.map((skill) => ({ version: item.version, skill })),
@@ -426,15 +426,15 @@ export const OpencodePlugin = define<
     )
     const search = (providerID: WebSearch.ID, connection: NonNullable<ActiveConnection>) => ({
       id: providerID,
-      name: "OpenCode Web Search",
+      name: "Eisencode Web Search",
       execute: (input: WebSearch.ProviderInput) =>
         Effect.gen(function* () {
           const active = yield* ctx.integration.connection.active("eisencode")
           if (!active || IntegrationConnection.key(active) !== IntegrationConnection.key(connection))
-            return yield* Effect.fail(new Error("OpenCode Console connection changed"))
+            return yield* Effect.fail(new Error("Eisencode Console connection changed"))
           const credential = yield* ctx.integration.connection.resolve(active)
           if (!credential || credential.type === "external")
-            return yield* Effect.fail(new Error("OpenCode Console is not connected"))
+            return yield* Effect.fail(new Error("Eisencode Console is not connected"))
           const metadata = credential.metadata
           const orgID = typeof metadata?.orgID === "string" ? metadata.orgID : undefined
           const token = credential.type === "oauth" ? credential.access : credential.key
@@ -453,12 +453,12 @@ export const OpencodePlugin = define<
             Effect.scoped,
             Effect.timeoutOrElse({
               duration: Duration.seconds(25),
-              orElse: () => Effect.fail(new Error("OpenCode web search request timed out")),
+              orElse: () => Effect.fail(new Error("Eisencode web search request timed out")),
             }),
           )
           if (response.providerID !== providerID) {
             return yield* Effect.fail(
-              new Error(`OpenCode web search returned provider ${response.providerID} instead of ${providerID}`),
+              new Error(`Eisencode web search returned provider ${response.providerID} instead of ${providerID}`),
             )
           }
           return response.results
@@ -479,7 +479,7 @@ export const OpencodePlugin = define<
       if (integrated) ConfigProviderPlugin.integrate(providers, integrated)
     })
     yield* ctx.provider.transform((providers) => {
-      const item = providers.get(Provider.ID.opencode)
+      const item = providers.get(Provider.ID.eisencode)
       if (!item) return
       const hasKey = Boolean(process.env.EISENCODE_API_KEY || snapshot.connection || item.provider.settings?.apiKey)
       providers.update(item.provider.id, (provider) => {
@@ -490,7 +490,7 @@ export const OpencodePlugin = define<
       })
     })
     yield* ctx.model.transform((models) => {
-      const item = models.provider.get(Provider.ID.opencode)
+      const item = models.provider.get(Provider.ID.eisencode)
       if (!item) return
       const hasKey = Boolean(
         process.env.EISENCODE_API_KEY ||
@@ -519,7 +519,7 @@ export const OpencodePlugin = define<
       consoleSkills.items.forEach((item) => editor.add(item.skill, item.files))
     })
 
-    const apply = Effect.fn("OpencodePlugin.apply")(function* (next: typeof snapshot) {
+    const apply = Effect.fn("EisencodePlugin.apply")(function* (next: typeof snapshot) {
       snapshot = next
       yield* publish(next)
       yield* guard(next)
@@ -559,10 +559,10 @@ export const OpencodePlugin = define<
         )
       })
     // Hooks are scoped per provider so requests to unrelated providers skip the HTTP hook path.
-    const guard = Effect.fn("OpencodePlugin.guard")(function* (next: typeof snapshot) {
+    const guard = Effect.fn("EisencodePlugin.guard")(function* (next: typeof snapshot) {
       yield* Effect.forEach(explainers, (registration) => registration.dispose, { discard: true })
       explainers = yield* Effect.forEach(
-        next.connection ? new Set([Provider.ID.opencode, ...Object.keys(next.remote?.providers ?? {})]) : [],
+        next.connection ? new Set([Provider.ID.eisencode, ...Object.keys(next.remote?.providers ?? {})]) : [],
         (providerID) => ctx.session.hook("http.response", explain, { providerID }).pipe(Scope.provide(scope)),
       )
     })
@@ -608,9 +608,9 @@ function fetchConfig(http: HttpClient.HttpClient, value: Credential.Key | Creden
                 url: yield* ssoUrl(ConsoleAccess.server(value), body.value.connectionId),
               })
           }
-          const watches = response.headers[OpencodeWatches.header] !== undefined
+          const watches = response.headers[EisencodeWatches.header] !== undefined
           const lists = response.headers[listsHeader] !== undefined
-          const artifacts = response.headers[OpencodeArtifacts.header] !== undefined
+          const artifacts = response.headers[EisencodeArtifacts.header] !== undefined
           const body = yield* HttpClientResponse.filterStatusOk(response).pipe(Effect.flatMap((ok) => ok.json))
           return { ...(yield* Schema.decodeUnknownEffect(ConfigIntegration.Remote)(body)), watches, lists, artifacts }
         }),
@@ -793,7 +793,7 @@ function normalizeServer(input: unknown) {
       return `${url.origin}${url.pathname.replace(/\/+$/, "")}`
     },
     catch: (cause) =>
-      new Error(`Invalid OpenCode server URL: ${cause instanceof Error ? cause.message : String(cause)}`),
+      new Error(`Invalid Eisencode server URL: ${cause instanceof Error ? cause.message : String(cause)}`),
   })
 }
 
@@ -836,7 +836,7 @@ function credential(http: HttpClient.HttpClient, server: string, token: typeof T
         ? orgs.toSorted((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))[0]
         : orgs.find((org) => org.id === token.org_id)
     if (token.org_id != null && !org) {
-      return yield* Effect.fail(new Error(`OpenCode organization not found: ${token.org_id}`))
+      return yield* Effect.fail(new Error(`Eisencode organization not found: ${token.org_id}`))
     }
     return Credential.OAuth.make({
       type: "oauth" as const,

@@ -105,7 +105,7 @@ export interface Interface {
   readonly write: (input: WriteInput) => Effect.Effect<Write>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/FileSystem") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/FileSystem") {}
 
 const mapMissing = <A>(
   effect: Effect.Effect<A, Environment.NotFound | Environment.WrongKind | Environment.Failed>,

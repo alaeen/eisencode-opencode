@@ -84,7 +84,7 @@ describe("upgrade command", () => {
 })
 
 async function cli(args: string[], env: Record<string, string> = {}, entry = "fixture/upgrade.ts") {
-  const root = await mkdtemp(path.join(os.tmpdir(), "opencode-upgrade-"))
+  const root = await mkdtemp(path.join(os.tmpdir(), "eisencode-upgrade-"))
   try {
     const child = Bun.spawn(
       [process.execPath, "--define", 'EISENCODE_VERSION="0.0.0-beta-old"', path.join(import.meta.dir, entry), ...args],

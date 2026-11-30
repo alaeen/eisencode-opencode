@@ -53,7 +53,7 @@ const dev = {
 export default bench({
   targets: {
     // The installed app by its strobe.json profile. Compare two packaged builds with
-    // `--base exe:<path> --head exe:<path>`, or channels with `--base app:opencode-beta`.
+    // `--base exe:<path> --head exe:<path>`, or channels with `--base app:eisencode-beta`.
     // Launches keep the GPU shader caches earlier launches of the same build compiled (strobe's `gpuCache: "warm"`),
     // as a returning user's machine has them.
     desktop: app("eisencode"),
@@ -62,10 +62,10 @@ export default bench({
     install: app("eisencode", { gpuCache: "cold" }),
     // A contributor's `bun dev:desktop` in each variant's checkout, isolated under the launch's home.
     dev: command("bun dev:desktop", {
-      unset: ["OPENCODE_*", "OTEL_*", "SENTRY_*"],
+      unset: ["EISENCODE_*", "OTEL_*", "SENTRY_*"],
       env: {
         EISENCODE_CONFIG_DIR: "{home}/config",
-        EISENCODE_DB: "{home}/data/opencode.db",
+        EISENCODE_DB: "{home}/data/eisencode.db",
         EISENCODE_TEST_HOME: "{home}/home",
         EISENCODE_TEST_ONBOARDING: "0",
         EISENCODE_DESKTOP_TEST_ROOT: "{home}",
@@ -128,10 +128,10 @@ export default bench({
           for (const dir of ["data", "config", "cache", "state", "desktop", "session", "home"])
             mkdirSync(join(root, dir), { recursive: true })
           writeFileSync(
-            join(root, "desktop", "opencode.settings"),
+            join(root, "desktop", "eisencode.settings"),
             JSON.stringify({ firstLaunchOnboardingComplete: true }),
           )
-          writeFileSync(join(root, "desktop", "opencode.global.dat"), JSON.stringify({ language: '{"locale":"en"}' }))
+          writeFileSync(join(root, "desktop", "eisencode.global.dat"), JSON.stringify({ language: '{"locale":"en"}' }))
           devHome = root
         },
       },
@@ -153,12 +153,12 @@ function skipOnboarding(ctx: LaunchContext<unknown>) {
   const name = basename(ctx.exe!, ".exe")
 
   const id = /beta/i.test(name)
-    ? "ai.opencode.desktop.beta"
+    ? "ai.eisencode.desktop.beta"
     : /dev/i.test(name)
-      ? "ai.opencode.desktop.dev"
-      : "ai.opencode.desktop"
+      ? "ai.eisencode.desktop.dev"
+      : "ai.eisencode.desktop"
 
-  const file = join(ctx.home!, "AppData", "Roaming", id, "opencode.settings")
+  const file = join(ctx.home!, "AppData", "Roaming", id, "eisencode.settings")
   const settings = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}
 
   if (settings.firstLaunchOnboardingComplete) return
@@ -179,7 +179,7 @@ async function warmService(ctx: LaunchContext<unknown>) {
   const resources =
     process.platform === "darwin" ? join(dirname(ctx.exe!), "..", "Resources") : join(dirname(ctx.exe!), "resources")
 
-  const cli = join(resources, process.platform === "win32" ? "opencode-cli.exe" : "opencode-cli")
+  const cli = join(resources, process.platform === "win32" ? "eisencode-cli.exe" : "eisencode-cli")
   const child = spawn(cli, ["serve", "--service"], { env: ctx.env!, detached: true, stdio: "ignore" })
   child.unref()
 

@@ -5,8 +5,8 @@
   "type": "module",
   "license": "MIT",
   "bin": {
-    "eisencode": "./bin/opencode.cjs",
-    "opencode2": "./bin/opencode2.cjs"
+    "eisencode": "./bin/eisencode.cjs",
+    "eisencode2": "./bin/eisencode2.cjs"
   },
   "files": [
     "bin"
@@ -84,7 +84,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/eisen0xx/eisencode-eisencode.git",
     "directory": "packages/cli"
   }
 }

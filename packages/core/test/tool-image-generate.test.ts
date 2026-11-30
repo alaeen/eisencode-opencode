@@ -15,7 +15,7 @@ import { Session } from "@eisencode/core/session"
 import { SessionEvent } from "@eisencode/core/session/event"
 import { Tool } from "@eisencode/core/tool"
 import { ImageGenerateTool } from "@eisencode/core/tool/plugin/image-generate"
-import { OpenCodeTools } from "@eisencode/core/tool/plugin/opencode"
+import { EisencodeTools } from "@eisencode/core/tool/plugin/eisencode"
 import { Document, Event, Info } from "@eisencode/schema/config"
 import { ConfigExperimental } from "@eisencode/schema/config/experimental"
 import type { ImageRequest, ImageResult } from "@eisencode/schema/generate"
@@ -104,7 +104,7 @@ const setup = (providerID = "test") =>
     const location = yield* Location.Service
     const host = yield* PluginHost.make(plugins, "test")
     yield* ImageGenerateTool.Plugin.effect(host)
-    yield* OpenCodeTools.Plugin.effect(host)
+    yield* EisencodeTools.Plugin.effect(host)
     const session = yield* sessions.create({
       location: Location.Ref.make({ directory: location.directory }),
       model: Model.Ref.make({ providerID: Provider.ID.make(providerID), id: Model.ID.make("chat") }),

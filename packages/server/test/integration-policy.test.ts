@@ -8,7 +8,7 @@ import { pluginsLoaded } from "./fixture/routes"
 
 it.live("integration policy filters /connect and blocks denied integrations and providers", () =>
   Effect.gen(function* () {
-    const tmp = yield* tmpdirScoped("opencode-integration-policy-")
+    const tmp = yield* tmpdirScoped("eisencode-integration-policy-")
     const context = yield* Layer.build(
       createRoutes({
         password: "secret",
@@ -32,7 +32,7 @@ it.live("integration policy filters /connect and blocks denied integrations and 
               { action: "integration.connect", resource: "*", effect: "deny" },
               { action: "integration.connect", resource: "eisencode", effect: "allow" },
               { action: "integration.use", resource: "*", effect: "deny" },
-              { action: "integration.use", resource: "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", effect: "allow" },
+              { action: "integration.use", resource: "eisencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", effect: "allow" },
             ],
           }),
         },
@@ -49,7 +49,7 @@ it.live("integration policy filters /connect and blocks denied integrations and 
           new Request(url, {
             method,
             headers: {
-              authorization: `Basic ${btoa("opencode:secret")}`,
+              authorization: `Basic ${btoa("eisencode:secret")}`,
               ...(body === undefined ? {} : { "content-type": "application/json" }),
             },
             body: body === undefined ? undefined : JSON.stringify(body),

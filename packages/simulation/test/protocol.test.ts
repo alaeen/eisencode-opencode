@@ -66,15 +66,15 @@ test("decodes ui.matches text params", () => {
       jsonrpc: "2.0",
       id: 1,
       method: "ui.matches",
-      params: { text: "OpenCode [ready].*" },
+      params: { text: "Eisencode [ready].*" },
     }),
-  ).toMatchObject({ method: "ui.matches", params: { text: "OpenCode [ready].*" } })
+  ).toMatchObject({ method: "ui.matches", params: { text: "Eisencode [ready].*" } })
   expect(() =>
     Frontend.decodeRequest({
       jsonrpc: "2.0",
       id: 1,
       method: "ui.matches",
-      params: { pattern: "OpenCode.*" },
+      params: { pattern: "Eisencode.*" },
     }),
   ).toThrow()
 })
@@ -119,7 +119,7 @@ test("decodes semantic UI snapshots", () => {
   const decode = Schema.decodeUnknownSync(Frontend.SemanticSnapshot)
   expect(
     decode({
-      format: "opencode-ui-snapshot-v1",
+      format: "eisencode-ui-snapshot-v1",
       nodes: [
         {
           id: "session.permission",
@@ -133,7 +133,7 @@ test("decodes semantic UI snapshots", () => {
   ).toMatchObject({ nodes: [{ role: "dialog", expanded: false }] })
   expect(() =>
     decode({
-      format: "opencode-ui-snapshot-v1",
+      format: "eisencode-ui-snapshot-v1",
       nodes: [{ id: "", role: "dialog", element: 0 }],
     }),
   ).toThrow()
@@ -152,7 +152,7 @@ test("decodes semantic UI snapshots", () => {
       { id: "second", parent: "first", role: "option", element: 2 },
     ],
   ])
-    expect(() => decode({ format: "opencode-ui-snapshot-v1", nodes })).toThrow()
+    expect(() => decode({ format: "eisencode-ui-snapshot-v1", nodes })).toThrow()
 })
 
 test("decodes the simulated tool lifecycle", () => {
@@ -246,7 +246,7 @@ test("decodes the simulated tool lifecycle", () => {
 })
 
 const params: Handshake.Params = {
-  client: { name: "opencode-drive", version: "test" },
+  client: { name: "eisencode-drive", version: "test" },
   expectedRole: "ui",
   offeredVersions: [1],
   requiredCapabilities: ["ui.state"],

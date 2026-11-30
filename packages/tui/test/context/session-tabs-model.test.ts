@@ -18,8 +18,8 @@ import {
 
 describe("session tabs", () => {
   test("appends the branch to the project detail", () => {
-    expect(sessionTabDetail("eisencode", "feature/sidebar", "main", true)).toBe("opencode ⎇ feature/sidebar")
-    expect(sessionTabDetail("eisencode", "feature/sidebar", undefined, true)).toBe("opencode ⎇ feature/sidebar")
+    expect(sessionTabDetail("eisencode", "feature/sidebar", "main", true)).toBe("eisencode ⎇ feature/sidebar")
+    expect(sessionTabDetail("eisencode", "feature/sidebar", undefined, true)).toBe("eisencode ⎇ feature/sidebar")
     expect(sessionTabDetail("eisencode", "feature/sidebar", "main", false)).toBe("eisencode")
     expect(sessionTabDetail("eisencode", "main", "main", true)).toBe("eisencode")
     expect(sessionTabDetail("eisencode", undefined, "main", true)).toBe("eisencode")

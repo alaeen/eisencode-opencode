@@ -79,7 +79,7 @@ export function SessionContextUsage(props: {
     if (spent() > 0) return true
     const ref = info()?.model ?? messages().findLast((item) => item.type === "assistant")?.model
 
-    if (ref?.providerID === "opencode-go") return false
+    if (ref?.providerID === "eisencode-go") return false
     const model = ref ? catalogModel(props.session, ref)?.model : undefined
 
     if (!model) return true

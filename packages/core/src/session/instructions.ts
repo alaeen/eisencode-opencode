@@ -24,7 +24,7 @@ export interface Interface {
   }) => Effect.Effect<void, MessageDecodeError | FSUtil.Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/SessionInstructions") {}
 
 const layer = Layer.effect(
   Service,

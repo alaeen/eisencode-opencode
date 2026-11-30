@@ -356,21 +356,21 @@ describe("Session.shell", () => {
 
       const create = spans.find((span) => span.name === "Shell.create")
       const result = spans.find((span) => span.name === "Shell.result")
-      const shellID = create?.attributes.get("opencode.shell.id")
+      const shellID = create?.attributes.get("eisencode.shell.id")
       expect(shellID).toBeString()
       expect(truncated.isWellFormed()).toBe(true)
       expect(Object.fromEntries(create?.attributes ?? [])).toEqual({
-        "opencode.shell.id": shellID,
-        "opencode.shell.command": truncated,
+        "eisencode.shell.id": shellID,
+        "eisencode.shell.command": truncated,
         "session.id": fixture.created.id,
-        "opencode.shell.background": true,
+        "eisencode.shell.background": true,
       })
       expect(Object.fromEntries(result?.attributes ?? [])).toEqual({
-        "opencode.shell.id": shellID,
-        "opencode.shell.command": truncated,
+        "eisencode.shell.id": shellID,
+        "eisencode.shell.command": truncated,
         "session.id": fixture.created.id,
-        "opencode.shell.background": true,
-        "opencode.shell.status": "exited",
+        "eisencode.shell.background": true,
+        "eisencode.shell.status": "exited",
         "process.exit.code": 3,
       })
     }),

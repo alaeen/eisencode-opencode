@@ -91,7 +91,7 @@ export interface Interface {
   readonly ensure: (input: EnsureInput) => Effect.Effect<Result, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/RepositoryCache") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/RepositoryCache") {}
 
 export const isError: (error: unknown) => error is Error = Schema.is(
   Schema.Union([

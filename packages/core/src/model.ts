@@ -84,7 +84,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly small: (providerID: Provider.ID) => Effect.Effect<Info | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Model") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Model") {}
 
 type Data = {
   models: Map<Provider.ID, ReadonlyMap<ID, Info>>
@@ -230,10 +230,10 @@ const layer = Layer.effect(
         )
         // eisencode: only the eisen series is offered. Upstream free models (including
         // Big Pickle) must never surface in the branded product.
-        byProvider.delete(Provider.ID.opencode)
-        byProvider.delete(Provider.ID.make("opencode-go"))
+        byProvider.delete(Provider.ID.eisencode)
+        byProvider.delete(Provider.ID.make("eisencode-go"))
         if (disableFree)
-          for (const providerID of [Provider.ID.opencode, Provider.ID.make("opencode-go")])
+          for (const providerID of [Provider.ID.eisencode, Provider.ID.make("eisencode-go")])
             byProvider.get(providerID)?.forEach((model, id, models) => {
               if (!model.cost.some((cost) => cost.input > 0)) models.delete(id)
             })
@@ -342,7 +342,7 @@ const layer = Layer.effect(
 
 export const node = makeLocationNode({ service: Service, layer, deps: [Provider.node, Bus.node, Location.node] })
 
-// Signed out, only free OpenCode models are enabled. Clients default to the first available model, so keep
+// Signed out, only free Eisencode models are enabled. Clients default to the first available model, so keep
 // these free models ahead of each new free launch instead of letting release order pick the default.
 const PREFERRED_FREE = [
   "big-pickle",
@@ -352,7 +352,7 @@ const PREFERRED_FREE = [
 
 function preferFree(models: Info[]) {
   const freeOnly = models.every(
-    (model) => model.providerID === Provider.ID.opencode && !model.cost.some((cost) => cost.input > 0),
+    (model) => model.providerID === Provider.ID.eisencode && !model.cost.some((cost) => cost.input > 0),
   )
   if (!freeOnly) return models
   const picks = PREFERRED_FREE.flatMap((id) => models.find((model) => model.id === id) ?? [])

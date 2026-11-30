@@ -388,16 +388,16 @@ it.live("discovers exported specifiers from the resolved tree even when dist/ ex
     expect(res1).toBe(res2)
 
     const winFilter = createForeignPackageFilter([
-      "C:\\runner\\_work\\opencode\\node_modules\\.bun\\effect@4.0.0-rc.112\\node_modules\\effect",
+      "C:\\runner\\_work\\eisencode\\node_modules\\.bun\\effect@4.0.0-rc.112\\node_modules\\effect",
     ])
     expect(
       winFilter.test(
-        "C:\\runner\\_work\\opencode\\node_modules\\.bun\\effect@4.0.0-rc.112\\node_modules\\effect\\dist\\index.js",
+        "C:\\runner\\_work\\eisencode\\node_modules\\.bun\\effect@4.0.0-rc.112\\node_modules\\effect\\dist\\index.js",
       ),
     ).toBe(false)
     expect(
       winFilter.test(
-        "C:/runner/_work/opencode/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+        "C:/runner/_work/eisencode/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
       ),
     ).toBe(false)
     expect(winFilter.test("C:\\Users\\plugin\\node_modules\\effect\\dist\\index.js")).toBe(true)
@@ -444,7 +444,7 @@ it.live("loads a GUI-only package under its package name without running it, and
     yield* Effect.promise(() =>
       writeFiles(directory.path, {
         "gui/package.json": JSON.stringify({
-          name: "opencode-acme-gui",
+          name: "eisencode-acme-gui",
           exports: { "./gui-experimental": "./dist/gui-experimental.cjs" },
         }),
         "gui/dist/gui-experimental.cjs": evaluated,
@@ -456,7 +456,7 @@ it.live("loads a GUI-only package under its package name without running it, and
 
     const loaded = yield* modules.load({ type: "add", target: gui, options: { region: "eu" } })
     expect(loaded).toMatchObject({
-      id: "opencode-acme-gui",
+      id: "eisencode-acme-gui",
       features: { gui: true },
       gui: { options: { region: "eu" } },
       source: { type: "local", path: gui },
@@ -470,7 +470,7 @@ it.live("loads a GUI-only package under its package name without running it, and
     yield* plugins.awaitActivation
     expect((yield* plugins.list()).filter((plugin) => plugin.source.type === "local")).toEqual([
       {
-        id: Plugin.ID.make("opencode-acme-gui"),
+        id: Plugin.ID.make("eisencode-acme-gui"),
         source: { type: "local", path: gui },
         state: { status: "active" },
         features: { gui: true },

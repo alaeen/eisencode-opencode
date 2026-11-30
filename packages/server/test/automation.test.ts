@@ -1,7 +1,7 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode } from "@eisencode/client"
+import { Eisencode } from "@eisencode/client"
 import { Effect } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -10,7 +10,7 @@ import { ServerProcess } from "../src/process"
 import { startServer } from "./fixture/server"
 
 const client = (handler: (request: Request) => Promise<Response>) =>
-  OpenCode.make({
+  Eisencode.make({
     baseUrl: "http://eisencode.local",
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
@@ -23,7 +23,7 @@ it.live(
   "manages automations through the experimental API when enabled and honors a project automations override",
   () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-automation-api-")).path
+      const dir = (yield* tmpdirScoped("eisencode-automation-api-")).path
       const global = path.join(dir, "global")
       const enabled = path.join(dir, "enabled")
       const ask = path.join(dir, "ask")
@@ -35,7 +35,7 @@ it.live(
       })
       const handler = yield* ServerFetch.make({
         app: { version: "test" },
-        database: { path: path.join(dir, "opencode.db") },
+        database: { path: path.join(dir, "eisencode.db") },
         config: { directory: global, project: true, claude: false },
         models: { fetch: false },
         fs: { filewatcher: false },
@@ -209,9 +209,9 @@ it.live(
 
 it.live("runs due automations in standalone ServerProcess.start without lifecycle", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-automation-serve-")).path
+    const dir = (yield* tmpdirScoped("eisencode-automation-serve-")).path
     const server = yield* startServer(dir)
-    const api = OpenCode.make({ baseUrl: server.base, headers: server.headers })
+    const api = Eisencode.make({ baseUrl: server.base, headers: server.headers })
 
     yield* Effect.promise(async () => {
       const session = await api.session.create({ location: { directory: dir } })
@@ -245,7 +245,7 @@ it.live("runs due automations in standalone ServerProcess.start without lifecycl
 
 it.live("starts one child for a due automation when two servers share a database", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-automation-leader-")).path
+    const dir = (yield* tmpdirScoped("eisencode-automation-leader-")).path
     const dbPath = path.join(dir, "shared.db")
     yield* Effect.promise(() =>
       fs.writeFile(
@@ -295,9 +295,9 @@ it.live("starts one child for a due automation when two servers share a database
       })
     const [first] = yield* Effect.all([boot(), boot()], { concurrency: 2 })
     const base = `http://127.0.0.1:${"port" in first.address ? first.address.port : 0}`
-    const api = OpenCode.make({
+    const api = Eisencode.make({
       baseUrl: base,
-      headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+      headers: { authorization: `Basic ${btoa("eisencode:secret")}` },
     })
 
     yield* Effect.promise(async () => {

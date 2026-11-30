@@ -205,7 +205,7 @@ function TouchComposer(props: { state: State }) {
       <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-3" data-scrollable>
         <Show
           when={!session.fresh}
-          fallback={<p class="m-auto text-14-regular text-v2-text-text-faint">New session · opencode / dev</p>}
+          fallback={<p class="m-auto text-14-regular text-v2-text-text-faint">New session · eisencode / dev</p>}
         >
           <p class="text-14-regular text-v2-text-text-base">
             Recorded the session-layer split as deferred, so it won't come up again as an open question.
@@ -288,7 +288,7 @@ function TouchStates(props: { state: State }) {
 }
 
 export default {
-  title: "OpenCode/Composer/Touch",
+  title: "Eisencode/Composer/Touch",
   parameters: { layout: "fullscreen" },
   args: { state: "steer" },
   argTypes: { state: { control: "select", options: states.map((state) => state.id) } },

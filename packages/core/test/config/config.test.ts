@@ -187,7 +187,7 @@ describe("Config", () => {
     Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
       Effect.flatMap((tmp) => {
         // The location sits BENEATH the global config dir, so the upward walk
-        // reaches the global opencode.json as a direct file.
+        // reaches the global eisencode.json as a direct file.
         const global = path.join(tmp.path, "global")
         const project = path.join(global, "plugins", "demo")
         return Effect.promise(async () => {
@@ -252,7 +252,7 @@ describe("Config", () => {
   it.live("discovers the global config directory once when the project walk reaches it", () =>
     Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
       Effect.flatMap((tmp) => {
-        // The global config dir is the project's own .opencode (as isolated
+        // The global config dir is the project's own .eisencode (as isolated
         // hosts pin EISENCODE_CONFIG_DIR), and the location is the project under
         // a symlinked spelling, so the walk reaches the same directory under a
         // different string than the global root.
@@ -272,7 +272,7 @@ describe("Config", () => {
           ).toEqual([global])
           expect(
             (yield* watcher.subscriptions()).filter((subscription) =>
-              subscription.path.includes(`${path.sep}.opencode${path.sep}`),
+              subscription.path.includes(`${path.sep}.eisencode${path.sep}`),
             ),
           ).toEqual([])
         })
@@ -353,9 +353,9 @@ describe("Config", () => {
 
   test("resolves the system configuration directory per platform", () => {
     expect(ConfigDiscovery.systemDirectory("darwin", {})).toBe(
-      AbsolutePath.make("/Library/Application Support/opencode"),
+      AbsolutePath.make("/Library/Application Support/eisencode"),
     )
-    expect(ConfigDiscovery.systemDirectory("linux", {})).toBe(AbsolutePath.make("/etc/opencode"))
+    expect(ConfigDiscovery.systemDirectory("linux", {})).toBe(AbsolutePath.make("/etc/eisencode"))
     expect(ConfigDiscovery.systemDirectory("win32", { ProgramData: "D:\\ProgramData" })).toBe(
       AbsolutePath.make(path.join("D:\\ProgramData", "eisencode")),
     )
@@ -366,8 +366,8 @@ describe("Config", () => {
 
   test("resolves macOS managed preferences with user-specific profiles first", () => {
     expect(ConfigDiscovery.preferencePaths("alice")).toEqual([
-      AbsolutePath.make(path.join("/Library/Managed Preferences", "alice", "ai.opencode.managed.plist")),
-      AbsolutePath.make("/Library/Managed Preferences/ai.opencode.managed.plist"),
+      AbsolutePath.make(path.join("/Library/Managed Preferences", "alice", "ai.eisencode.managed.plist")),
+      AbsolutePath.make("/Library/Managed Preferences/ai.eisencode.managed.plist"),
     ])
   })
 
@@ -377,8 +377,8 @@ describe("Config", () => {
         ConfigDiscovery.stripPreferenceMetadata(
           JSON.stringify({
             PayloadDisplayName: "eisencode",
-            PayloadIdentifier: "ai.opencode.managed",
-            PayloadType: "ai.opencode.managed",
+            PayloadIdentifier: "ai.eisencode.managed",
+            PayloadType: "ai.eisencode.managed",
             PayloadUUID: "00000000-0000-0000-0000-000000000000",
             PayloadVersion: 1,
             _manualProfile: true,
@@ -567,7 +567,7 @@ describe("Config", () => {
         const global = path.join(tmp.path, "global")
         const project = path.join(tmp.path, "project")
         const allowed = "org_allowed"
-        const opencode = Integration.ID.make("eisencode")
+        const eisencode = Integration.ID.make("eisencode")
         const origin = "https://ai.acme.com"
         const credentialID = Credential.ID.create()
         let org = "org_personal"
@@ -587,7 +587,7 @@ describe("Config", () => {
               Effect.succeed(
                 new Credential.Info({
                   id,
-                  integrationID: opencode,
+                  integrationID: eisencode,
                   label: "Console",
                   value: Credential.Key.make({ type: "key", key: "secret", metadata: { orgID: org } }),
                 }),
@@ -628,7 +628,7 @@ describe("Config", () => {
               JSON.stringify({
                 policies: [
                   { action: "integration.use", resource: "*", effect: "deny" },
-                  { action: "integration.use", resource: `opencode#${allowed}`, effect: "allow" },
+                  { action: "integration.use", resource: `eisencode#${allowed}`, effect: "allow" },
                 ],
               }),
             ),
@@ -639,9 +639,9 @@ describe("Config", () => {
               const config = yield* Config.Service
               const install = () =>
                 config.integration!(
-                  opencode,
+                  eisencode,
                   ConfigIntegration.make({
-                    integrationID: opencode,
+                    integrationID: eisencode,
                     connection: { type: "credential", id: credentialID, label: "Console", method: "key" },
                     organization: org,
                     info: decodeInfo({
@@ -657,7 +657,7 @@ describe("Config", () => {
                 { servers: [], policies: 1 },
               ])
               org = allowed
-              yield* config.integration!(opencode, undefined)
+              yield* config.integration!(eisencode, undefined)
               yield* install()
               expect(supplied(yield* config.entries())).toEqual([
                 { servers: ["docs"], policies: 1 },
@@ -872,7 +872,7 @@ describe("Config", () => {
       Effect.gen(function* () {
         const real = path.join(tmp.path, "real")
         const link = path.join(tmp.path, "link")
-        const file = path.join(real, process.platform === "linux" ? "eisencode.json" : "OpenCode.JSON")
+        const file = path.join(real, process.platform === "linux" ? "eisencode.json" : "Eisencode.JSON")
         yield* Effect.promise(async () => {
           await fs.mkdir(real)
           await fs.symlink(real, link, "junction")
@@ -1145,7 +1145,7 @@ describe("Config", () => {
         port: 0,
         fetch(request) {
           const url = new URL(request.url)
-          if (url.pathname === "/.well-known/opencode") {
+          if (url.pathname === "/.well-known/eisencode") {
             if (manifestStatus !== 200) return new Response("Unavailable", { status: manifestStatus })
             return Response.json({
               auth: { command: ["login"], env: "TOKEN" },
@@ -1719,7 +1719,7 @@ describe("Config", () => {
     ),
   )
 
-  it.live("loads opencode JSON and JSONC files from lowest to highest priority", () =>
+  it.live("loads eisencode JSON and JSONC files from lowest to highest priority", () =>
     Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
       Effect.flatMap((tmp) =>
         Effect.gen(function* () {
@@ -1791,7 +1791,7 @@ describe("Config", () => {
                             "headers": {
                               "Authorization": "Bearer {env:EISENCODE_TEST_MCP_TOKEN}",
                               "X-Token": "{file:token.txt}",
-                              "X-Missing": "Bearer {file:~/.opencode-test-missing/key}",
+                              "X-Missing": "Bearer {file:~/.eisencode-test-missing/key}",
                               "X-Folder": "{file:.}"
                             }
                           }

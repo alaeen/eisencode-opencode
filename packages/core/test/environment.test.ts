@@ -115,7 +115,7 @@ environmentConformance("memory environment", () =>
 environmentConformance("local environment", () =>
   Effect.gen(function* () {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
-    const tmp = yield* Effect.promise(() => tmpdir("opencode-local-environment-"))
+    const tmp = yield* Effect.promise(() => tmpdir("eisencode-local-environment-"))
     return {
       files: makeFiles(makeLocalDriver(spawner)),
       root: tmp.path,
@@ -138,7 +138,7 @@ environmentConformance(
   () =>
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
-      const tmp = yield* Effect.promise(() => tmpdir("opencode-environment-"))
+      const tmp = yield* Effect.promise(() => tmpdir("eisencode-environment-"))
       return {
         files: execDefaults(spawner),
         root: tmp.path,

@@ -2,13 +2,13 @@
 // session streams tool progress and child sessions update in the background.
 import { bench, web } from "@hona/strobe"
 import { base64Encode } from "@eisencode/util/encode"
-import type { OpenCodeEvent, SessionMessageAssistantTool, SessionMessageInfo } from "@eisencode/client/promise"
-import { mockOpenCodeServer } from "../e2e/utils/mock-server"
+import type { EisencodeEvent, SessionMessageAssistantTool, SessionMessageInfo } from "@eisencode/client/promise"
+import { mockEisencodeServer } from "../e2e/utils/mock-server"
 import { cached } from "./fixtures/mock"
 import { eventSource } from "./fixtures/events"
 import { composer, timeline } from "./fixtures/timeline"
 
-const directory = "C:/OpenCode/SubagentPillPerf"
+const directory = "C:/Eisencode/SubagentPillPerf"
 
 const projectID = "proj_subagent_pill_perf"
 
@@ -180,7 +180,7 @@ export default bench({
 
         const source = await eventSource(page, server)
 
-        await mockOpenCodeServer(page, {
+        await mockEisencodeServer(page, {
           server,
           directory,
           project: {
@@ -277,7 +277,7 @@ export default bench({
           const childID = prepared.childIDs[tick % prepared.childIDs.length]!
           const created = Date.now()
 
-          const events: OpenCodeEvent[] = [
+          const events: EisencodeEvent[] = [
             {
               id: `evt_live_${++seq}`,
               created,
@@ -290,7 +290,7 @@ export default bench({
                 id: toolID,
                 name: "read",
               },
-            } satisfies Extract<OpenCodeEvent, { type: "session.tool.input.started" }>,
+            } satisfies Extract<EisencodeEvent, { type: "session.tool.input.started" }>,
             {
               id: `evt_live_${++seq}`,
               created: created + 1,
@@ -304,7 +304,7 @@ export default bench({
                 input: { path: `src/check-${tick}.ts` },
                 executed: true,
               },
-            } satisfies Extract<OpenCodeEvent, { type: "session.tool.called" }>,
+            } satisfies Extract<EisencodeEvent, { type: "session.tool.called" }>,
             {
               id: `evt_live_${++seq}`,
               created: created + 2,
@@ -319,7 +319,7 @@ export default bench({
                 metadata: {},
                 executed: true,
               },
-            } satisfies Extract<OpenCodeEvent, { type: "session.tool.success" }>,
+            } satisfies Extract<EisencodeEvent, { type: "session.tool.success" }>,
             {
               id: `evt_live_${++seq}`,
               created: created + 3,
@@ -327,7 +327,7 @@ export default bench({
               durable: { aggregateID: childID, seq, version: 1 },
               type: "session.execution.started",
               data: { sessionID: childID },
-            } satisfies Extract<OpenCodeEvent, { type: "session.execution.started" }>,
+            } satisfies Extract<EisencodeEvent, { type: "session.execution.started" }>,
           ]
 
           prepared.source.send(events)

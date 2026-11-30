@@ -33,7 +33,7 @@ it.live("boots the workerd profile over durable object storage", () =>
     const status = yield* Effect.promise(() =>
       handler(
         new Request("http://eisencode.local/api/info", {
-          headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+          headers: { authorization: `Basic ${btoa("eisencode:secret")}` },
         }),
       ),
     )

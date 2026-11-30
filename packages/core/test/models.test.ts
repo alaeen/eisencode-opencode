@@ -39,7 +39,7 @@ const sourceModel = (id: string, input: Record<string, unknown> = {}) => ({
   api: {
     "chat-completions": {
       base_url: "https://api.example.test/v1",
-      sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@eisencode/ai/providers/openai-compatible" },
+      sdk: { aisdk: "@ai-sdk/openai-compatible", eisencodeai: "@eisencode/ai/providers/openai-compatible" },
     },
   },
   ...input,
@@ -56,7 +56,7 @@ const fixture = {
         api: {
           "chat-completions": {
             base_url: "https://api.acme.test/v1",
-            sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@eisencode/ai/providers/openai-compatible" },
+            sdk: { aisdk: "@ai-sdk/openai-compatible", eisencodeai: "@eisencode/ai/providers/openai-compatible" },
             compatibility: { reasoning_field: "vendor_reasoning" },
           },
         },
@@ -263,10 +263,10 @@ describe("ModelsDev Service", () => {
   it.live("takes each model's package from its first API and skips URLs packages build themselves", () =>
     Effect.gen(function* () {
       const cache = makeCache()
-      const azureAPI = (protocol: string, opencodeai: string) => ({
+      const azureAPI = (protocol: string, eisencodeai: string) => ({
         [protocol]: {
           base_url: "https://${AZURE_RESOURCE_NAME}.openai.azure.com/openai/v1",
-          sdk: { aisdk: "@ai-sdk/azure", opencodeai },
+          sdk: { aisdk: "@ai-sdk/azure", eisencodeai },
         },
       })
       writeCache(cache, {
@@ -278,7 +278,7 @@ describe("ModelsDev Service", () => {
               api: {
                 responses: {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { aisdk: "@ai-sdk/openai", opencodeai: "@eisencode/ai/providers/openai/responses" },
+                  sdk: { aisdk: "@ai-sdk/openai", eisencodeai: "@eisencode/ai/providers/openai/responses" },
                   capabilities: { tools: { freeform: ["text", "future-grammar", "lark"] } },
                 },
                 "chat-completions": {
@@ -312,7 +312,7 @@ describe("ModelsDev Service", () => {
               api: {
                 messages: {
                   base_url: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
-                  sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@eisencode/ai/providers/anthropic-compatible" },
+                  sdk: { aisdk: "@ai-sdk/anthropic", eisencodeai: "@eisencode/ai/providers/anthropic-compatible" },
                 },
               },
             }),
@@ -330,7 +330,7 @@ describe("ModelsDev Service", () => {
       expect(acmeModel("acme-responses")?.settings).toBeUndefined()
       expect(acmeModel("acme-responses")?.capabilities.freeform).toEqual(["text", "lark"])
       expect(acmeModel("acme-1")?.capabilities.freeform).toBeUndefined()
-      // Without an opencode package, the AI SDK package maps to the native one as before.
+      // Without an eisencode package, the AI SDK package maps to the native one as before.
       expect(acmeModel("acme-fallback")?.package).toBe("@eisencode/ai/providers/anthropic")
       expect(acmeModel("acme-fallback")?.capabilities.freeform).toEqual([])
       expect(acmeModel("acme-fallback")?.settings).toEqual({ baseURL: "https://claude.acme.test/v1" })
@@ -369,7 +369,7 @@ describe("ModelsDev Service", () => {
                   base_url: "https://api.example.test/v1",
                   sdk: {
                     aisdk: "@acme/ai-sdk-provider",
-                    opencodeai: "@eisencode/ai/providers/openai-compatible/images",
+                    eisencodeai: "@eisencode/ai/providers/openai-compatible/images",
                   },
                 },
               },
@@ -397,7 +397,7 @@ describe("ModelsDev Service", () => {
       ])
       expect(acme?.models[1]?.capabilities).toMatchObject({ input: ["text", "image", "pdf"], output: ["image"] })
       expect(acme?.models[1]?.package).toBe("@eisencode/ai/providers/openai-compatible/images")
-      // Without an opencode package a non-chat model is left out ("acme-sdk-image" above).
+      // Without an eisencode package a non-chat model is left out ("acme-sdk-image" above).
     }),
   )
 
@@ -479,11 +479,11 @@ describe("ModelsDev Service", () => {
     }),
   )
 
-  it.effect("skips APIs whose opencode entrypoint this build doesn't have", () =>
+  it.effect("skips APIs whose eisencode entrypoint this build doesn't have", () =>
     Effect.gen(function* () {
       const unknown = (path: string) => ({
         base_url: "https://new.acme.test/v1",
-        sdk: { opencodeai: `@eisencode/ai/providers/acme/${path}` },
+        sdk: { eisencodeai: `@eisencode/ai/providers/acme/${path}` },
       })
       const image = (id: string, api: Record<string, unknown>) =>
         sourceModel(id, { type: "image", modalities: { input: ["text"], output: ["image/png"] }, api })
@@ -499,7 +499,7 @@ describe("ModelsDev Service", () => {
                 api: {
                   "new-api": {
                     base_url: "https://claude.acme.test/v1",
-                    sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@eisencode/ai/providers/acme/new-api" },
+                    sdk: { aisdk: "@ai-sdk/anthropic", eisencodeai: "@eisencode/ai/providers/acme/new-api" },
                   },
                 },
               }),
@@ -509,7 +509,7 @@ describe("ModelsDev Service", () => {
                 images: unknown("images"),
                 "openai-images": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@eisencode/ai/providers/openai-compatible/images" },
+                  sdk: { eisencodeai: "@eisencode/ai/providers/openai-compatible/images" },
                 },
               }),
             },
@@ -626,8 +626,8 @@ describe("ModelsDev Service", () => {
 
   it.effect("lists each service tier as a model of its own, marked as a speed of the model", () =>
     Effect.gen(function* () {
-      const api = (protocol: string, opencodeai: string) => ({
-        [protocol]: { base_url: "https://api.acme.test/v1", sdk: { opencodeai } },
+      const api = (protocol: string, eisencodeai: string) => ({
+        [protocol]: { base_url: "https://api.acme.test/v1", sdk: { eisencodeai } },
       })
       const tiers = (input: Record<string, unknown>) => ({
         capabilities: { tools: { supported: true }, reasoning: { supported: false }, ...input },
@@ -735,10 +735,10 @@ describe("ModelsDev Service", () => {
     }),
   )
 
-  it.effect("skips non-chat models whose only opencode package serves another type", () =>
+  it.effect("skips non-chat models whose only eisencode package serves another type", () =>
     Effect.gen(function* () {
-      const api = (opencodeai: string) => ({
-        "chat-completions": { base_url: "https://api.acme.test/v1", sdk: { opencodeai } },
+      const api = (eisencodeai: string) => ({
+        "chat-completions": { base_url: "https://api.acme.test/v1", sdk: { eisencodeai } },
       })
       const chatPackage = "@eisencode/ai/providers/openai-compatible"
       const [acme] = yield* ModelsDev.decodeSnapshot(
@@ -783,7 +783,7 @@ describe("ModelsDev Service", () => {
           type: "realtime",
           release_date: "2026-09-10",
           modalities: { input: ["audio/pcm"], output: ["text", "audio/pcm"] },
-          api: { live: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "none" } } },
+          api: { live: { base_url: "https://api.acme.test/v1", sdk: { eisencodeai: "none" } } },
           ...input,
         })
       const [acme] = yield* ModelsDev.decodeSnapshot(
@@ -805,11 +805,11 @@ describe("ModelsDev Service", () => {
     }),
   )
 
-  it.live("drops model types opencode doesn't keep", () =>
+  it.live("drops model types eisencode doesn't keep", () =>
     Effect.gen(function* () {
       const cache = makeCache()
       const api = {
-        images: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "@eisencode/ai/providers/openai/images" } },
+        images: { base_url: "https://api.acme.test/v1", sdk: { eisencodeai: "@eisencode/ai/providers/openai/images" } },
       }
       const model = (id: string, type: string) => ({
         id,
@@ -858,7 +858,7 @@ describe("ModelsDev Service", () => {
                 future: { url: 42 },
                 "chat-completions": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@eisencode/ai/providers/openai-compatible" },
+                  sdk: { eisencodeai: "@eisencode/ai/providers/openai-compatible" },
                 },
               },
               experimental: {
@@ -1056,7 +1056,7 @@ describe("ModelsDev Service", () => {
         Effect.provide(buildLayer(state, cache, { url: "", fetch: true, snapshot: false })),
       )
       expect((yield* Ref.get(state)).calls[0]?.url).toBe(
-        "https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime&include=openai-codex,openai-chatgpt",
+        "https://eisencode.waivy.dev/api/models-dev/experimental/v2.0/api.json?type=chat,decision,image,video,realtime&include=openai-codex,openai-chatgpt",
       )
     }),
   )
@@ -1122,7 +1122,7 @@ describe("ModelsDev Service", () => {
       const final = yield* Ref.get(state)
       expect(final.calls.length).toBe(1)
       expect(final.calls[0].url).toContain(ModelsDev.catalogPath)
-      expect(final.calls[0].userAgent).toContain("/opencode")
+      expect(final.calls[0].userAgent).toContain("/eisencode")
     }),
   )
 

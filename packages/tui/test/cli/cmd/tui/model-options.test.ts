@@ -37,21 +37,21 @@ describe("sortModelOptions", () => {
     expect(titles.slice(1)).toEqual(matches.map((item) => item.title).filter((title) => title !== "Claude Haiku Free"))
   })
 
-  test("orders OpenCode Go before Zen and other providers", () => {
+  test("orders Eisencode Go before Zen and other providers", () => {
     const sorted = sortModelOptions([
       { providerID: "openai", providerName: "OpenAI", title: "GPT 5" },
-      { providerID: "eisencode", providerName: "OpenCode Zen", title: "Claude Sonnet 4" },
+      { providerID: "eisencode", providerName: "Eisencode Zen", title: "Claude Sonnet 4" },
       { providerID: "anthropic", providerName: "Anthropic", title: "Claude Opus 4" },
-      { providerID: "opencode-go", providerName: "OpenCode Go", title: "Kimi K3" },
+      { providerID: "eisencode-go", providerName: "Eisencode Go", title: "Kimi K3" },
     ])
 
     expect(sorted.map((model) => model.title)).toEqual(["Kimi K3", "Claude Sonnet 4", "Claude Opus 4", "GPT 5"])
   })
 
-  test("keeps ungrouped results free-first regardless of OpenCode provider", () => {
+  test("keeps ungrouped results free-first regardless of Eisencode provider", () => {
     const sorted = sortModelOptions(
       [
-        { providerID: "opencode-go", title: "Go model" },
+        { providerID: "eisencode-go", title: "Go model" },
         { providerID: "eisencode", title: "Free Zen model", free: true },
         { providerID: "anthropic", title: "Anthropic model" },
       ],
@@ -81,7 +81,7 @@ describe("sortModelOptions", () => {
     expect(sorted.map((model) => model.title)).toEqual(["Claude Sonnet 4", "Claude Opus 4"])
   })
 
-  test("preserves the server's order for free OpenCode models", () => {
+  test("preserves the server's order for free Eisencode models", () => {
     // `Model.available()` puts the preferred free models first, then the rest newest-first.
     const serverOrder = [
       "Big Pickle",
@@ -93,7 +93,7 @@ describe("sortModelOptions", () => {
     const options = serverOrder.map((title, index) => ({
       value: { providerID: "eisencode", modelID: title.toLowerCase().replaceAll(" ", "-") },
       providerID: "eisencode",
-      providerName: "OpenCode Zen",
+      providerName: "Eisencode Zen",
       releaseDate: index === 0 ? 1000 : 5000 - index,
       title,
       free: true,

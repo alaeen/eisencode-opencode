@@ -11,18 +11,18 @@ import { Config } from "../config.js"
 import { Flag } from "../flag.js"
 import { Global } from "@eisencode/util/global"
 import os from "os"
-import opencodeContent from "./skill/opencode.md" with { type: "text" }
+import eisencodeContent from "./skill/eisencode.md" with { type: "text" }
 import reportContent from "./skill/report.md" with { type: "text" }
-import apiContent from "./skill/opencode-api.md" with { type: "text" }
-import { files as apiFiles } from "./skill/opencode/api.js"
+import apiContent from "./skill/eisencode-api.md" with { type: "text" }
+import { files as apiFiles } from "./skill/eisencode/api.js"
 
-export const OpencodeContent = opencodeContent
+export const EisencodeContent = eisencodeContent
 export const ReportContent = reportContent
 
-export const OpencodeDescription =
-  "Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase. Also use it for OpenCode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
+export const EisencodeDescription =
+  "Use this skill for any question about Eisencode itself, including how Eisencode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the Eisencode SDK, clients, server, or API, and contributing to the Eisencode codebase. Also use it for Eisencode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
 const REPORT_DESCRIPTION =
-  "Use when the user wants to report an opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
+  "Use when the user wants to report an eisencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
 
 export const Plugin = define({
   id: "eisencode.skill",
@@ -36,10 +36,10 @@ export const Plugin = define({
         Skill.Info.make({
           id: Skill.ID.make("eisencode"),
           name: Skill.Name.make("eisencode"),
-          description: OpencodeDescription,
+          description: EisencodeDescription,
           path: AbsolutePath.make("skill://eisencode/SKILL.md"),
-          // With eisencode:// fetch, its API section points there instead of the `opencode api` command.
-          content: api ? OpencodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`) : OpencodeContent,
+          // With eisencode:// fetch, its API section points there instead of the `eisencode api` command.
+          content: api ? EisencodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`) : EisencodeContent,
         }),
         api ? apiFiles : undefined,
       )
@@ -70,7 +70,7 @@ const reportContentWithDiagnostics = Effect.fn("SkillPlugin.reportContentWithDia
     "",
     "These values were captured when the built-in report skill was registered. Verify them before publishing.",
     "",
-    `- opencode version: ${app.version}`,
+    `- eisencode version: ${app.version}`,
     `- install/channel: ${app.channel}`,
     `- OS: ${os.type()} ${os.release()} (${os.platform()} ${os.arch()}${emulated ? ", emulated on ARM64" : ""})`,
     `- Terminal: ${terminal()}`,

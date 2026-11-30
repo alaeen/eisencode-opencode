@@ -1,5 +1,5 @@
 import { Service, type Endpoint } from "@eisencode/client/effect/service"
-import { OpenCode, type SessionMessageAssistantTool } from "@eisencode/client/promise"
+import { Eisencode, type SessionMessageAssistantTool } from "@eisencode/client/promise"
 import { FSUtil } from "@eisencode/util/fs-util"
 import { noTimeoutFetch } from "@eisencode/util/no-timeout-fetch"
 import { constants } from "node:fs"
@@ -77,7 +77,7 @@ async function run(input: RunCommandInput, signal: AbortSignal) {
 }
 
 async function execute(input: RunCommandInput, prepared: Prepared, endpoint: Endpoint, signal: AbortSignal) {
-  const client = OpenCode.make({
+  const client = Eisencode.make({
     baseUrl: endpoint.url,
     headers: Service.headers(endpoint),
     // Bun's default five-minute deadline terminates the event stream used by long-running sessions.

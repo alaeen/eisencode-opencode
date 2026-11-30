@@ -21,23 +21,23 @@ describe("integrationOptions", () => {
         integration({ id: "openai", name: "OpenAI" }),
         integration({ id: "custom-z", name: "Zebra" }),
         integration({ id: "anthropic", name: "Anthropic" }),
-        integration({ id: "eisencode", name: "OpenCode Zen" }),
+        integration({ id: "eisencode", name: "Eisencode Zen" }),
         integration({
-          id: "opencode-go",
-          name: "OpenCode Go",
+          id: "eisencode-go",
+          name: "Eisencode Go",
           connections: [{ type: "credential", id: "go", label: "Go", method: "key" }],
         }),
       ]).map((item) => item.id),
-    ).toEqual(["eisencode", "opencode-go", "openai", "anthropic", "mistral", "custom-z"])
+    ).toEqual(["eisencode", "eisencode-go", "openai", "anthropic", "mistral", "custom-z"])
   })
 
-  test("hides OpenCode Go until a Go key is saved", () => {
+  test("hides Eisencode Go until a Go key is saved", () => {
     expect(
       integrationOptions([
-        integration({ id: "eisencode", name: "OpenCode Zen" }),
+        integration({ id: "eisencode", name: "Eisencode Zen" }),
         integration({
-          id: "opencode-go",
-          name: "OpenCode Go",
+          id: "eisencode-go",
+          name: "Eisencode Go",
           connections: [{ type: "env", name: "EISENCODE_API_KEY" }],
         }),
       ]).map((item) => item.id),

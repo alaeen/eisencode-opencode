@@ -12,7 +12,7 @@ import { Provider } from "@eisencode/core/provider"
 import { AbsolutePath } from "@eisencode/core/schema"
 import { Session } from "@eisencode/core/session"
 import { Tool } from "@eisencode/core/tool"
-import { OpenCodeTools } from "@eisencode/core/tool/plugin/opencode"
+import { EisencodeTools } from "@eisencode/core/tool/plugin/eisencode"
 import { WorktreeTable } from "@eisencode/core/worktree/sql"
 import { WorktreeStrategies } from "@eisencode/core/worktree/strategies"
 import { Model } from "@eisencode/schema/model"
@@ -81,7 +81,7 @@ it.effect("groups available models by provider with paging", () =>
         model.enabled = false
       })
     })
-    yield* OpenCodeTools.Plugin.effect(pluginHost)
+    yield* EisencodeTools.Plugin.effect(pluginHost)
     // The caller runs on `test`, which sorts first despite `other` coming earlier alphabetically.
     const session = yield* sessions.create({
       location: Location.Ref.make({ directory: location.directory }),
@@ -199,7 +199,7 @@ worktreeIt.live("creates, lists, and removes worktrees for the plugin's project"
       .run()
       .pipe(Effect.orDie)
     yield* strategies.transform((editor) => editor.configure({ directory: AbsolutePath.make(parent.path) }))
-    yield* OpenCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+    yield* EisencodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
     const session = yield* sessions.create({ location: Location.Ref.make({ directory: location.directory }) })
     const registry = yield* Tool.Service
     const program = (code: string) =>
@@ -277,12 +277,12 @@ it.effect("adapts the worktree session_move hint to execute, direct tools, or ne
   Effect.gen(function* () {
     const plugins = yield* Plugin.Service
     const hooks = yield* PluginHooks.Service
-    yield* OpenCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+    yield* EisencodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
     const model = Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("alpha") })
     const trigger = (tools: Record<string, { description: string; input: Record<string, never> }>) =>
       hooks
         .trigger("session", "context", {
-          sessionID: Session.ID.make("ses_opencode_hint"),
+          sessionID: Session.ID.make("ses_eisencode_hint"),
           agent: toolIdentity.agent,
           model,
           system: [],

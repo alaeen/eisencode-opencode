@@ -1,8 +1,8 @@
-import type { LocationGetOutput, OpenCodeClient } from "@eisencode/client/promise"
+import type { LocationGetOutput, EisencodeClient } from "@eisencode/client/promise"
 import type { Data } from "@eisencode/client/solid"
 
 export async function createWorktree(input: {
-  api: Pick<OpenCodeClient, "location" | "worktree">
+  api: Pick<EisencodeClient, "location" | "worktree">
   data: Pick<Data, "location">
   directory: string
   project?: LocationGetOutput["project"]

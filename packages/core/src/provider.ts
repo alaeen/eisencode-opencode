@@ -148,7 +148,7 @@ const builtins = new Map<string, () => Promise<unknown>>([
     "@eisencode/ai/providers/openai-compatible-responses",
     () => import("@eisencode/ai/providers/openai-compatible-responses"),
   ],
-  ["@eisencode/ai/providers/opencode/decisions", () => import("@eisencode/ai/providers/opencode/decisions")],
+  ["@eisencode/ai/providers/eisencode/decisions", () => import("@eisencode/ai/providers/eisencode/decisions")],
   ["@eisencode/ai/providers/openrouter", () => import("@eisencode/ai/providers/openrouter")],
   ["@eisencode/ai/providers/openrouter/decisions", () => import("@eisencode/ai/providers/openrouter/decisions")],
   ["@eisencode/ai/providers/openrouter/embeddings", () => import("@eisencode/ai/providers/openrouter/embeddings")],
@@ -229,7 +229,7 @@ export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: s
 const settingsKeys = Struct.keys(Provider.Settings.schema.fields)
 const providerOnlyKeys = settingsKeys.filter((key) => !(key in Model.Settings.schema.fields))
 
-/** The provider options: every settings key OpenCode doesn't read itself. */
+/** The provider options: every settings key Eisencode doesn't read itself. */
 export function nativeSettings(settings: Settings) {
   return Struct.omit(settings, settingsKeys)
 }
@@ -340,7 +340,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly snapshot: () => Effect.Effect<Snapshot>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Provider") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Provider") {}
 
 // Every location references the same index for a shared immutable definition array.
 const definitions = new WeakMap<readonly Model.Info[], Map<ID, ReadonlyMap<Model.ID, Model.Info>>>()

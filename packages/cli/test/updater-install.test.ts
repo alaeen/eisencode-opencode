@@ -34,7 +34,7 @@ function fixture(
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-updater-" })
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "eisencode-updater-" })
     const execPath = process.execPath
     // npm's global layout on POSIX.
     const modules = path.join(root, "lib", "node_modules")
@@ -48,7 +48,7 @@ function fixture(
     if (!formula && !executableOverride)
       yield* fs.writeFileString(
         path.join(modules, ...name.split("/"), "package.json"),
-        JSON.stringify({ name, bin: { opencode: "bin/opencode" } }),
+        JSON.stringify({ name, bin: { eisencode: "bin/eisencode" } }),
       )
     const requests: string[] = []
     // The updater uses global fetch; scope this replacement to each install test.
@@ -130,7 +130,7 @@ function fixture(
               // Successful installs replace the running copy, which the updater verifies afterwards.
               const installed = args.find((arg) => arg.startsWith(`${name}@`))?.slice(name.length + 1)
               if (!formula && !executableOverride && installed && (result.exitCode ?? 0) === 0)
-                writeFileSync(manifest, JSON.stringify({ name, version: installed, bin: { opencode: "bin/opencode" } }))
+                writeFileSync(manifest, JSON.stringify({ name, version: installed, bin: { eisencode: "bin/eisencode" } }))
               return Effect.succeed({
                 command: command.command,
                 exitCode: 0,
@@ -201,7 +201,7 @@ const installed = (directory: string[], npm = false) =>
         yield* fs.makeDirectory(pkg, { recursive: true })
         yield* fs.writeFileString(
           path.join(pkg, "package.json"),
-          JSON.stringify({ name: "@eisencode/cli", version: "2.2.7", bin: { opencode: "bin/opencode" } }),
+          JSON.stringify({ name: "@eisencode/cli", version: "2.2.7", bin: { eisencode: "bin/eisencode" } }),
         )
         if (npm) {
           yield* fs.makeDirectory(path.join(root, "bin"), { recursive: true })
@@ -210,7 +210,7 @@ const installed = (directory: string[], npm = false) =>
         return path.join(pkg, "bin", "eisencode")
       }),
   )
-const npmGlobal = ["lib", "node_modules", "@opencode", "cli"]
+const npmGlobal = ["lib", "node_modules", "@eisencode", "cli"]
 
 // Version managers such as fnm give each Node install its own prefix, while the npm on PATH may belong to another one.
 unix("npm runs from the prefix that owns the running binary with that prefix's node first on PATH", () =>
@@ -242,7 +242,7 @@ unix("npm runs from the prefix that owns the running binary with that prefix's n
 
 unix("npm only derives a prefix when the running package is that prefix's global package", () =>
   Effect.gen(function* () {
-    const test = yield* installed(["lib", "node_modules", "wrapper", "node_modules", "@opencode", "cli"], true)
+    const test = yield* installed(["lib", "node_modules", "wrapper", "node_modules", "@eisencode", "cli"], true)
     yield* test.updater.method()
     expect(test.commands[0]).toEqual(["npm", "list", "-g", "--depth=0", "@eisencode/cli"])
     expect(test.paths[0]).toBeUndefined()
@@ -265,19 +265,19 @@ const managers = [
   {
     name: "Volta",
     label: "~/.volta",
-    directory: [".volta", "tools", "image", "packages", "@opencode", "cli", ...npmGlobal],
+    directory: [".volta", "tools", "image", "packages", "@eisencode", "cli", ...npmGlobal],
     command: "volta install @eisencode/cli",
   },
   {
     name: "Volta",
     label: "custom VOLTA_HOME",
-    directory: ["volta-home", "tools", "image", "packages", "@opencode", "cli", ...npmGlobal],
+    directory: ["volta-home", "tools", "image", "packages", "@eisencode", "cli", ...npmGlobal],
     command: "volta install @eisencode/cli",
   },
   {
     name: "mise",
     label: "mise npm backend",
-    directory: ["mise", "installs", "npm-opencode-cli", "2.2.7", ...npmGlobal],
+    directory: ["mise", "installs", "npm-eisencode-cli", "2.2.7", ...npmGlobal],
     command: "mise use -g npm:@eisencode/cli",
   },
 ] as const
@@ -289,11 +289,11 @@ managers.forEach((manager) => {
       expect(yield* test.updater.method()).toBeUndefined()
       const latest = yield* test.updater.managed()
       const pinned = yield* test.updater.managed("v2.2.6")
-      expect(latest?.title).toBe(`OpenCode is managed by ${manager.name}`)
+      expect(latest?.title).toBe(`Eisencode is managed by ${manager.name}`)
       expect(latest?.command).toBe(`${manager.command}@2.3.4`)
       expect(pinned?.command).toBe(`${manager.command}@2.2.6`)
       const applied = yield* test.updater.apply("2.3.4").pipe(Effect.flip)
-      expect(applied.message).toBe(`OpenCode is managed by ${manager.name}. Update it with ${manager.command}@2.3.4`)
+      expect(applied.message).toBe(`Eisencode is managed by ${manager.name}. Update it with ${manager.command}@2.3.4`)
       // An explicit --method keeps its existing command, and the version check reports the untouched copy.
       const explicit = yield* test.updater.upgrade("npm", "2.3.4").pipe(Effect.flip)
       expect(explicit.message).toContain("is still version 2.2.7")
@@ -319,9 +319,9 @@ managers.forEach((manager) => {
 
 it.live("vp force-installs a renamed V2 package that replaces the existing binary owner", () =>
   Effect.gen(function* () {
-    const test = yield* fixture(() => ({}), "@eisencode/cli", false, "@opencode/cli-node")
+    const test = yield* fixture(() => ({}), "@eisencode/cli", false, "@eisencode/cli-node")
     yield* test.updater.upgrade("vp", "v2.3.4-beta.1")
-    expect(test.commands).toEqual([["vp", "install", "-g", "--force", "@opencode/cli-node@2.3.4-beta.1"]])
+    expect(test.commands).toEqual([["vp", "install", "-g", "--force", "@eisencode/cli-node@2.3.4-beta.1"]])
   }),
 )
 
@@ -433,7 +433,7 @@ it.live("install failures expose stderr and process errors do not report success
               : "@eisencode/cli@2.3.4"
             : command.command === "vp"
               ? "[]"
-              : "opencode-ai@1.0.0",
+              : "eisencode-ai@1.0.0",
         ),
       }))
       expect(yield* test.updater.method()).toBe(method)
@@ -471,7 +471,7 @@ it.live("vp detection ignores no-match output that repeats the package name", ()
 
 it.live("Homebrew Core installs check and upgrade the Core formula", () =>
   Effect.gen(function* () {
-    const test = yield* fixture(() => ({}), "@eisencode/cli", false, "anomalyco/tap/opencode-v2", "eisencode")
+    const test = yield* fixture(() => ({}), "@eisencode/cli", false, "anomalyco/tap/eisencode-v2", "eisencode")
     expect(yield* test.updater.method()).toBe("brew")
     expect(yield* test.updater.latest()).toBe("2.0.21")
     yield* test.updater.upgrade("brew", "2.0.21")
@@ -479,12 +479,12 @@ it.live("Homebrew Core installs check and upgrade the Core formula", () =>
     // An explicitly selected method keeps its own release source.
     expect(yield* test.updater.latest("npm")).toBe("2.3.4")
     expect(test.requests).toEqual([
-      "https://formulae.brew.sh/api/formula/opencode.json",
+      "https://formulae.brew.sh/api/formula/eisencode.json",
       "https://eisencode.waivy.dev/update/api/local/cli/npm?current=local",
     ])
   }),
 )
-;["opencode-v2", "opencode-beta"].forEach((formula) => {
+;["eisencode-v2", "eisencode-beta"].forEach((formula) => {
   it.live(`Homebrew tap installs of ${formula} use the published tap formula`, () =>
     Effect.gen(function* () {
       const test = yield* fixture(() => ({}), "@eisencode/cli", false, `anomalyco/tap/${formula}`, formula)
@@ -516,14 +516,14 @@ const winget = (search: Partial<AppProcess.RunResult>) =>
           "Microsoft",
           "WinGet",
           "Packages",
-          "Anomaly.OpenCode_Microsoft.Winget.Source_8wekyb3d8bbwe",
-          "opencode.exe",
+          "Anomaly.Eisencode_Microsoft.Winget.Source_8wekyb3d8bbwe",
+          "eisencode.exe",
         ),
       ),
   )
 const wingetArgs = [
   "--id",
-  "Anomaly.OpenCode",
+  "Anomaly.Eisencode",
   "--exact",
   "--source",
   "winget",
@@ -535,7 +535,7 @@ it.live("WinGet installs check, upgrade, and remove the version in the WinGet in
   Effect.gen(function* () {
     const test = yield* winget({
       stdout: Buffer.from(
-        "Name     Id               Version\r\n------------------------------\r\nOpenCode Anomaly.OpenCode 2.0.28\r\n",
+        "Name     Id               Version\r\n------------------------------\r\nEisencode Anomaly.Eisencode 2.0.28\r\n",
       ),
     })
     expect(yield* test.updater.method()).toBe("winget")
@@ -549,7 +549,7 @@ it.live("WinGet installs check, upgrade, and remove the version in the WinGet in
       ["winget", "upgrade", ...wingetArgs, "--version", "2.0.28", "--silent", "--accept-package-agreements"],
       ["winget", "uninstall", ...wingetArgs],
     ])
-    // WinGet moderates submissions, so the OpenCode release service may list a version WinGet cannot install yet.
+    // WinGet moderates submissions, so the Eisencode release service may list a version WinGet cannot install yet.
     expect(test.requests).toEqual([])
   }),
 )
@@ -565,11 +565,11 @@ it.live("WinGet update checks report a missing package instead of a version", ()
   }),
 )
 
-// Links are named opencode-upgrade-<pid>-<random>.exe; read them from inside the installer run.
+// Links are named eisencode-upgrade-<pid>-<random>.exe; read them from inside the installer run.
 const links = (directory: string) =>
-  existsSync(directory) ? readdirSync(directory).filter((name) => name.startsWith("opencode-")) : []
+  existsSync(directory) ? readdirSync(directory).filter((name) => name.startsWith("eisencode-")) : []
 const upgradeLinks = (directory: string) =>
-  links(directory).filter((name) => name.startsWith(`opencode-upgrade-${process.pid}-`))
+  links(directory).filter((name) => name.startsWith(`eisencode-upgrade-${process.pid}-`))
 
 windows("windows keeps a second link to the running binary in the cache while the installer runs", () =>
   Effect.gen(function* () {
@@ -585,13 +585,13 @@ windows("windows keeps a second link to the running binary in the cache while th
     layout.cache = test.global.cache
     yield* test.fs.makeDirectory(test.global.cache, { recursive: true })
     // pid 999999999 does not exist; pid 4 is System, alive but not openable (EPERM).
-    yield* test.fs.writeFileString(path.join(test.global.cache, "opencode-upgrade-999999999-dead.exe"), "exited")
-    yield* test.fs.writeFileString(path.join(test.global.cache, "opencode-service-4-aa.exe"), "inaccessible")
+    yield* test.fs.writeFileString(path.join(test.global.cache, "eisencode-upgrade-999999999-dead.exe"), "exited")
+    yield* test.fs.writeFileString(path.join(test.global.cache, "eisencode-service-4-aa.exe"), "inaccessible")
     yield* test.updater.upgrade("bun", "2.3.4")
     expect(test.commands).toHaveLength(1)
     // The installed path never disappears; the extra link is released and only dead ones are swept.
     expect(yield* test.fs.readFileString(test.executable)).toBe("binary")
-    expect(links(test.global.cache)).toEqual(["opencode-service-4-aa.exe"])
+    expect(links(test.global.cache)).toEqual(["eisencode-service-4-aa.exe"])
   }),
 )
 
@@ -643,7 +643,7 @@ windows("windows links the curl binary before the installer replaces it", () =>
       false,
       "@eisencode/cli",
       undefined,
-      (_root, home) => Effect.succeed(path.join(home, ".eisencode", "bin", "opencode.exe")),
+      (_root, home) => Effect.succeed(path.join(home, ".eisencode", "bin", "eisencode.exe")),
     )
     layout.executable = test.executable
     layout.cache = test.global.cache
@@ -687,7 +687,7 @@ windows("windows leaves a source checkout's runtime alone", () =>
     const test = yield* fixture(() => {
       expect(links(layout.cache)).toEqual([])
       return {}
-    }, "not-opencode")
+    }, "not-eisencode")
     layout.cache = test.global.cache
     yield* test.updater.upgrade("bun", "2.3.4")
     expect(test.commands).toHaveLength(1)
@@ -714,7 +714,7 @@ test("Node distribution honors the compile-time CLI name", async () => {
       "test",
       import.meta.path,
       "--define",
-      'EISENCODE_CLI_NAME="opencode2-node"',
+      'EISENCODE_CLI_NAME="eisencode2-node"',
       "--test-name-pattern",
       "^Node distribution resolves the published npm package$",
     ],
@@ -731,35 +731,35 @@ test("Node distribution honors the compile-time CLI name", async () => {
   expect(stderr).toContain("1 pass")
 })
 
-if (typeof EISENCODE_CLI_NAME === "string" && EISENCODE_CLI_NAME === "opencode2-node") {
+if (typeof EISENCODE_CLI_NAME === "string" && EISENCODE_CLI_NAME === "eisencode2-node") {
   it.live("Node distribution resolves the published npm package", () =>
     Effect.gen(function* () {
       const test = yield* fixture(
         (command) => ({
-          stdout: Buffer.from(command.command === "npm" ? "@opencode/cli-node@2.3.4" : ""),
+          stdout: Buffer.from(command.command === "npm" ? "@eisencode/cli-node@2.3.4" : ""),
         }),
-        "@opencode/cli-node",
+        "@eisencode/cli-node",
       )
       expect(yield* test.updater.method()).toBe("npm")
       yield* test.updater.upgrade("npm", "v2.3.4")
       yield* test.updater.upgrade("pnpm", "v2.3.4")
       yield* test.updater.upgrade("vp", "v2.3.4")
       expect(test.commands).toEqual([
-        ["npm", "list", "-g", "--depth=0", ...test.prefixArgs, "@opencode/cli-node"],
-        ["pnpm", "list", "-g", "--depth=0", "@opencode/cli-node"],
+        ["npm", "list", "-g", "--depth=0", ...test.prefixArgs, "@eisencode/cli-node"],
+        ["pnpm", "list", "-g", "--depth=0", "@eisencode/cli-node"],
         ["bun", "pm", "ls", "-g"],
         ["yarn", "global", "list"],
-        ["vp", "list", "-g", "--json", "@opencode/cli-node"],
+        ["vp", "list", "-g", "--json", "@eisencode/cli-node"],
         [
           "npm",
           "install",
           "--global",
           ...test.prefixArgs,
-          "--allow-scripts=@opencode/cli-node",
-          "@opencode/cli-node@2.3.4",
+          "--allow-scripts=@eisencode/cli-node",
+          "@eisencode/cli-node@2.3.4",
         ],
-        ["pnpm", "add", "--global", "--allow-build=@opencode/cli-node", "@opencode/cli-node@2.3.4"],
-        ["vp", "update", "-g", "@opencode/cli-node@2.3.4"],
+        ["pnpm", "add", "--global", "--allow-build=@eisencode/cli-node", "@eisencode/cli-node@2.3.4"],
+        ["vp", "update", "-g", "@eisencode/cli-node@2.3.4"],
       ])
     }),
   )

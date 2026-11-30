@@ -84,7 +84,7 @@ export const start = Effect.fn(function* (
       () => Effect.succeed(ClaudeQueryOptions.configDirs(settings?.configDir)),
     ),
     storage: saved,
-    directory: "/tmp/opencode",
+    directory: "/tmp/eisencode",
   }
   const sessions = yield* registry.attach(input)
   const accounts = ClaudeAccounts.make({ sessions, storage: saved })

@@ -1,4 +1,4 @@
-import { OpenCode } from "@eisencode/client/promise"
+import { Eisencode } from "@eisencode/client/promise"
 import { createData } from "@eisencode/client/solid"
 import { reviewDiffs } from "@eisencode/session-ui/storybook"
 import { createSignal } from "solid-js"
@@ -98,7 +98,7 @@ export function createWorkspace(
     throw new Error(`Unconfigured workspace fixture: ${url.pathname}`)
   }
 
-  const client = OpenCode.make({
+  const client = Eisencode.make({
     baseUrl: "https://workspace.invalid",
     fetch: Object.assign(request, { preconnect() {} }),
   })

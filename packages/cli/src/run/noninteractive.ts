@@ -6,7 +6,7 @@ import {
   type JsonValue,
   type LocationRef,
   type ModelRef,
-  type OpenCodeClient,
+  type EisencodeClient,
   type PermissionRequest,
   type SessionMessageAssistantTool,
   type SessionMessageIdle,
@@ -18,7 +18,7 @@ import { toolOutputText, type MiniToolPart } from "@eisencode/tui/mini/tool"
 import { UI } from "./ui"
 
 type Input = {
-  client: OpenCodeClient
+  client: EisencodeClient
   sessionID: string
   location: LocationRef
   message: string
@@ -342,7 +342,7 @@ function terminalOutcome(event: Event): Outcome | undefined {
   }
 }
 
-async function projectedMessages(client: OpenCodeClient, sessionID: string, messageID: string) {
+async function projectedMessages(client: EisencodeClient, sessionID: string, messageID: string) {
   const messages: SessionMessageInfo[] = []
   let cursor: string | undefined
   while (true) {

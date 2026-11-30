@@ -31,7 +31,7 @@ export interface Interface {
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/MachineInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/MachineInstructions") {}
 
 const layer = Layer.effect(
   Service,

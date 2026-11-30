@@ -105,12 +105,12 @@ function SessionListStory(props: {
       {(session) => (
         <InboxSessionCard
           project={{
-            id: session.index % 3 === 2 ? "lab-port-ui" : "lab-opencode",
+            id: session.index % 3 === 2 ? "lab-port-ui" : "lab-eisencode",
             name: session.index % 3 === 2 ? "port-ui" : "eisencode",
-            worktree: "/workspace/opencode",
+            worktree: "/workspace/eisencode",
             icon: { color: session.index % 3 === 2 ? "purple" : "blue" },
           }}
-          directory={session.index % 2 === 0 ? "/workspace/opencode/worktrees/tooltip-status" : "/workspace/opencode"}
+          directory={session.index % 2 === 0 ? "/workspace/eisencode/worktrees/tooltip-status" : "/workspace/eisencode"}
           title={session.title}
           status={session.status}
           selected={state.selected === session.id}

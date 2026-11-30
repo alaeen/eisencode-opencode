@@ -1,4 +1,4 @@
-export * as OpenCodeTools from "./opencode.js"
+export * as EisencodeTools from "./eisencode.js"
 
 import { SystemPart, ToolFailure } from "@eisencode/ai/effect"
 import type { Context } from "@eisencode/plugin/effect/plugin"
@@ -96,7 +96,7 @@ const ModelsOutput = Schema.Struct({
 
 export const Plugin = {
   id: "eisencode.tools",
-  effect: Effect.fn("OpenCodeTools.Plugin")(function* (ctx: Context) {
+  effect: Effect.fn("EisencodeTools.Plugin")(function* (ctx: Context) {
     const access = yield* FileAccess.Service
     const permission = yield* Permission.Service
     const hook = (event: SessionHooks["context"]) =>
@@ -117,7 +117,7 @@ export const Plugin = {
         draft.namespace({
           name: "eisencode",
           description:
-            "Tools for managing OpenCode itself, such as working with sessions and worktrees, searching the available models, and reading MCP resources.",
+            "Tools for managing Eisencode itself, such as working with sessions and worktrees, searching the available models, and reading MCP resources.",
         })
         draft.add({
           name: "rename",

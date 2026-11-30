@@ -55,7 +55,7 @@ export interface Interface extends Options {
   readonly spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Environment") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Environment") {}
 
 export const make = (id: ID, driver: Driver, options?: Options): Interface => ({
   ...driver.options,
@@ -109,7 +109,7 @@ export const unavailable = (id: ID, cause: Error): Interface =>
  */
 export const CurrentWorkingDirectory = Context.Reference<
   { readonly absolute: AbsolutePath; readonly environment: Interface } | undefined
->("@opencode/Environment/CurrentWorkingDirectory", { defaultValue: () => undefined })
+>("@eisencode/Environment/CurrentWorkingDirectory", { defaultValue: () => undefined })
 
 /** The place of a path or a command that names no directory: the Location's directory, in its environment. */
 export const workingDirectory = Effect.gen(function* () {

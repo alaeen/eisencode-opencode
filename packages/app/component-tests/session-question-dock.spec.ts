@@ -785,7 +785,7 @@ story.describe("with the new question UI experiment enabled", () => {
   // The dock's motion is off unless its knob is on, so these turn it on before the dock loads.
   story.describe("with the question dock's motion on", () => {
     story.beforeEach(({ page }) =>
-      page.addInitScript(() => localStorage.setItem("opencode.motion.v2", JSON.stringify({ "question.motion": 1 }))),
+      page.addInitScript(() => localStorage.setItem("eisencode.motion.v2", JSON.stringify({ "question.motion": 1 }))),
     )
 
     story("keeps a question on screen while switching", async ({ mount }) => {
@@ -1608,7 +1608,7 @@ story.describe("with the new question UI experiment enabled", () => {
 
   story.describe("a long list with the question dock's motion on", () => {
     story.beforeEach(({ page }) =>
-      page.addInitScript(() => localStorage.setItem("opencode.motion.v2", JSON.stringify({ "question.motion": 1 }))),
+      page.addInitScript(() => localStorage.setItem("eisencode.motion.v2", JSON.stringify({ "question.motion": 1 }))),
     )
 
     story("restores a long list without growing past where it rests", async ({ mount }) => {

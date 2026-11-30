@@ -1,8 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import type { OpenCodeEvent, SessionMessageInfo, WorktreeDirectory } from "@eisencode/client/promise"
+import type { EisencodeEvent, SessionMessageInfo, WorktreeDirectory } from "@eisencode/client/promise"
 import { timelinePresets } from "@eisencode/session-ui/timeline/detail"
 import { draftHref, expectPath, holdRoute, NO_PROVIDER, project, provider, seed, sessionHref, T0 } from "../utils/app"
-import { mockOpenCodeServer } from "../utils/mock-server"
+import { mockEisencodeServer } from "../utils/mock-server"
 import {
   newSessionBaseBranch,
   newSessionLocation,
@@ -13,9 +13,9 @@ import {
   type WorkspaceInput,
 } from "../utils/workspace"
 
-const directory = "C:/OpenCode/WorkspacePending"
+const directory = "C:/Eisencode/WorkspacePending"
 
-const workspace = "C:/OpenCode/pending-workspace"
+const workspace = "C:/Eisencode/pending-workspace"
 
 const projectID = "proj_workspace_pending"
 
@@ -61,7 +61,7 @@ test("new-session project picker and provider tip show keyboard focus", async ({
 const tabLink = (page: Page, sessionID: string) =>
   page.locator(`[data-titlebar-tab-link][href="${sessionHref(sessionID)}"]`)
 
-// A draft on the local project (C:/OpenCode/WorkspacePending) beside one other session tab.
+// A draft on the local project (C:/Eisencode/WorkspacePending) beside one other session tab.
 const pendingDraft = {
   name: "WorkspacePending",
   draftID,
@@ -86,12 +86,12 @@ test("the new session screen does not show session details", async ({ page }) =>
 })
 
 test("the location shortcuts choose worktrees from every state and keep cycling", async ({ page }) => {
-  const existing = "C:/OpenCode/LocationShortcut/.worktrees/quiet-river"
+  const existing = "C:/Eisencode/LocationShortcut/.worktrees/quiet-river"
 
   const view = await openDraft(page, {
     name: "LocationShortcut",
     vcs: (directory) => ({ current: directory === existing ? undefined : "dev", default: "main" }),
-    worktrees: () => [{ directory: "C:/OpenCode/LocationShortcut" }, { directory: existing, strategy: "git" }],
+    worktrees: () => [{ directory: "C:/Eisencode/LocationShortcut" }, { directory: existing, strategy: "git" }],
   })
 
   const modifier = await page.evaluate(() => (/Mac/i.test(navigator.platform) ? "Meta" : "Control"))
@@ -126,7 +126,7 @@ test("the location shortcuts choose worktrees from every state and keep cycling"
   await expect(worktree).toHaveText("No branch")
   await view.editor.press(`${modifier}+Alt+KeyO`)
   await expect(search).toBeFocused()
-  await page.getByRole("option", { name: /LocationShortcut dev C:\/OpenCode\/LocationShortcut$/ }).click()
+  await page.getByRole("option", { name: /LocationShortcut dev C:\/Eisencode\/LocationShortcut$/ }).click()
   await expect(view.editor).toBeFocused()
   await view.editor.press(cycle)
   await expect(base).toHaveText("from dev")
@@ -138,7 +138,7 @@ test("the location shortcuts choose worktrees from every state and keep cycling"
 })
 
 test("the main checkout shows its branch and is targeted when the draft opened in a worktree", async ({ page }) => {
-  const root = "C:/OpenCode/LocalFromWorktree"
+  const root = "C:/Eisencode/LocalFromWorktree"
 
   const worktree = `${root}/.worktrees/quiet-river`
 
@@ -264,7 +264,7 @@ test("the worktree picker shortcut is disabled for non-Git projects", async ({ p
 })
 
 test("picker scrollbars overlay full-width rows and support dragging", async ({ page }) => {
-  const root = "C:/OpenCode/OverlayMenus"
+  const root = "C:/Eisencode/OverlayMenus"
 
   await openDraft(page, {
     name: "OverlayMenus",
@@ -317,12 +317,12 @@ test("picker scrollbars overlay full-width rows and support dragging", async ({ 
 for (const row of [
   {
     name: "POSIX",
-    directory: "/Users/alice/.local/share/opencode/worktree/123456/my-project",
+    directory: "/Users/alice/.local/share/eisencode/worktree/123456/my-project",
     pattern: /^\/Users\/.*…\/123456\/my-project$/,
   },
   {
     name: "Windows",
-    directory: "C:\\Users\\alice\\Documents\\opencode\\worktree\\123456\\my-project",
+    directory: "C:\\Users\\alice\\Documents\\eisencode\\worktree\\123456\\my-project",
     pattern: /^C:\\.*…\\123456\\my-project$/,
   },
 ]) {
@@ -416,13 +416,13 @@ test("a new worktree uses the base branch chosen in the draft", async ({ page })
 })
 
 test("the checkout branch opens the current project's worktree step", async ({ page }) => {
-  const existing = "C:/OpenCode/BranchWorktrees/.worktrees/quiet-river"
+  const existing = "C:/Eisencode/BranchWorktrees/.worktrees/quiet-river"
 
   const view = await openDraft(page, {
     name: "BranchWorktrees",
     project: { name: "Custom project" },
     vcs: (directory) => ({ current: directory === existing ? "quiet-river-branch" : "dev", default: "main" }),
-    worktrees: () => [{ directory: "C:/OpenCode/BranchWorktrees" }, { directory: existing, strategy: "git" }],
+    worktrees: () => [{ directory: "C:/Eisencode/BranchWorktrees" }, { directory: existing, strategy: "git" }],
   })
 
   const screen = page.locator('[data-component="new-session"]')
@@ -437,7 +437,7 @@ test("the checkout branch opens the current project's worktree step", async ({ p
 
   const selected = dialog.getByRole("option", { selected: true })
 
-  const main = /Custom project dev C:\/OpenCode\/BranchWorktrees$/
+  const main = /Custom project dev C:\/Eisencode\/BranchWorktrees$/
 
   const create = dialog.getByRole("option", { name: /^New worktree/ })
 
@@ -1246,7 +1246,7 @@ test("executes a selected slash command after creating its worktree", async ({ p
       },
     ])
   // The server owns command expansion; the client receives the expanded inbox item.
-  // SAFETY: the fixture event matches the generated OpenCodeEvent shape for its type.
+  // SAFETY: the fixture event matches the generated EisencodeEvent shape for its type.
   await mock.push([
     {
       id: "evt_workspace_review",
@@ -1258,7 +1258,7 @@ test("executes a selected slash command after creating its worktree", async ({ p
         inboxID: "msg_workspace_review",
         item: { type: "user", payload: { text: expanded }, delivery: "steer" },
       },
-    } as OpenCodeEvent,
+    } as EisencodeEvent,
   ])
   await expect(pending.shimmer).toHaveCount(0)
   await expect(page.locator('[data-slot="user-message-text"]')).toHaveText(expanded)
@@ -1274,20 +1274,20 @@ test("the location dialog separates added projects from server projects and tags
   const entry = (id: string, directory: string, active: number) =>
     project({ id, directory, time: { created: T0, updated: T0, active: T0 + active } })
 
-  const remote = entry("proj_apollo_opencode", "/home/dax/opencode", 4)
+  const remote = entry("proj_apollo_eisencode", "/home/dax/eisencode", 4)
   const files: string[] = []
   page.on("request", (request) => {
     const url = new URL(request.url())
 
     if (url.origin === apollo && url.pathname === "/api/fs/list") files.push(url.pathname)
   })
-  await mockOpenCodeServer(page, {
+  await mockEisencodeServer(page, {
     server: apollo,
     directory: remote.worktree,
     project: remote,
     vcs: { current: "apollo-release", default: "main" },
     projects: () => [remote, entry("proj_apollo_sst", "/home/dax/sst", 3)],
-    worktrees: () => [{ directory: remote.worktree }, { directory: "/home/dax/opencode-beta", strategy: "git" }],
+    worktrees: () => [{ directory: remote.worktree }, { directory: "/home/dax/eisencode-beta", strategy: "git" }],
     provider: NO_PROVIDER,
     sessions: [],
     pageMessages: () => ({ items: [] }),
@@ -1301,7 +1301,7 @@ test("the location dialog separates added projects from server projects and tags
     ],
     usedProjects: { [apollo]: [remote.id] },
   })
-  const local = entry("proj_opencode", "C:/work/opencode", 2)
+  const local = entry("proj_eisencode", "C:/work/eisencode", 2)
 
   await openDraft(page, {
     name: "eisencode",
@@ -1326,8 +1326,8 @@ test("the location dialog separates added projects from server projects and tags
   const leading = dialog.locator("[data-slot='text-input-v2-leading-icon']")
   const input = dialog.locator("[data-slot='text-input-v2-input']")
   // Only the projects added to this client open expanded; other ready-server projects remain discoverable.
-  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
-  await expect(paths).toHaveText(["/home/dax/opencode", "C:/work/opencode"])
+  await expect(names).toHaveText(["eisencodeapollo", "eisencode"])
+  await expect(paths).toHaveText(["/home/dax/eisencode", "C:/work/eisencode"])
   const others = options.filter({ hasText: "Other projects" })
   await expect(others).toBeVisible()
   await expect(others.locator(".new-session-location-count")).toHaveText("2")
@@ -1376,7 +1376,7 @@ test("the location dialog separates added projects from server projects and tags
   expect(await leading.boundingBox()).toEqual(leadingBox)
   expect(await input.boundingBox()).toEqual(inputBox)
   await arrow.click()
-  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
+  await expect(names).toHaveText(["eisencodeapollo", "eisencode"])
   await expect(search).toBeFocused()
   await others.click()
   await expect(names).toHaveText(["console", "sstapollo"])
@@ -1385,22 +1385,22 @@ test("the location dialog separates added projects from server projects and tags
   await search.fill("")
   await expect(names).toHaveText(["console", "sstapollo"])
   await search.press("ArrowLeft")
-  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
+  await expect(names).toHaveText(["eisencodeapollo", "eisencode"])
   await search.press("ArrowRight")
   await expect(names).toHaveText(["console", "sstapollo"])
   await search.press("Backspace")
   await search.press("Enter")
   await expect(names).toHaveText(["console", "sstapollo"])
   await search.press("Escape")
-  await expect(names).toHaveText(["opencodeapollo", "eisencode"])
+  await expect(names).toHaveText(["eisencodeapollo", "eisencode"])
 
   await search.fill("apollo")
-  await expect(names).toHaveText(["opencodeapollo", "sstapollo"])
+  await expect(names).toHaveText(["eisencodeapollo", "sstapollo"])
   await expect(dialog.locator(".command-palette-group-title")).toHaveText("Other projects")
 
   // The worktree step keeps the project's avatar and server tag in its main-checkout row.
   await search.fill("eisencode")
-  await expect(paths).toHaveText(["/home/dax/opencode", "C:/work/opencode"])
+  await expect(paths).toHaveText(["/home/dax/eisencode", "C:/work/eisencode"])
   await expect(rows.nth(0)).toHaveAttribute("aria-selected", "true")
   await page.keyboard.press("ArrowRight")
   // The worktree step has no "Add project".
@@ -1410,11 +1410,11 @@ test("the location dialog separates added projects from server projects and tags
   await expect(options.nth(0).locator('[data-component="tag"]')).toHaveText("apollo")
   await expect(dialog.getByRole("option", { selected: true })).toHaveCount(0)
   await search.fill("apollo-release")
-  await expect(options).toHaveText([/opencode.*apollo-release.*\/home\/dax\/opencode/])
+  await expect(options).toHaveText([/eisencode.*apollo-release.*\/home\/dax\/eisencode/])
   await search.fill("")
-  await expect(options.locator(".command-palette-title")).toHaveText(["eisencode", "New worktree", "opencode-beta"])
+  await expect(options.locator(".command-palette-title")).toHaveText(["eisencode", "New worktree", "eisencode-beta"])
   await expect(dialog.getByRole("separator")).toHaveCount(1)
-  await search.fill("opencode-beta")
+  await search.fill("eisencode-beta")
   await expect(options).toHaveCount(1)
   await expect(dialog.getByRole("separator")).toHaveCount(0)
   await search.fill("no-worktree-matches")
@@ -1430,7 +1430,7 @@ test("the location dialog separates added projects from server projects and tags
   await page.keyboard.press("Escape")
   await expect(heading).toBeVisible()
   await expect(search).toHaveValue("open")
-  await expect(options.locator(".command-palette-title")).toHaveText(["eisencode", "New worktree", "opencode-beta"])
+  await expect(options.locator(".command-palette-title")).toHaveText(["eisencode", "New worktree", "eisencode-beta"])
   await expect(options.nth(0)).toHaveAttribute("data-active")
   await search.fill("")
   await expect(options.nth(0)).toHaveAttribute("data-active")
@@ -1483,7 +1483,7 @@ for (const binding of ["mod+alt+p", "none"]) {
   })
 }
 
-const accentRoot = "C:/OpenCode/WorkspaceAccent"
+const accentRoot = "C:/Eisencode/WorkspaceAccent"
 
 const accentWorkspace = `${accentRoot}/.worktrees/feature`
 
@@ -1491,7 +1491,7 @@ for (const row of [
   { name: "a managed worktree", directory: accentWorkspace, accent: true },
   {
     name: "the main root written with Windows case and separators",
-    directory: "c:\\OPENCODE\\workspaceaccent\\",
+    directory: "c:\\EISENCODE\\workspaceaccent\\",
     accent: false,
   },
 ]) {
@@ -1552,7 +1552,7 @@ for (const row of [
       (response) => new URL(response.url()).pathname === "/api/worktree" && response.request().method() === "GET",
     )
 
-    // SAFETY: the fixture event matches the generated OpenCodeEvent shape for its type.
+    // SAFETY: the fixture event matches the generated EisencodeEvent shape for its type.
     await view.push([
       {
         id: "evt_accent_inventory",
@@ -1560,12 +1560,12 @@ for (const row of [
         type: "worktree.updated",
         data: { projectID: "proj_workspaceaccent" },
       },
-    ] as OpenCodeEvent[])
+    ] as EisencodeEvent[])
     expect((await refreshed).ok()).toBe(true)
     await expect(page).toHaveURL(url)
     await expect(view.editor).toHaveText("Inspect this fixture workspace.")
     await expectBackground(send, "icon-button-contrast")
-    // SAFETY: the fixture event matches the generated OpenCodeEvent shape for its type.
+    // SAFETY: the fixture event matches the generated EisencodeEvent shape for its type.
     await view.push([
       {
         id: "evt_accent_running",
@@ -1574,7 +1574,7 @@ for (const row of [
         durable: { aggregateID: "ses_workspace_accent", seq: 1, version: 1 },
         data: { sessionID: "ses_workspace_accent" },
       },
-    ] as OpenCodeEvent[])
+    ] as EisencodeEvent[])
     await view.editor.fill("")
     const stop = composer.getByRole("button", { name: "Stop", exact: true })
     await expect(stop).toBeEnabled()
@@ -1583,7 +1583,7 @@ for (const row of [
 }
 
 function renamed(sessionID: string) {
-  // SAFETY: the fixture event matches the generated OpenCodeEvent shape for its type.
+  // SAFETY: the fixture event matches the generated EisencodeEvent shape for its type.
   return {
     id: "evt_generated_title",
     type: "session.renamed",
@@ -1591,7 +1591,7 @@ function renamed(sessionID: string) {
     location: { directory: workspace },
     durable: { aggregateID: sessionID, seq: 1, version: 1 },
     data: { sessionID, title: "Generated session title" },
-  } as OpenCodeEvent
+  } as EisencodeEvent
 }
 
 async function draftFollowUp(page: Page) {

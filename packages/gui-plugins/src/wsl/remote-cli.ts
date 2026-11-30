@@ -13,7 +13,7 @@ function requireVersion(version: string) {
 
 export function discoverScript() {
   return `cli=""
-if [ -z "$cli" ] && [ -x "$HOME/.eisencode/bin/opencode" ]; then cli="$HOME/.eisencode/bin/opencode"; fi
+if [ -z "$cli" ] && [ -x "$HOME/.eisencode/bin/eisencode" ]; then cli="$HOME/.eisencode/bin/eisencode"; fi
 if [ -n "$cli" ]; then printf '%s\\n' "$cli"; fi
 `
 }
@@ -43,7 +43,7 @@ export function installScript(input: { version: string; binary?: string }) {
   const version = requireVersion(input.version)
 
   return `set -eu
-curl -fsSL https://raw.githubusercontent.com/anomalyco/opencode/v2/install | bash -s -- ${input.binary ? `--binary ${input.binary}` : `--version ${quote(version)}`}
-test "$("$HOME/.eisencode/bin/opencode" --version | awk '{print $NF}' | sed 's/^v//')" = ${quote(version)}
+curl -fsSL https://raw.githubusercontent.com/eisen0xx/eisencode-eisencode/v2/install | bash -s -- ${input.binary ? `--binary ${input.binary}` : `--version ${quote(version)}`}
+test "$("$HOME/.eisencode/bin/eisencode" --version | awk '{print $NF}' | sed 's/^v//')" = ${quote(version)}
 `
 }

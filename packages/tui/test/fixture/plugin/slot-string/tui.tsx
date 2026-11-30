@@ -1,6 +1,6 @@
 import { Plugin } from "@eisencode/plugin/tui"
 
-// A slot that returns bare text next to a well-formed one (anomalyco/opencode#58112).
+// A slot that returns bare text next to a well-formed one (eisen0xx/eisencode-eisencode#58112).
 export default Plugin.define({
   id: "fixture.slot-string",
   setup(context) {

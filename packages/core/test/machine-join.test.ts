@@ -45,7 +45,7 @@ describe("Join", () => {
   })
 
   test("rejects a wrong prefix", () => {
-    expect(Join.decode(literal.replace("ocjoin_", "opencode_"))).toEqual(Option.none())
+    expect(Join.decode(literal.replace("ocjoin_", "eisencode_"))).toEqual(Option.none())
   })
 
   test("rejects a wrong version, key length or secret length", () => {

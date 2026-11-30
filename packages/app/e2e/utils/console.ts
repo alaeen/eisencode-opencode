@@ -1,6 +1,6 @@
 export const CONSOLE_URL = "https://eisencode.waivy.dev/console"
 
-// An MCP server OpenCode Console delivers through its gateway, with the gateway token that names its workspace.
+// An MCP server Eisencode Console delivers through its gateway, with the gateway token that names its workspace.
 // `protocol` is the pin Console sets while the member hasn't connected their account.
 export function consoleGateway(slug: string, options: { workspace?: string; protocol?: "2026-07-28" } = {}) {
   const claims = Buffer.from(JSON.stringify({ u: "user_fixture", w: options.workspace ?? "org_acme", d: 1 }))
@@ -14,7 +14,7 @@ export function consoleGateway(slug: string, options: { workspace?: string; prot
   }
 }
 
-// The OpenCode Console integration with a saved sign-in.
+// The Eisencode Console integration with a saved sign-in.
 export const consoleSignIn = {
   id: "eisencode",
   name: "eisencode",

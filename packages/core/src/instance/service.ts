@@ -16,6 +16,6 @@ export interface Interface {
   readonly live?: (session: Session.Info) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Instance") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Instance") {}
 
 export const node = LayerNode.unbound(Service, Node.tags.values.global)

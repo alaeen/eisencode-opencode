@@ -98,12 +98,12 @@ describe("PushList", () => {
       const list = yield* PushList.Service
       const key = phoneKey()
       const urls = [
-        "http://opencode-notify-relay.anomalyco.workers.dev/v2/notify/x",
+        "http://eisencode-notify-relay.anomalyco.workers.dev/v2/notify/x",
         "https://relay.example.com/v2/notify/x",
         `${PushList.relays[0]}/v1/notify/x`,
         `${PushList.relays[0]}/v2/notify/x?debug=1`,
         `${PushList.relays[0]}/v2/notify/x.`,
-        "https://user:pass@opencode-notify-relay.anomalyco.workers.dev/v2/notify/x",
+        "https://user:pass@eisencode-notify-relay.anomalyco.workers.dev/v2/notify/x",
       ]
       for (const url of urls) {
         const exit = yield* list.register(id, { ...input(key), callbackURL: url }).pipe(Effect.exit)

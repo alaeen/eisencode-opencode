@@ -24,7 +24,7 @@ import { Plugin } from "@eisencode/core/plugin"
 import { PluginHooks } from "@eisencode/core/plugin/hooks"
 import { PluginHost } from "@eisencode/core/plugin/host"
 import { OpenAIPlugin } from "@eisencode/core/plugin/provider/openai"
-import { OpencodePlugin } from "@eisencode/core/plugin/provider/opencode"
+import { EisencodePlugin } from "@eisencode/core/plugin/provider/eisencode"
 import { Provider } from "@eisencode/core/provider"
 import { Session } from "@eisencode/core/session"
 import { Skill } from "@eisencode/core/skill"
@@ -40,7 +40,7 @@ const it = testEffect(PluginTestLayer)
 const addPlugin = Effect.fn(function* () {
   const plugin = yield* Plugin.Service
   const host = yield* PluginHost.make(plugin, "test")
-  yield* OpencodePlugin.effect(host)
+  yield* EisencodePlugin.effect(host)
 })
 
 // The Console's config merges as an integration document; its policies are what organization policy the member gets.
@@ -52,7 +52,7 @@ const consoleDocument = (config: Config.Interface) =>
         entries.find((entry): entry is ConfigIntegration.Document => entry instanceof ConfigIntegration.Document),
       ),
     )
-const consoleSearch = { id: WebSearch.ID.make("eisencode"), name: "OpenCode Web Search" }
+const consoleSearch = { id: WebSearch.ID.make("eisencode"), name: "Eisencode Web Search" }
 // A Console skill archive as the plugin downloads it: the version's files, with SKILL.md carrying the frontmatter.
 const skillBundle = {
   slug: "deploy",
@@ -90,7 +90,7 @@ function consoleServer(orgID: string | null | undefined, unavailable = false) {
       requests.push(path)
       agents.push(request.headers.get("user-agent"))
       if (path === "/auth/device/code") {
-        expect(await request.json()).toEqual({ client_id: "opencode-cli", supports_org_scope: true })
+        expect(await request.json()).toEqual({ client_id: "eisencode-cli", supports_org_scope: true })
         return Response.json({
           device_code: "device",
           user_code: "user",
@@ -142,7 +142,7 @@ const cost = (input: number, output = 0) => [
   },
 ]
 
-describe("OpencodePlugin", () => {
+describe("EisencodePlugin", () => {
   it.effect("registers account and service account methods", () =>
     Effect.gen(function* () {
       yield* addPlugin()
@@ -151,7 +151,7 @@ describe("OpencodePlugin", () => {
         {
           id: Integration.MethodID.make("device"),
           type: "oauth",
-          label: "OpenCode account",
+          label: "Eisencode account",
           form: [
             { key: "server", type: "string", format: "uri", hidden: true, default: "https://eisencode.waivy.dev/console" },
           ],
@@ -174,7 +174,7 @@ describe("OpencodePlugin", () => {
               return Response.json({
                 device_code: "device",
                 user_code: "user",
-                verification_uri_complete: "/console/device?user_code=user&client_id=opencode-cli",
+                verification_uri_complete: "/console/device?user_code=user&client_id=eisencode-cli",
                 expires_in: 60,
                 interval: 0,
               })
@@ -199,7 +199,7 @@ describe("OpencodePlugin", () => {
             methodID: Integration.MethodID.make("device"),
             answer: { server: `${server.url.origin}/console///?ignored=true#ignored` },
           })
-          expect(attempt.url).toBe(`${server.url.origin}/console/device?user_code=user&client_id=opencode-cli`)
+          expect(attempt.url).toBe(`${server.url.origin}/console/device?user_code=user&client_id=eisencode-cli`)
           yield* eventually(
             integrations.oauth.status({ integrationID, attemptID: attempt.attemptID }),
             (status) => status.status === "complete",
@@ -273,7 +273,7 @@ describe("OpencodePlugin", () => {
             if (orgID === "org-missing") {
               expect(status).toMatchObject({
                 status: "failed",
-                message: "OpenCode organization not found: org-missing",
+                message: "Eisencode organization not found: org-missing",
               })
               expect(yield* credentials.list(integrationID)).toEqual([])
               expect(config).toEqual([])
@@ -367,15 +367,15 @@ describe("OpencodePlugin", () => {
                 "/api/v2/config",
                 ...(scenario.orgID === "org-missing" ? [] : ["/api/v2/instructions", "/api/v2/skills"]),
               ])
-              // The refresh and every Console fetch say which OpenCode is asking.
-              expect(agents).toEqual(requests.map(() => "opencode/beta/1.2.3/test"))
+              // The refresh and every Console fetch say which Eisencode is asking.
+              expect(agents).toEqual(requests.map(() => "eisencode/beta/1.2.3/test"))
             }).pipe(Effect.provideService(App.Service, App.make({ name: "test", version: "1.2.3", channel: "beta" }))),
           ({ server }) => Effect.promise(() => server.stop(true)),
         ),
     )
   }
 
-  it.effect("rejects non-HTTP OpenCode servers", () =>
+  it.effect("rejects non-HTTP Eisencode servers", () =>
     Effect.gen(function* () {
       yield* addPlugin()
       const integrations = yield* Integration.Service
@@ -387,11 +387,11 @@ describe("OpencodePlugin", () => {
         })
         .pipe(Effect.flip)
       expect(error).toBeInstanceOf(Integration.AuthorizationError)
-      expect(String(error.cause)).toContain("Invalid OpenCode server URL: expected HTTP(S)")
+      expect(String(error.cause)).toContain("Invalid Eisencode server URL: expected HTTP(S)")
     }),
   )
 
-  it.effect("rejects non-string OpenCode servers", () =>
+  it.effect("rejects non-string Eisencode servers", () =>
     Effect.gen(function* () {
       yield* addPlugin()
       const integrations = yield* Integration.Service
@@ -407,7 +407,7 @@ describe("OpencodePlugin", () => {
     }),
   )
 
-  it.live("loads native V2 providers and models from the connected OpenCode server", () =>
+  it.live("loads native V2 providers and models from the connected Eisencode server", () =>
     Effect.acquireUseRelease(
       Effect.sync(() => {
         const authorization: Array<string | null> = []
@@ -785,7 +785,7 @@ describe("OpencodePlugin", () => {
         }
         const server = Bun.serve({
           port: 0,
-          fetch: () => Response.json({ providers: { opencode: {} }, policies: state.policies }),
+          fetch: () => Response.json({ providers: { eisencode: {} }, policies: state.policies }),
         })
         return { server, state }
       }),
@@ -818,7 +818,7 @@ describe("OpencodePlugin", () => {
             yield* TestClock.adjust("1 minute")
             yield* drain
             expect(yield* consolePolicies(config)).toEqual([sudo])
-            expect(yield* providers.get(Provider.ID.opencode)).toBeDefined()
+            expect(yield* providers.get(Provider.ID.eisencode)).toBeDefined()
           }
 
           state.policies = [env, { action: "tool.use", resource: "shell:*", effect: "future-effect" }]
@@ -830,7 +830,7 @@ describe("OpencodePlugin", () => {
           yield* TestClock.adjust("1 minute")
           yield* drain
           expect(yield* consolePolicies(config)).toEqual([])
-          expect(yield* providers.get(Provider.ID.opencode)).toBeDefined()
+          expect(yield* providers.get(Provider.ID.eisencode)).toBeDefined()
 
           state.policies = [{ action: "future.use", effect: { next: true } }, env]
           yield* TestClock.adjust("1 minute")
@@ -974,7 +974,7 @@ describe("OpencodePlugin", () => {
               TestClock.adjust("1 second").pipe(Effect.andThen(rejected(Provider.ID.make("remote")))),
             ),
           ).toEqual(Array.from({ length: 20 }, () => explained))
-          expect(yield* rejected(Provider.ID.opencode)).toEqual(explained)
+          expect(yield* rejected(Provider.ID.eisencode)).toEqual(explained)
           expect(yield* rejected(Provider.ID.anthropic)).toEqual(denied)
           expect(state.requests).toBe(2)
         }),
@@ -1052,7 +1052,7 @@ describe("OpencodePlugin", () => {
     }),
   )
 
-  it.effect("sends credentials saved with the retired console.opencode.ai host to the default Console", () =>
+  it.effect("sends credentials saved with the retired app.eisencode.waivy.dev host to the default Console", () =>
     Effect.gen(function* () {
       const credentials = yield* Credential.Service
       const requests: string[] = []
@@ -1062,7 +1062,7 @@ describe("OpencodePlugin", () => {
       })
       yield* credentials.create({
         integrationID: Integration.ID.make("eisencode"),
-        value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.opencode.ai" } }),
+        value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://app.eisencode.waivy.dev" } }),
       })
       yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, http))
       yield* drain
@@ -1106,7 +1106,7 @@ describe("OpencodePlugin", () => {
 
           expect((yield* integrations.get(Integration.ID.make("eisencode")))?.connections[0]?.status).toEqual({
             status: "needs_auth",
-            message: "Reconnect OpenCode Console to continue",
+            message: "Reconnect Eisencode Console to continue",
           })
           expect((yield* credentials.get(credential.id))?.value).toMatchObject({ refresh: "revoked" })
         }),
@@ -1173,7 +1173,7 @@ describe("OpencodePlugin", () => {
           yield* addPlugin().pipe(inProcess(server))
           yield* drain
 
-          expect(yield* status()).toEqual({ status: "needs_auth", message: "Reconnect OpenCode Console to continue" })
+          expect(yield* status()).toEqual({ status: "needs_auth", message: "Reconnect Eisencode Console to continue" })
           expect((yield* credentials.get(credential.id))?.value).toMatchObject({ access: "revoked" })
 
           state.revoked = false
@@ -1186,7 +1186,7 @@ describe("OpencodePlugin", () => {
     ),
   )
 
-  it.live("loads and executes hosted web search from the connected OpenCode server", () =>
+  it.live("loads and executes hosted web search from the connected Eisencode server", () =>
     Effect.acquireUseRelease(
       Effect.sync(() => {
         const requests: Array<{
@@ -1227,7 +1227,7 @@ describe("OpencodePlugin", () => {
                 providerID: state.providerID,
                 results: [
                   {
-                    url: "https://github.com/anomalyco/opencode",
+                    url: "https://github.com/eisen0xx/eisencode-eisencode",
                     title: "eisencode",
                     content: "Open source AI coding agent.",
                     time: { published: 1_700_000_000_000 },
@@ -1261,7 +1261,7 @@ describe("OpencodePlugin", () => {
           yield* addPlugin()
           expect(yield* websearch.providers()).toContainEqual({
             id: WebSearch.ID.make("eisencode"),
-            name: "OpenCode Web Search",
+            name: "Eisencode Web Search",
           })
           expect(yield* websearch.providers()).toContainEqual(consoleSearch)
           expect(yield* websearch.query({ query: "effect web search", providerID: consoleSearch.id })).toEqual(
@@ -1269,7 +1269,7 @@ describe("OpencodePlugin", () => {
               providerID: WebSearch.ID.make("eisencode"),
               results: [
                 {
-                  url: "https://github.com/anomalyco/opencode",
+                  url: "https://github.com/eisen0xx/eisencode-eisencode",
                   title: "eisencode",
                   content: "Open source AI coding agent.",
                   time: { published: 1_700_000_000_000 },
@@ -1648,7 +1648,7 @@ describe("OpencodePlugin", () => {
       const loaded = Effect.all([discovery.list(), skills.get(Skill.ID.make("deploy"))]).pipe(
         Effect.map(([files, skill]) => ({
           instructions: Array.isArray(files)
-            ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
+            ? files.filter((file) => file.path.startsWith("Eisencode Console")).map((file) => file.content)
             : [],
           skill: skill?.description,
         })),
@@ -1707,7 +1707,7 @@ describe("OpencodePlugin", () => {
         .pipe(
           Effect.map((files) =>
             Array.isArray(files)
-              ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
+              ? files.filter((file) => file.path.startsWith("Eisencode Console")).map((file) => file.content)
               : [],
           ),
         )
@@ -1770,7 +1770,7 @@ describe("OpencodePlugin", () => {
       const files = yield* discovery.list()
       expect(
         Array.isArray(files)
-          ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
+          ? files.filter((file) => file.path.startsWith("Eisencode Console")).map((file) => file.content)
           : [],
       ).toEqual(["Use tabs."])
     }),
@@ -2002,14 +2002,14 @@ describe("OpencodePlugin", () => {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
         yield* catalog.transform((catalog) => {
-          catalog.update(Provider.ID.opencode, () => {})
-          catalog.models.update(Provider.ID.opencode, Model.ID.make("paid"), (draft) => {
+          catalog.update(Provider.ID.eisencode, () => {})
+          catalog.models.update(Provider.ID.eisencode, Model.ID.make("paid"), (draft) => {
             draft.cost = cost(1)
           })
         })
         yield* addPlugin()
-        expect(required(yield* catalog.get(Provider.ID.opencode)).settings?.apiKey).toBe("public")
-        expect(required(yield* models.get(Provider.ID.opencode, Model.ID.make("paid"))).enabled).toBe(false)
+        expect(required(yield* catalog.get(Provider.ID.eisencode)).settings?.apiKey).toBe("public")
+        expect(required(yield* models.get(Provider.ID.eisencode, Model.ID.make("paid"))).enabled).toBe(false)
       }),
     ),
   )
@@ -2020,16 +2020,16 @@ describe("OpencodePlugin", () => {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
         yield* catalog.transform((catalog) => {
-          catalog.update(Provider.ID.opencode, () => {})
-          catalog.models.update(Provider.ID.opencode, Model.ID.make("free"), (draft) => {
+          catalog.update(Provider.ID.eisencode, () => {})
+          catalog.models.update(Provider.ID.eisencode, Model.ID.make("free"), (draft) => {
             draft.cost = cost(0)
           })
         })
         yield* addPlugin()
-        expect(required(yield* catalog.get(Provider.ID.opencode)).settings?.apiKey).toBe("public")
-        expect(required(yield* catalog.get(Provider.ID.opencode)).activation).toBe("enabled")
-        expect((yield* catalog.available()).map((provider) => provider.id)).toContain(Provider.ID.opencode)
-        expect(required(yield* models.get(Provider.ID.opencode, Model.ID.make("free"))).enabled).toBe(true)
+        expect(required(yield* catalog.get(Provider.ID.eisencode)).settings?.apiKey).toBe("public")
+        expect(required(yield* catalog.get(Provider.ID.eisencode)).activation).toBe("enabled")
+        expect((yield* catalog.available()).map((provider) => provider.id)).toContain(Provider.ID.eisencode)
+        expect(required(yield* models.get(Provider.ID.eisencode, Model.ID.make("free"))).enabled).toBe(true)
       }),
     ),
   )
@@ -2040,14 +2040,14 @@ describe("OpencodePlugin", () => {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
         yield* catalog.transform((catalog) => {
-          catalog.update(Provider.ID.opencode, () => {})
-          catalog.models.update(Provider.ID.opencode, Model.ID.make("output-only"), (draft) => {
+          catalog.update(Provider.ID.eisencode, () => {})
+          catalog.models.update(Provider.ID.eisencode, Model.ID.make("output-only"), (draft) => {
             draft.cost = cost(0, 1)
           })
         })
         yield* addPlugin()
-        expect(required(yield* catalog.get(Provider.ID.opencode)).settings?.apiKey).toBe("public")
-        expect(required(yield* models.get(Provider.ID.opencode, Model.ID.make("output-only"))).enabled).toBe(true)
+        expect(required(yield* catalog.get(Provider.ID.eisencode)).settings?.apiKey).toBe("public")
+        expect(required(yield* models.get(Provider.ID.eisencode, Model.ID.make("output-only"))).enabled).toBe(true)
       }),
     ),
   )
@@ -2065,14 +2065,14 @@ describe("OpencodePlugin", () => {
           }),
         )
         yield* catalog.transform((catalog) => {
-          catalog.update(Provider.ID.opencode, () => {})
-          catalog.models.update(Provider.ID.opencode, Model.ID.make("paid"), (draft) => {
+          catalog.update(Provider.ID.eisencode, () => {})
+          catalog.models.update(Provider.ID.eisencode, Model.ID.make("paid"), (draft) => {
             draft.cost = cost(1)
           })
         })
         yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, noRemoteConfig))
-        expect(required(yield* catalog.get(Provider.ID.opencode)).settings?.apiKey).toBeUndefined()
-        expect(required(yield* models.get(Provider.ID.opencode, Model.ID.make("paid"))).enabled).toBe(true)
+        expect(required(yield* catalog.get(Provider.ID.eisencode)).settings?.apiKey).toBeUndefined()
+        expect(required(yield* models.get(Provider.ID.eisencode, Model.ID.make("paid"))).enabled).toBe(true)
       }),
     ),
   )
@@ -2090,16 +2090,16 @@ describe("OpencodePlugin", () => {
           })
         })
         yield* catalog.transform((catalog) => {
-          catalog.update(Provider.ID.opencode, () => {})
-          catalog.models.update(Provider.ID.opencode, Model.ID.make("paid"), (draft) => {
+          catalog.update(Provider.ID.eisencode, () => {})
+          catalog.models.update(Provider.ID.eisencode, Model.ID.make("paid"), (draft) => {
             draft.cost = cost(1)
           })
         })
         // An env credential has no server metadata, so the plugin would ask the
         // default Console for remote config; answer 404 (no remote config) locally.
         yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, noRemoteConfig))
-        expect(required(yield* catalog.get(Provider.ID.opencode)).settings?.apiKey).toBeUndefined()
-        expect(required(yield* models.get(Provider.ID.opencode, Model.ID.make("paid"))).enabled).toBe(true)
+        expect(required(yield* catalog.get(Provider.ID.eisencode)).settings?.apiKey).toBeUndefined()
+        expect(required(yield* models.get(Provider.ID.eisencode, Model.ID.make("paid"))).enabled).toBe(true)
       }),
     ),
   )
@@ -2110,23 +2110,23 @@ describe("OpencodePlugin", () => {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
         yield* catalog.transform((catalog) => {
-          catalog.update(Provider.ID.opencode, (draft) => {
+          catalog.update(Provider.ID.eisencode, (draft) => {
             draft.package = Provider.aisdk("test-provider")
             draft.settings = { apiKey: "configured" }
             draft.activation = "enabled"
           })
-          catalog.models.update(Provider.ID.opencode, Model.ID.make("paid"), (draft) => {
+          catalog.models.update(Provider.ID.eisencode, Model.ID.make("paid"), (draft) => {
             draft.cost = cost(1)
           })
         })
         yield* addPlugin()
-        expect(required(yield* catalog.get(Provider.ID.opencode)).settings?.apiKey).toBe("configured")
-        expect(required(yield* models.get(Provider.ID.opencode, Model.ID.make("paid"))).enabled).toBe(true)
+        expect(required(yield* catalog.get(Provider.ID.eisencode)).settings?.apiKey).toBe("configured")
+        expect(required(yield* models.get(Provider.ID.eisencode, Model.ID.make("paid"))).enabled).toBe(true)
       }),
     ),
   )
 
-  it.effect("ignores non-opencode providers and models", () =>
+  it.effect("ignores non-eisencode providers and models", () =>
     withEnv({ EISENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
@@ -2145,7 +2145,7 @@ describe("OpencodePlugin", () => {
   )
 })
 
-describe("OpencodePlugin with a Console config", () => {
+describe("EisencodePlugin with a Console config", () => {
   const $schema = "https://eisencode.waivy.dev/config.json"
   const deny: ConfigPolicy.Info = { action: "tool.use", resource: "shell:*", effect: "deny" }
 
@@ -2171,7 +2171,7 @@ describe("OpencodePlugin with a Console config", () => {
             }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-          yield* OpencodePlugin.effect(host).pipe(inProcess(server))
+          yield* EisencodePlugin.effect(host).pipe(inProcess(server))
           yield* ConfigPolicyPlugin.Plugin.effect(host)
 
           const document = required(yield* consoleDocument(config))
@@ -2340,7 +2340,7 @@ describe("OpencodePlugin with a Console config", () => {
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-          yield* OpencodePlugin.effect(host)
+          yield* EisencodePlugin.effect(host)
           yield* ConfigProviderPlugin.Plugin.effect(host)
 
           const provider = required(yield* providers.get(Provider.ID.make("remote")))
@@ -2390,8 +2390,8 @@ describe("OpencodePlugin with a Console config", () => {
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-          // Registered in production order: the OpenCode and OpenAI provider plugins, then config in `post`.
-          yield* OpencodePlugin.effect(host).pipe(inProcess(server))
+          // Registered in production order: the Eisencode and OpenAI provider plugins, then config in `post`.
+          yield* EisencodePlugin.effect(host).pipe(inProcess(server))
           yield* OpenAIPlugin.effect(host)
           yield* ConfigProviderPlugin.Plugin.effect(host)
 
@@ -2425,9 +2425,9 @@ describe("OpencodePlugin with a Console config", () => {
           const websearch = yield* WebSearch.Service
           const config = yield* Config.Test
           const bus = yield* Bus.Service
-          const opencode = { id: WebSearch.ID.make("eisencode"), name: "OpenCode Web Search" }
+          const eisencode = { id: WebSearch.ID.make("eisencode"), name: "Eisencode Web Search" }
           // Config.testLayer does not announce integration changes the way config reloads do.
-          const announced = (expected: typeof opencode | undefined) =>
+          const announced = (expected: typeof eisencode | undefined) =>
             bus
               .publish(Event.Updated, {})
               .pipe(Effect.andThen(eventually(websearch.default(), (value) => value?.id === expected?.id)))
@@ -2439,18 +2439,18 @@ describe("OpencodePlugin with a Console config", () => {
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-          yield* OpencodePlugin.effect(host).pipe(inProcess(server))
+          yield* EisencodePlugin.effect(host).pipe(inProcess(server))
           yield* ConfigWebSearchPlugin.Plugin.effect(host)
           // A workspace without hosted search, or a member its policy denies, would get only failed searches.
-          expect(yield* websearch.providers()).not.toContainEqual(opencode)
+          expect(yield* websearch.providers()).not.toContainEqual(eisencode)
           expect(yield* websearch.default()).toBeUndefined()
 
           state.selected = true
           yield* TestClock.adjust("1 minute")
           yield* drain
-          expect(yield* announced(opencode)).toEqual(opencode)
-          expect(yield* websearch.providers()).toContainEqual(opencode)
-          expect((yield* websearch.query({ query: "console" })).providerID).toBe(opencode.id)
+          expect(yield* announced(eisencode)).toEqual(eisencode)
+          expect(yield* websearch.providers()).toContainEqual(eisencode)
+          expect((yield* websearch.query({ query: "console" })).providerID).toBe(eisencode.id)
 
           yield* config.setEntries([
             new Document({
@@ -2551,11 +2551,11 @@ for (const key of [undefined, "secret"]) {
             }),
           )
           yield* catalog.transform((editor) => {
-            editor.update(Provider.ID.opencode, () => {})
-            editor.models.update(Provider.ID.opencode, Model.ID.make("free"), (model) => {
+            editor.update(Provider.ID.eisencode, () => {})
+            editor.models.update(Provider.ID.eisencode, Model.ID.make("free"), (model) => {
               model.cost = cost(0)
             })
-            editor.models.update(Provider.ID.opencode, Model.ID.make("paid"), (model) => {
+            editor.models.update(Provider.ID.eisencode, Model.ID.make("paid"), (model) => {
               model.cost = cost(1)
             })
           })
@@ -2577,13 +2577,13 @@ for (const key of [undefined, "secret"]) {
             })
           }
           const available = yield* eventually(models.available(), (models) =>
-            models.some((model) => model.providerID === Provider.ID.opencode),
+            models.some((model) => model.providerID === Provider.ID.eisencode),
           )
-          expect((yield* catalog.available()).map((provider) => provider.id)).toContain(Provider.ID.opencode)
+          expect((yield* catalog.available()).map((provider) => provider.id)).toContain(Provider.ID.eisencode)
           expect(available.map((model) => model.id)).toEqual([Model.ID.make("paid")])
           expect(yield* models.all()).toEqual(available)
           expect((yield* models.default())?.id).toBe(Model.ID.make("paid"))
-          expect(yield* models.get(Provider.ID.opencode, Model.ID.make("free"))).toBeUndefined()
+          expect(yield* models.get(Provider.ID.eisencode, Model.ID.make("free"))).toBeUndefined()
         }).pipe(Effect.provide(PluginTestLayer)),
       ),
   )

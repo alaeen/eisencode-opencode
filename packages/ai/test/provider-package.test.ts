@@ -374,7 +374,7 @@ describe("provider package entrypoints", () => {
     const AzureResponses = await import("@eisencode/ai/providers/azure/responses")
     const settings = {
       apiKey: "fixture",
-      resourceName: "opencode-test",
+      resourceName: "eisencode-test",
       headers: { "x-application": "eisencode" },
       body: { service_tier: "priority" },
     }
@@ -384,7 +384,7 @@ describe("provider package entrypoints", () => {
 
     expect(Azure.model("deployment", settings).route.id).toBe("azure-openai-responses")
     expect(responses.route.id).toBe("azure-openai-responses")
-    expect(responses.route.endpoint.baseURL).toBe("https://opencode-test.openai.azure.com/openai/v1")
+    expect(responses.route.endpoint.baseURL).toBe("https://eisencode-test.openai.azure.com/openai/v1")
     expect(responses.options?.headers).toEqual({ "x-application": "eisencode" })
     expect(responses.options?.http?.body).toEqual({ service_tier: "priority" })
     expect(chat.route.id).toBe("azure-openai-chat")
@@ -394,7 +394,7 @@ describe("provider package entrypoints", () => {
     const Azure = await import("@eisencode/ai/providers/azure")
     const deployment = Azure.model("custom-deployment", {
       apiKey: "fixture",
-      resourceName: "opencode-test",
+      resourceName: "eisencode-test",
       apiVersion: "2025-01-01-preview",
       useDeploymentBasedUrls: true,
     })
@@ -404,7 +404,7 @@ describe("provider package entrypoints", () => {
     })
 
     expect(deployment.route.endpoint).toMatchObject({
-      baseURL: "https://opencode-test.openai.azure.com/openai/deployments/custom-deployment",
+      baseURL: "https://eisencode-test.openai.azure.com/openai/deployments/custom-deployment",
       query: { "api-version": "2025-01-01-preview" },
     })
     expect(gateway.route.endpoint.baseURL).toBe("https://gateway.example/azure")

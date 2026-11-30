@@ -17,7 +17,7 @@ const app = (dir: string) =>
 
 it.effect("deletes blobs a week after they were written", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-blob-store-")).path
+    const dir = (yield* tmpdirScoped("eisencode-blob-store-")).path
     const ids = yield* Effect.gen(function* () {
       const blobs = yield* BlobStore.Service
       const old = yield* blobs.write(Stream.make(Uint8Array.of(1, 2, 3)))

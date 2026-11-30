@@ -4,7 +4,7 @@ import { For, type ComponentProps } from "solid-js"
 //
 // The art is the same 3x6 pixel font used by the CLI, the TUI wordmark and the
 // site, so every surface draws identical glyphs. Do not replace these with
-// opencode's logo components: that mark is its own trademark.
+// eisencode's logo components: that mark is its own trademark.
 
 const FONT: Record<string, string[]> = {
   E: ["111", "100", "100", "111", "100", "111"],

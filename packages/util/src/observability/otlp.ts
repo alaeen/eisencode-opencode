@@ -53,8 +53,8 @@ export function resource(app: App = { client: "eisencode", version: "unknown", c
     attributes: {
       ...resourceAttributes(),
       "deployment.environment.name": app.channel,
-      "opencode.client": app.client,
-      "opencode.run": runID(),
+      "eisencode.client": app.client,
+      "eisencode.run": runID(),
       "service.instance.id": runID(),
     },
   }

@@ -494,7 +494,7 @@ export const Plugin = {
                     (invocation) =>
                       Effect.gen(function* () {
                         invocation.env.AGENT = "1"
-                        invocation.env.OPENCODE = "1"
+                        invocation.env.EISENCODE = "1"
                         invocation.env.AI_AGENT ||= "eisencode"
                         invocation.env.EISENCODE_SESSION_ID = context.sessionID
                         // Asking for permission can take a while; a stop then ends the call before any command starts.
@@ -581,7 +581,7 @@ export const Plugin = {
               // Shell spans, including the job that waits for a backgrounded command, name the call that started them.
               Effect.annotateSpans({
                 "gen_ai.tool.call.id": context.id,
-                ...(background ? { "opencode.shell.background": true } : {}),
+                ...(background ? { "eisencode.shell.background": true } : {}),
               }),
               Effect.map((output) => toolResult(output, finalTimeout)),
               Effect.mapError(toolFailure(`Unable to execute command: ${input.command}`)),

@@ -4,30 +4,30 @@
   "apps": {
     "eisencode": {
       "exe": {
-        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop/OpenCode.exe",
-        "macos": "/Applications/OpenCode.app/Contents/MacOS/OpenCode"
+        "windows": "%LOCALAPPDATA%/Programs/ai.eisencode.desktop/Eisencode.exe",
+        "macos": "/Applications/Eisencode.app/Contents/MacOS/Eisencode"
       },
-      "unset": ["OPENCODE_*", "OTEL_*", "SENTRY_*"],
+      "unset": ["EISENCODE_*", "OTEL_*", "SENTRY_*"],
       "env": {
-        "EISENCODE_DB": "{home}/.local/share/opencode/opencode.db",
-        "EISENCODE_CONFIG_DIR": "{home}/.config/opencode",
+        "EISENCODE_DB": "{home}/.local/share/eisencode/eisencode.db",
+        "EISENCODE_CONFIG_DIR": "{home}/.config/eisencode",
         "HTTP_PROXY": "http://127.0.0.1:9",
         "HTTPS_PROXY": "http://127.0.0.1:9",
         "NO_PROXY": "localhost,127.0.0.1,::1"
       },
-      "dirs": [".local/share/opencode"],
+      "dirs": [".local/share/eisencode"],
       "files": {
-        ".config/opencode/service.json": { "port": "{port}" },
-        "AppData/Local/@opencodedesktop-updater": "a file, not a folder: the updater cannot stage a download while strobe measures"
+        ".config/eisencode/service.json": { "port": "{port}" },
+        "AppData/Local/@eisencodedesktop-updater": "a file, not a folder: the updater cannot stage a download while strobe measures"
       },
-      "guard": [{ "file": "~/.local/state/opencode/service.json", "pid": "pid", "url": "url" }],
+      "guard": [{ "file": "~/.local/state/eisencode/service.json", "pid": "pid", "url": "url" }],
       "protocols": ["eisencode"]
     },
-    "opencode-beta": {
+    "eisencode-beta": {
       "extends": "eisencode",
       "exe": {
-        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop.beta/OpenCode Beta.exe",
-        "macos": "/Applications/OpenCode Beta.app/Contents/MacOS/OpenCode Beta"
+        "windows": "%LOCALAPPDATA%/Programs/ai.eisencode.desktop.beta/Eisencode Beta.exe",
+        "macos": "/Applications/Eisencode Beta.app/Contents/MacOS/Eisencode Beta"
       }
     }
   }

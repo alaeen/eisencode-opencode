@@ -1,5 +1,5 @@
 import { expect } from "bun:test"
-import { isConflictError, isForbiddenError, isInvalidRequestError, OpenCode } from "@eisencode/client"
+import { isConflictError, isForbiddenError, isInvalidRequestError, Eisencode } from "@eisencode/client"
 import { Identity } from "@eisencode/core/machine/identity"
 import { Machine } from "@eisencode/core/machine/index"
 import { Iroh } from "@eisencode/core/machine/iroh"
@@ -14,10 +14,10 @@ import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerProcess } from "../src/process"
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("eisencode:secret")}`
 
 const start = Effect.fnUntraced(function* (machines: boolean) {
-  const directory = (yield* tmpdirScoped("opencode-machine-routes-")).path
+  const directory = (yield* tmpdirScoped("eisencode-machine-routes-")).path
   const started = yield* ServerProcess.start<never, never>({
     password: "secret",
     app: { version: "test-version" },
@@ -34,7 +34,7 @@ const start = Effect.fnUntraced(function* (machines: boolean) {
   return {
     base,
     link,
-    api: OpenCode.make({ baseUrl: base, headers: { authorization } }),
+    api: Eisencode.make({ baseUrl: base, headers: { authorization } }),
   }
 })
 

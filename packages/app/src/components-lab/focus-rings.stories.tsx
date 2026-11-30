@@ -117,7 +117,7 @@ const groups: Group[] = [
         note: "Was background only. Keyboard focus now uses the default ring; the background still indicates hover and an open menu.",
         render: () => (
           <button type="button" class="h-7 rounded-[6px] px-1.5 text-13-regular">
-            opencode
+            eisencode
           </button>
         ),
       },
@@ -448,7 +448,7 @@ const groups: Group[] = [
                 class="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[4px] bg-transparent text-start focus-visible:outline-none"
               >
                 <ProjectAvatar fallback="O" variant="blue" class="!size-5" />
-                <span class="text-[13px] font-[530]">opencode</span>
+                <span class="text-[13px] font-[530]">eisencode</span>
               </button>
             </div>
           </div>

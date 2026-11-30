@@ -51,7 +51,7 @@ export interface Interface {
   ) => Effect.Effect<TextWriteResult, Environment.WrongKind | Environment.Failed>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/FileMutation") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/FileMutation") {}
 
 export class InvalidUtf8Error extends Schema.TaggedError<InvalidUtf8Error>()("FileMutation.InvalidUtf8Error", {
   path: Schema.String,
@@ -91,7 +91,7 @@ export const syncTextBom = Effect.fn("FileMutation.syncTextBom")(function* (
 const transactionLocks = KeyedMutex.makeUnsafe<string>()
 
 /**
- * Mutation locking is process-local and serializes cooperating OpenCode
+ * Mutation locking is process-local and serializes cooperating Eisencode
  * changes; external writes can still race.
  */
 const layer = Layer.effect(

@@ -1,9 +1,9 @@
 import { Effect, Stream } from "effect"
 import { HttpClient } from "effect/http"
-import { ClientError, OpenCode } from "./generated"
+import { ClientError, Eisencode } from "./generated"
 import { Missing } from "./fixture"
 
-export const program = OpenCode.make().pipe(
+export const program = Eisencode.make().pipe(
   Effect.map((client) => {
     const health = client.session.health()
     const list = client.session.list()

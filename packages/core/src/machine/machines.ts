@@ -116,7 +116,7 @@ export interface Interface {
   readonly identify: (key: Uint8Array) => Effect.Effect<Environment.ID, UnknownKey>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Machines") {}
+export class Service extends Context.Service<Service, Interface>()("@eisencode/Machines") {}
 
 const SECRET_BYTES = 32
 const KEY_BYTES = 32

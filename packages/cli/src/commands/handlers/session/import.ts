@@ -1,4 +1,4 @@
-import { OpenCode } from "@eisencode/client"
+import { Eisencode } from "@eisencode/client"
 import { Service } from "@eisencode/client/effect/service"
 import { Session } from "@eisencode/schema/session"
 import { Effect, Option, Schema } from "effect"
@@ -27,7 +27,7 @@ export default Runtime.handler(
       text,
     )
     const server = yield* ServerConnection.resolve()
-    const client = OpenCode.make({
+    const client = Eisencode.make({
       baseUrl: server.endpoint.url,
       headers: Service.headers(server.endpoint),
     })
