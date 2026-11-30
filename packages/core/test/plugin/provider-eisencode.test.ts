@@ -1197,7 +1197,7 @@ describe("EisencodePlugin", () => {
           body?: unknown
         }> = []
         const gate = Promise.withResolvers<void>()
-        const state = { advertised: true, providerID: "eisencode", waitForConfig: false }
+        const state = { advertised: true, providerID: "eisen", waitForConfig: false }
         const server = Bun.serve({
           port: 0,
           fetch: async (request) => {
@@ -1289,7 +1289,7 @@ describe("EisencodePlugin", () => {
               path: "/api/websearch",
               authorization: "Bearer secret",
               orgID: "org_test",
-              body: { query: "effect web search", providerID: "eisencode" },
+              body: { query: "effect web search", providerID: "eisen" },
             },
           ])
 
@@ -1300,7 +1300,7 @@ describe("EisencodePlugin", () => {
           expect(requests.at(-1)).toMatchObject({
             method: "POST",
             authorization: "Bearer replacement",
-            body: { query: "fresh credential", providerID: "eisencode" },
+            body: { query: "fresh credential", providerID: "eisen" },
           })
 
           yield* credentials.update(initial.id, {
@@ -1312,7 +1312,7 @@ describe("EisencodePlugin", () => {
             path: "/other/api/websearch",
             authorization: "Bearer moved",
             orgID: "org_test",
-            body: { query: "updated server", providerID: "eisencode" },
+            body: { query: "updated server", providerID: "eisen" },
           })
           yield* credentials.update(initial.id, {
             value: account("replacement"),
@@ -1366,7 +1366,7 @@ describe("EisencodePlugin", () => {
                 websearch: { provider: "eisen" },
               })
             }
-            return Response.json({ providerID: "eisencode", results: [] })
+            return Response.json({ providerID: "eisen", results: [] })
           },
         }),
       ),
@@ -1430,7 +1430,7 @@ describe("EisencodePlugin", () => {
               // A gateway hop keeps the method and body, so the request has to survive it.
               return Response.redirect(`${url.origin}/outside-console`, 307)
             }
-            return Response.json({ providerID: "eisencode", results: [] })
+            return Response.json({ providerID: "eisen", results: [] })
           },
         })
         return { requests, server, state }
@@ -1457,7 +1457,7 @@ describe("EisencodePlugin", () => {
             path: "/outside-console",
             method: "POST",
             authorization: "Bearer secret",
-            body: { query: "private search", providerID: "eisencode" },
+            body: { query: "private search", providerID: "eisen" },
           })
 
           // Another origin never receives them.
@@ -1469,7 +1469,7 @@ describe("EisencodePlugin", () => {
             path: "/outside-console",
             method: "POST",
             authorization: null,
-            body: { query: "private search", providerID: "eisencode" },
+            body: { query: "private search", providerID: "eisen" },
           })
         }),
       ({ server }) => Effect.promise(() => server.stop(true)),
@@ -1493,7 +1493,7 @@ describe("EisencodePlugin", () => {
               return Response.json({ providers: {}, websearch: { provider: "eisen" } })
             }
             if (url.pathname === "/api/websearch") return Response.redirect(`${url.origin}/gateway/search`, 302)
-            return Response.json({ providerID: "eisencode", results: [] })
+            return Response.json({ providerID: "eisen", results: [] })
           },
         })
         return { requests, server }
@@ -2413,7 +2413,7 @@ describe("EisencodePlugin with a Console config", () => {
           port: 0,
           fetch: (request) => {
             if (new URL(request.url).pathname === "/api/websearch")
-              return Response.json({ providerID: "eisencode", results: [] })
+              return Response.json({ providerID: "eisen", results: [] })
             return Response.json({ $schema, ...(state.selected ? { websearch: { provider: "eisen" } } : {}) })
           },
         })
@@ -2514,7 +2514,7 @@ describe("EisencodePlugin with a Console config", () => {
             providers: [orgID],
             mcp: [orgID],
             policies: [`shell:${orgID}`],
-            websearch: "eisencode",
+            websearch: "eisen",
           })
           const alpha = yield* account("alpha")
           yield* addPlugin().pipe(inProcess(server))

@@ -58,13 +58,21 @@ export const Plugin = define({
       const statements = policies()
       // A provider a well-known origin defines belongs to that origin; others to their own integration.
       const suppliers = ConfigIntegration.suppliers(loaded.entries)
+      // The ex-upstream free-tier providers ride the eisen Console integration.
+      const consoleIntegration = new Map([
+        ["eisencode", "eisen"],
+        ["eisencode-go", "eisen"],
+      ])
       const denied: string[] = []
       for (const record of providers.list()) {
         const provider =
           ManagedPolicy.decision(statements, "provider.use", record.provider.id) === "deny" ||
           integrationDenied(
             statements,
-            suppliers.get(record.provider.id) ?? record.provider.integrationID ?? record.provider.id,
+            suppliers.get(record.provider.id) ??
+              record.provider.integrationID ??
+              consoleIntegration.get(record.provider.id) ??
+              record.provider.id,
           )
         if (!provider) continue
         providers.remove(record.provider.id)

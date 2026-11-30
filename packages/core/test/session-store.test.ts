@@ -183,7 +183,7 @@ describe("SessionStore", () => {
       expect(yield* search("eisencode")).toEqual(["ses_ascii"])
       expect(yield* search("EISENCODE")).toEqual(["ses_ascii"])
       expect(yield* search("тест%сия")).toEqual(["ses_cyrillic"])
-      expect(yield* search("OP_NCODE")).toEqual(["ses_ascii"])
+      expect(yield* search("EIS_NCODE")).toEqual(["ses_ascii"])
       expect(yield* search("100%")).toEqual(["ses_percent"])
       expect(yield* search("file_name")).toEqual(["ses_underscore"])
       expect(yield* search("[DRAFT]")).toEqual(["ses_underscore"])

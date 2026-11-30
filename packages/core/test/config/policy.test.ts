@@ -49,9 +49,9 @@ const orgID = "org_01M3CAP8H43Z49CER6NT0Y3ZF1"
 const lockdown = () =>
   document(
     integration("integration.connect", "deny", "*"),
-    integration("integration.connect", "allow", "eisencode"),
+    integration("integration.connect", "allow", "eisen"),
     integration("integration.use", "deny", "*"),
-    integration("integration.use", "allow", `eisencode#${orgID}`),
+    integration("integration.use", "allow", `eisen#${orgID}`),
   )
 
 const consoleCredential = (org: string) =>
@@ -303,7 +303,7 @@ describe("integration policy", () => {
         })
       })
       yield* websearch.transform((editor) => {
-        editor.add(search("eisencode"))
+        editor.add(search("eisen"))
         editor.add(search("exa"))
       })
       yield* ConfigPolicyPlugin.Plugin.effect(host)
@@ -327,7 +327,7 @@ describe("integration policy", () => {
       yield* credentials.create({ integrationID: Integration.ID.make("eisen"), value: consoleCredential(orgID) })
       yield* waitUntil(available().pipe(Effect.map((ids) => ids.length > 0)))
       expect(yield* available()).toEqual(["acme-gateway", "eisencode"])
-      expect(yield* searches()).toEqual(["eisencode"])
+      expect(yield* searches()).toEqual(["eisen"])
 
       // Switching back to the personal account revokes it again.
       yield* credentials.activate(personal.id)
@@ -352,11 +352,11 @@ describe("integration policy", () => {
         document(
           integration("integration.use", "deny", "*"),
           integration("integration.use", "allow", "anthropic"),
-          integration("integration.use", "allow", "eisencode"),
+          integration("integration.use", "allow", "eisen"),
         ),
       ])
       expect(yield* catalog.get(Provider.ID.anthropic)).toBeDefined()
-      // `eisencode` names only account-less use; a connected account needs `eisencode#*` or its own ID.
+      // `eisen` names only account-less use; a connected account needs `eisen#*` or its own ID.
       expect(yield* catalog.get(Provider.ID.eisencode)).toBeUndefined()
     }),
   )

@@ -243,8 +243,8 @@
       }
     }
   },
-  "eisencode-go": {
-    "id": "eisencode-go",
+  "minimax-go": {
+    "id": "minimax-go",
     "name": "Eisencode Go",
     "env": ["EISENCODE_API_KEY"],
     "models": {

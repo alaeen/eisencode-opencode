@@ -283,7 +283,7 @@ describe("image and decision generation", () => {
       package: "@eisencode/ai/providers/openai/images",
     }),
     Info.make({
-      ...Info.default(Provider.ID.eisencode, ID.make("gpt-image-2.5-sunburst")),
+      ...Info.default(Provider.ID.eisen, ID.make("gpt-image-2.5-sunburst")),
       type: "image",
       package: "@eisencode/ai/providers/openai/images",
     }),
@@ -474,7 +474,7 @@ describe("image and decision generation", () => {
     Effect.gen(function* () {
       requests.length = 0
       const generate = yield* Generate.Service
-      yield* generate.image({ model: ref("eisencode", "gpt-image-2.5-sunburst"), prompt: "A black circle" })
+      yield* generate.image({ model: ref("eisen", "gpt-image-2.5-sunburst"), prompt: "A black circle" })
       expect(requests[0]).toMatchObject({
         url: "https://api.openai.com/v1/images/generations",
         headers: { authorization: "Bearer console-token" },

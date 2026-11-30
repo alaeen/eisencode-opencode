@@ -60,7 +60,7 @@ const modelsDev = Layer.mock(ModelsDev.Service, {
         ],
         xai: [voice("grok-voice-3.0", "Grok Voice 3.0", "realtime", "2026-10-14")],
         google: [voice("gemini-3.8-live", "Gemini 3.8 Live", "bidi-generate-content", "2026-09-15")],
-        eisencode: [voice("gpt-live-1", "GPT-Live 1", "live", "2026-09-10")],
+        eisen: [voice("gpt-live-1", "GPT-Live 1", "live", "2026-09-10")],
       }).map(([id, voices]) => ({
         info: {
           id: Provider.ID.make(id),
@@ -188,10 +188,10 @@ it.effect(
   () =>
     Effect.gen(function* () {
       const requests: HttpClientRequest.HttpClientRequest[] = []
-      const eisencode = { eisencode: [credential("console", "oauth")] }
+      const eisencode = { eisen: [credential("console", "oauth")] }
 
       yield* start("gpt-live-1", { openai: [credential("chatgpt", "oauth")], ...eisencode }, requests)
-      yield* start("gpt-live-1", { eisencode: [{ type: "env", name: "EISENCODE_API_KEY" }] }, requests)
+      yield* start("gpt-live-1", { eisen: [{ type: "env", name: "EISENCODE_API_KEY" }] }, requests)
       yield* start("gpt-live-1", { openai: [credential("active", "key")], ...eisencode }, requests)
       expect(
         requests.map((req): (string | undefined)[] => [
@@ -307,10 +307,10 @@ it.effect("lists voice models with availability and default without resolving cr
     })
 
     expect(
-      yield* summary({ openai: [credential("chatgpt", "oauth")], eisencode: [credential("console", "oauth")] }),
+      yield* summary({ openai: [credential("chatgpt", "oauth")], eisen: [credential("console", "oauth")] }),
     ).toEqual({
       models: [
-        ["gpt-live-1", "eisencode", true],
+        ["gpt-live-1", "eisen", true],
         ["gpt-realtime-2.1", "openai", false],
         ["grok-voice-3.0", "xai", false],
         ["gemini-3.8-live", "google", false],

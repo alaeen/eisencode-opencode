@@ -228,10 +228,9 @@ const layer = Layer.effect(
             ]
           }),
         )
-        // eisencode: only the eisen series is offered. Upstream free models (including
-        // Big Pickle) must never surface in the branded product.
-        byProvider.delete(Provider.ID.eisencode)
-        byProvider.delete(Provider.ID.make("eisencode-go"))
+        // eisencode: the eisen house series leads; the ex-upstream free-tier providers
+        // ("eisencode"/"eisencode-go") surface only while free models are enabled, and
+        // EISENCODE_DISABLE_FREE_MODELS removes their free entries below.
         if (disableFree)
           for (const providerID of [Provider.ID.eisencode, Provider.ID.make("eisencode-go")])
             byProvider.get(providerID)?.forEach((model, id, models) => {

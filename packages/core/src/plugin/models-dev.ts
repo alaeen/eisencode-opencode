@@ -7,6 +7,7 @@ import { Bus } from "../bus.js"
 import { Config } from "../config.js"
 import { Flag } from "../flag.js"
 import { Model } from "../model.js"
+import { ConfigMigrateV1 } from "../v1/config/migrate.js"
 import { ModelsDev } from "../models-dev.js"
 
 // These catalog entries require inference profiles on Bedrock Runtime.
@@ -98,8 +99,14 @@ function snapshots(data: readonly ModelsDev.Snapshot[]) {
   if (cached) return cached
   const result = data
     .filter(
-      // eisencode: the branded product offers exactly one provider — the eisen house series.
-      (provider) => provider.info.id === "eisen",
+      // eisencode: the eisen house series leads. The ex-upstream free-tier providers are
+      // replaced by eisen and must never surface; every other provider stays configurable.
+      (provider) =>
+        provider.info.id !== "eisencode" &&
+        provider.info.id !== "eisencode-go" &&
+        // Legacy aliases retired by v2 config ("azure-cognitive-services", "google-vertex-anthropic")
+        // resolve to their canonical provider; the catalog only carries canonical ids.
+        ConfigMigrateV1.providerID(provider.info.id) === provider.info.id,
     )
     .map((provider) => ({
       ...provider,

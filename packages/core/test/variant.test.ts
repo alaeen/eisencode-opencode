@@ -514,6 +514,8 @@ test("spells reasoning variants for every bundled native package", () => {
   const missing = Array.from(Provider.builtinPackages).filter(
     (packageName) =>
       !/\/(images|videos|decisions|embeddings)$/.test(packageName) &&
+      // The eisen house series is a plain chat gateway; it spells no reasoning variants.
+      packageName !== "@eisencode/ai/providers/eisen" &&
       Variant.resolve(model(packageName, "test-model", 32_000), supports).length === 0,
   )
   expect(missing).toEqual([])

@@ -336,7 +336,7 @@ describe("PluginSupervisor", () => {
     }),
   )
 
-  for (const targets of [["eisencode.config.policy", "eisencode.provider.eisencode", "eisencode.config.agent"], ["*"]]) {
+  for (const targets of [["eisencode.config.policy", "eisen.provider.eisen", "eisencode.config.agent"], ["*"]]) {
     it.effect(`keeps policy enforcement and the Console connection through plugin removals: ${targets}`, () =>
       Effect.gen(function* () {
         source.operations = targets.map((target) => ({ type: "remove", target }))
@@ -352,7 +352,7 @@ describe("PluginSupervisor", () => {
         )
         const status = (id: string) => inventory.find((plugin) => plugin.id === id)?.state.status
         expect(status("eisencode.config.policy")).toBe("active")
-        expect(status("eisencode.provider.eisencode")).toBe("active")
+        expect(status("eisen.provider.eisen")).toBe("active")
         // Removals still apply to everything else, including instance and builtin plugins.
         expect(status("eisencode.config.agent")).toBeUndefined()
         expect(inventory.some((plugin) => plugin.id === id)).toBe(targets[0] !== "*")

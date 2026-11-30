@@ -628,7 +628,7 @@ describe("Config", () => {
               JSON.stringify({
                 policies: [
                   { action: "integration.use", resource: "*", effect: "deny" },
-                  { action: "integration.use", resource: `eisencode#${allowed}`, effect: "allow" },
+                  { action: "integration.use", resource: `eisen#${allowed}`, effect: "allow" },
                 ],
               }),
             ),

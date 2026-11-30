@@ -481,11 +481,18 @@ export const EisencodePlugin = define<
     yield* ctx.provider.transform((providers) => {
       const item = providers.get(Provider.ID.eisencode)
       if (!item) return
-      const hasKey = Boolean(process.env.EISENCODE_API_KEY || snapshot.connection || item.provider.settings?.apiKey)
+      const hasKey = Boolean(
+        process.env.EISENCODE_API_KEY ||
+          snapshot.connection ||
+          (item.provider.settings?.apiKey && item.provider.settings.apiKey !== "public"),
+      )
       providers.update(item.provider.id, (provider) => {
-        if (!hasKey && !disableFree) {
+        // The ex-upstream tier rides the eisen Console integration: without a key or an active
+        // connection it must not be offered.
+        provider.integrationID = provider.integrationID ?? Integration.ID.make("eisen")
+        if (hasKey || !disableFree) {
           provider.activation = "enabled"
-          provider.settings = { ...provider.settings, apiKey: "public" }
+          if (!hasKey) provider.settings = { ...provider.settings, apiKey: "public" }
         }
       })
     })
