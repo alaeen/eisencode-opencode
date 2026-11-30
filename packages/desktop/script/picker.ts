@@ -5,6 +5,22 @@ import { dirname, join, relative, resolve, sep } from "node:path"
 import { parseSync, Visitor } from "vite"
 
 const attribute = "data-eisencode-picker-source"
+const virtualClient = "virtual:vite-opencode-picker/client"
+
+// Brand the picker client script that the external package serves: every
+// identifier below is defined and referenced only inside that script, so a
+// consistent rename keeps the machinery working while the DOM shows eisencode.
+// The virtual module id, the package's middleware path and its imports stay
+// exactly as the package defines them.
+function rebrandClient(code: string) {
+  return code
+    .replaceAll("opencodePickerUi", "eisencodePickerUi")
+    .replaceAll("data-opencode-picker-ui", "data-eisencode-picker-ui")
+    .replaceAll("data-opencode-picker-source", "data-eisencode-picker-source")
+    .replaceAll("data-opencode-picker-description", "data-eisencode-picker-description")
+    .replaceAll("vite-opencode-picker-active", "vite-eisencode-picker-active")
+    .replaceAll("opencode-picker-", "eisencode-picker-")
+}
 
 export function pickerPlugin() {
   const plugin = picker()
@@ -19,12 +35,16 @@ export function pickerPlugin() {
       workspaceRoot = gitRoot(config.root)
     },
     resolveId(id: string) {
-      return plugin.resolveId(id === client ? "virtual:vite-eisencode-picker/client" : id)
+      return plugin.resolveId(id === client ? virtualClient : id)
+    },
+    load(id: string) {
+      const loaded = plugin.load?.(id)
+      return typeof loaded === "string" ? rebrandClient(loaded) : loaded
     },
     configureServer(server: Parameters<typeof plugin.configureServer>[0]) {
       server.middlewares.use(client, (_request, response) => {
         response.setHeader("content-type", "text/javascript")
-        response.end(plugin.load(plugin.resolveId("virtual:vite-eisencode-picker/client")!))
+        response.end(rebrandClient(plugin.load(plugin.resolveId(virtualClient)!)))
       })
       plugin.configureServer(server)
     },
