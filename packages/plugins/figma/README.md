@@ -18,7 +18,7 @@ For local development, add the directory to `plugins` in the project's `opencode
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://eisencode.waivy.dev/config.json",
   "plugins": ["./packages/plugins/figma"],
 }
 ```

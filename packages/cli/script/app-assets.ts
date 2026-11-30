@@ -10,9 +10,9 @@ export async function buildAppArchive(channel: string, version: string, options?
   const root = path.resolve(import.meta.dirname, "../../app")
   await $`bun run build`.cwd(root).env({
     ...process.env,
-    OPENCODE_CHANNEL: channel,
-    VITE_OPENCODE_SERVER_MODE: "origin",
-    VITE_OPENCODE_VERSION: version,
+    EISENCODE_CHANNEL: channel,
+    VITE_EISENCODE_SERVER_MODE: "origin",
+    VITE_EISENCODE_VERSION: version,
   })
   return AppArchive.encode(
     await Promise.all(

@@ -34,7 +34,7 @@
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://eisencode.waivy.dev)
 
 ---
 
@@ -42,7 +42,7 @@
 
 ```bash
 # YOLO
-curl -fsSL https://opencode.ai/v2/install | bash
+curl -fsSL https://eisencode.waivy.dev/v2/install | bash
 
 # Package managers
 npm i -g @eisencode/cli@latest      # or bun/pnpm/yarn
@@ -59,7 +59,7 @@ nix run github:anomalyco/opencode  # Nix
 
 ### Desktop App (BETA)
 
-OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://opencode.ai/download).
+OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://eisencode.waivy.dev/download).
 
 | Platform              | Download                           |
 | --------------------- | ---------------------------------- |
@@ -90,11 +90,11 @@ OpenCode includes two built-in agents you can switch between with the `Tab` key.
 Also included is a **general** subagent for complex searches and multistep tasks.
 This is used internally and can be invoked using `@general` in messages.
 
-Learn more about [agents](https://opencode.ai/docs/agents).
+Learn more about [agents](https://eisencode.waivy.dev/docs/agents).
 
 ### Documentation
 
-For more info on how to configure OpenCode, [**head over to our docs**](https://opencode.ai/docs).
+For more info on how to configure OpenCode, [**head over to our docs**](https://eisencode.waivy.dev/docs).
 
 ### Contributing
 

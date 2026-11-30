@@ -28,7 +28,7 @@ export const Server = GlobalFlag.Setting("server")({
 
 const ServerFlags = [Standalone, Server] as const
 
-declare const OPENCODE_CLI_NAME: string | undefined
+declare const EISENCODE_CLI_NAME: string | undefined
 
 const ServerParams = {
   standalone: Standalone.flag,
@@ -69,7 +69,7 @@ const LoginParams = {
   ),
 }
 
-const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME : "opencode", {
+const Root = Spec.make(typeof EISENCODE_CLI_NAME === "string" ? EISENCODE_CLI_NAME : "eisencode", {
   description: "OpenCode command line interface",
   params: {
     ...ServerParams,
@@ -92,7 +92,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
   },
   commands: [
     Spec.make("upgrade", {
-      description: "Upgrade OpenCode to the latest or a specific version",
+      description: "Upgrade eisencode to the latest or a specific version",
       aliases: ["update"],
       params: {
         target: Argument.String("target").pipe(

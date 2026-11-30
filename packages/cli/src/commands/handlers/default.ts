@@ -10,7 +10,7 @@ import { ServerConnection } from "../../services/server-connection"
 import { Updater } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
 import { Npm } from "@eisencode/util/npm"
-import { OPENCODE_ARTIFACT, OPENCODE_CHANNEL, OPENCODE_HIGHLIGHTS, OPENCODE_VERSION } from "../../version"
+import { EISENCODE_ARTIFACT, EISENCODE_CHANNEL, EISENCODE_HIGHLIGHTS, EISENCODE_VERSION } from "../../version"
 import { Env } from "../../env"
 import { Service } from "@eisencode/client/effect/service"
 import { OpenCode } from "@eisencode/client/promise"
@@ -109,10 +109,10 @@ export default Runtime.handler(Commands, (input) =>
     const service = server.service
     yield* run({
       app: {
-        name: process.env.OPENCODE_CLIENT ?? OPENCODE_ARTIFACT,
-        version: OPENCODE_VERSION,
-        channel: process.env.OPENCODE_TUI_CHANNEL ?? OPENCODE_CHANNEL,
-        highlights: OPENCODE_HIGHLIGHTS,
+        name: process.env.EISENCODE_CLIENT ?? EISENCODE_ARTIFACT,
+        version: EISENCODE_VERSION,
+        channel: process.env.EISENCODE_TUI_CHANNEL ?? EISENCODE_CHANNEL,
+        highlights: EISENCODE_HIGHLIGHTS,
       },
       server: {
         endpoint: server.endpoint,

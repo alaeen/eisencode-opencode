@@ -46,9 +46,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
-  env.OPENCODE_DISABLE_MODELS_FETCH = true;
-  env.OPENCODE_VERSION = finalAttrs.version;
-  env.OPENCODE_CHANNEL = "prod";
+  env.EISENCODE_DISABLE_MODELS_FETCH = true;
+  env.EISENCODE_VERSION = finalAttrs.version;
+  env.EISENCODE_CHANNEL = "prod";
   env.NODE_OPTIONS = "--max-old-space-size=4096";
 
   buildPhase = ''
@@ -97,7 +97,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --fish opencode.fish \
       --zsh _opencode
 
-    # OPENCODE_CLI_NAME is a build-time define, so the opencode2 copies are
+    # EISENCODE_CLI_NAME is a build-time define, so the opencode2 copies are
     # renamed rather than regenerated. --replace-fail is a global literal
     # substitution, so any lowercase opencode that later appears in a
     # description or help text ships as opencode2 in the opencode2 copy.
@@ -116,7 +116,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
   doInstallCheck = true;
-  versionCheckKeepEnvironment = [ "HOME" "OPENCODE_DISABLE_MODELS_FETCH" ];
+  versionCheckKeepEnvironment = [ "HOME" "EISENCODE_DISABLE_MODELS_FETCH" ];
   versionCheckProgramArg = "--version";
 
   passthru = {
@@ -125,7 +125,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = {
     description = "The open source coding agent";
-    homepage = "https://opencode.ai";
+    homepage = "https://eisencode.waivy.dev";
     license = lib.licenses.mit;
     mainProgram = "opencode";
     inherit (node_modules.meta) platforms;

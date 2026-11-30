@@ -3,9 +3,9 @@
 The update Worker serves all selected artifacts for a channel.
 
 ```sh
-curl 'https://opencode.ai/update/api/latest'
-curl 'https://opencode.ai/update/api/latest/cli'
-curl 'https://opencode.ai/update/api/latest/cli/npm'
+curl 'https://eisencode.waivy.dev/update/api/latest'
+curl 'https://eisencode.waivy.dev/update/api/latest/cli'
+curl 'https://eisencode.waivy.dev/update/api/latest/cli/npm'
 ```
 
 The Worker serves only `opencode.ai/update/*`; any other host or path returns 404.
@@ -15,7 +15,7 @@ The Worker serves only `opencode.ai/update/*`; any other host or path returns 40
 Electron updater manifests are available at `/api/<channel>/desktop/<distribution>/<filename>`:
 
 ```sh
-curl 'https://opencode.ai/update/api/beta/desktop/opencode/latest-mac.yml'
+curl 'https://eisencode.waivy.dev/update/api/beta/desktop/opencode/latest-mac.yml'
 ```
 
 Use `latest.yml` for Windows, `latest-mac.yml` for macOS, `latest-linux.yml` for Linux x64,
@@ -112,18 +112,18 @@ The release workflow also registers direct binary downloads with distribution
 `opencode`, after uploading every file to the public files bucket:
 
 ```sh
-curl 'https://opencode.ai/update/api/dev/cli/opencode'
-curl 'https://opencode.ai/update/api/dev/cli-node/opencode'
-curl 'https://opencode.ai/update/api/latest/desktop/opencode'
+curl 'https://eisencode.waivy.dev/update/api/dev/cli/opencode'
+curl 'https://eisencode.waivy.dev/update/api/dev/cli-node/opencode'
+curl 'https://eisencode.waivy.dev/update/api/latest/desktop/opencode'
 ```
 
 `metadata.files` maps each filename to its direct
-`https://opencode.ai/files/bin/<version>/<filename>` URL, SHA-256 checksum, and
+`https://eisencode.waivy.dev/files/bin/<version>/<filename>` URL, SHA-256 checksum, and
 byte size. Desktop records additionally contain `metadata.manifests`, with
 the CDN URLs and SHA-512 checksums computed from the final signed files. Existing `npm`,
 `github`, and `aur` distributions are published independently.
 
-GitHub Actions publishes artifacts through `POST https://opencode.ai/update/api/publish`
+GitHub Actions publishes artifacts through `POST https://eisencode.waivy.dev/update/api/publish`
 using a short-lived OIDC token with audience `https://update.opencode.ai` (an identifier only;
 that hostname is not served). The Worker accepts only tokens signed by
 GitHub for repository ID `975734319`, owner ID `66570915`, `.github/workflows/release.yml`

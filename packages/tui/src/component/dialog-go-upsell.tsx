@@ -20,8 +20,8 @@ import { credentialConnections } from "./dialog-integration"
 import { DialogModel } from "./dialog-model"
 import "./go-upsell-art"
 
-export const GO_URL = "https://opencode.ai/go"
-const ACTIONS = ["don't show again", "dismiss", "subscribe"] as const
+export const GO_URL = "https://eisencode.waivy.dev/pricing"
+const ACTIONS = ["don't show again", "dismiss", "get credits"] as const
 type Action = (typeof ACTIONS)[number]
 type IntegrationAttempt = IntegrationOauthConnectOutput["data"]
 const OAUTH_CODE = /[A-Z0-9]{4}-[A-Z0-9]{4,5}/
@@ -68,7 +68,7 @@ export function DialogGoUpsell(props: {
   })
 
   const run = (action: Action) => {
-    if (action === "subscribe") {
+    if (action === "get credits") {
       Open.openUrl(GO_URL).catch(() => {})
       dialog.replace(() => <DialogGoUpsellConnect canContinue={props.canContinue} onSubscribed={props.onSubscribe} />)
       return
@@ -104,7 +104,7 @@ export function DialogGoUpsell(props: {
         fg={
           selected() === action
             ? theme.text.action.primary.focused
-            : action === "subscribe"
+            : action === "get credits"
               ? theme.text.base
               : theme.text.muted
         }
@@ -142,7 +142,7 @@ export function DialogGoUpsell(props: {
       <box zIndex={1} paddingLeft={inset()} paddingRight={inset()} paddingBottom={short() ? 0 : 1} gap={short() ? 0 : 1}>
         <box flexDirection="row" justifyContent="space-between" flexShrink={0}>
           <text attributes={TextAttributes.BOLD} fg={theme.text.base} bg={textBg()}>
-            Free limit reached
+            Usage limit reached
           </text>
           <text fg={theme.text.muted} bg={textBg()} onMouseUp={() => dialog.clear()}>
             esc
@@ -156,7 +156,7 @@ export function DialogGoUpsell(props: {
                 You've used today's free messages.{props.reset ? ` Resets at ${props.reset}.` : ""}
               </text>
               <text fg={theme.text.muted} bg={textBg()} wrapMode="word">
-                OpenCode Go gives you reliable access to the best open-source models for $10/month.
+                Top up your eisencode credits at eisencode.waivy.dev/pricing to keep going.
               </text>
               <Link href={GO_URL} fg={primary()} bg={textBg()} wrapMode="none" />
             </scrollbox>
@@ -167,7 +167,7 @@ export function DialogGoUpsell(props: {
               You've used today's free messages.{props.reset ? ` Resets at ${props.reset}.` : ""}
             </text>
             <text fg={theme.text.muted} bg={textBg()} wrapMode="word">
-              OpenCode Go gives you reliable access to the best open-source models for $10/month.
+              Top up your eisencode credits at eisencode.waivy.dev/pricing to keep going.
             </text>
           </box>
           <box ref={setAnchor} height={7} paddingBottom={1} alignItems="center" justifyContent="flex-end">
@@ -185,7 +185,7 @@ export function DialogGoUpsell(props: {
           <box flexDirection="row" justifyContent="space-between" flexShrink={0}>
             {button("don't show again")}
             <box flexDirection="row" gap={1}>
-              <For each={["dismiss", "subscribe"] as const}>{(action) => button(action)}</For>
+              <For each={["dismiss", "get credits"] as const}>{(action) => button(action)}</For>
             </box>
           </box>
         </Show>

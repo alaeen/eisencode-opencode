@@ -817,7 +817,7 @@ test("project extensions link Console MCPs and skills and offer sign-in as the s
   context,
 }) => {
   const consoleUrl = CONSOLE_URL
-  await context.route("https://opencode.ai/console/**", (route) => route.fulfill({ body: "Console" }))
+  await context.route("https://eisencode.waivy.dev/console/**", (route) => route.fulfill({ body: "Console" }))
 
   const { settings } = await open(page, {
     configEntries: [
@@ -1276,7 +1276,7 @@ test.describe("pages open before slow data", () => {
   })
 
   test("extensions list Console MCPs and skills with local ones", async ({ page, context }) => {
-    await context.route("https://opencode.ai/console/**", (route) => route.fulfill({ body: "Console" }))
+    await context.route("https://eisencode.waivy.dev/console/**", (route) => route.fulfill({ body: "Console" }))
     const consoleUrl = CONSOLE_URL
 
     const actions: string[] = []

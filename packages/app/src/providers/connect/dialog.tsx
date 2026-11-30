@@ -1330,7 +1330,7 @@ function ProviderSteps(props: { provider: string; controller: ProviderDialogCont
         </div>
         <StepActions>
           <Show when={!input.body.catalogPending}>
-            <Button variant="ghost" onClick={() => platform.openExternal("https://opencode.ai/console")}>
+            <Button variant="ghost" onClick={() => platform.openExternal("https://eisencode.waivy.dev/console")}>
               {language.t("provider.connect.console.openAgain")}
             </Button>
           </Show>

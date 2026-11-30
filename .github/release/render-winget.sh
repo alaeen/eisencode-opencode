@@ -6,11 +6,11 @@
 
 cli=$1 desktop=$2 out=$3
 sum() { sha256 "$1" | cut -c1-64 | tr a-f A-F; }
-base="https://opencode.ai/files/bin/$OPENCODE_VERSION"
+base="https://eisencode.waivy.dev/files/bin/$EISENCODE_VERSION"
 date=$(date -u +%F)
 header() {
   printf '# yaml-language-server: $schema=https://aka.ms/winget-manifest.%s.1.12.0.schema.json\n\nPackageIdentifier: %s\nPackageVersion: %s\n' \
-    "$2" "$1" "$OPENCODE_VERSION"
+    "$2" "$1" "$EISENCODE_VERSION"
 }
 footer() { printf 'ManifestType: %s\nManifestVersion: 1.12.0\n' "$1"; }
 manifests() {
@@ -22,10 +22,10 @@ manifests() {
   {
     header "$id" defaultLocale
     printf '%s\n' "PackageLocale: en-US" "Publisher: OpenCode" "PublisherUrl: https://anoma.ly/" \
-      "PublisherSupportUrl: https://github.com/anomalyco/opencode/issues" "PrivacyUrl: https://opencode.ai/legal/privacy-policy" \
-      "PackageName: $name" "PackageUrl: https://opencode.ai/" "License: MIT" "LicenseUrl: https://github.com/anomalyco/opencode/blob/HEAD/LICENSE" \
+      "PublisherSupportUrl: https://github.com/anomalyco/opencode/issues" "PrivacyUrl: https://eisencode.waivy.dev/legal/privacy-policy" \
+      "PackageName: $name" "PackageUrl: https://eisencode.waivy.dev/" "License: MIT" "LicenseUrl: https://github.com/anomalyco/opencode/blob/HEAD/LICENSE" \
       "ShortDescription: $description" "Moniker: $moniker" "Tags:" "- ai" "- coding-agent" "- developer-tools" \
-      "Documentations:" "- DocumentLabel: Docs" "  DocumentUrl: https://opencode.ai/docs"
+      "Documentations:" "- DocumentLabel: Docs" "  DocumentUrl: https://eisencode.waivy.dev/docs"
     footer defaultLocale
   } > "$out/$id/$id.locale.en-US.yaml"
 }

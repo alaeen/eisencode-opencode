@@ -153,7 +153,7 @@ describe("OpencodePlugin", () => {
           type: "oauth",
           label: "OpenCode account",
           form: [
-            { key: "server", type: "string", format: "uri", hidden: true, default: "https://opencode.ai/console" },
+            { key: "server", type: "string", format: "uri", hidden: true, default: "https://eisencode.waivy.dev/console" },
           ],
         },
         { type: "key", label: "API key (service account)" },
@@ -1067,7 +1067,7 @@ describe("OpencodePlugin", () => {
       yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, http))
       yield* drain
 
-      expect(requests).toEqual(["https://opencode.ai/console/api/v2/config"])
+      expect(requests).toEqual(["https://eisencode.waivy.dev/console/api/v2/config"])
     }),
   )
 
@@ -1396,8 +1396,8 @@ describe("OpencodePlugin", () => {
             new WebSearch.Response({ providerID: WebSearch.ID.make("opencode"), results: [] }),
           )
           expect(requests).toEqual([
-            "https://opencode.ai/console/api/v2/config",
-            "https://opencode.ai/console/api/websearch",
+            "https://eisencode.waivy.dev/console/api/v2/config",
+            "https://eisencode.waivy.dev/console/api/websearch",
           ])
         }),
       (server) => Effect.promise(() => server.stop(true)),
@@ -1997,7 +1997,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("uses a public key and disables paid models without credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ EISENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2015,7 +2015,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("keeps free models without credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ EISENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2035,7 +2035,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("treats output-only cost as free without credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ EISENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2052,8 +2052,8 @@ describe("OpencodePlugin", () => {
     ),
   )
 
-  it.effect("uses OPENCODE_API_KEY as credentials", () =>
-    withEnv({ OPENCODE_API_KEY: "secret" }, () =>
+  it.effect("uses EISENCODE_API_KEY as credentials", () =>
+    withEnv({ EISENCODE_API_KEY: "secret" }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2061,7 +2061,7 @@ describe("OpencodePlugin", () => {
         yield* integrations.transform((editor) =>
           editor.method.update({
             integrationID: Integration.ID.make("opencode"),
-            method: { type: "env", names: ["OPENCODE_API_KEY"] },
+            method: { type: "env", names: ["EISENCODE_API_KEY"] },
           }),
         )
         yield* catalog.transform((catalog) => {
@@ -2078,7 +2078,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("uses configured provider env vars as credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined, CUSTOM_OPENCODE_API_KEY: "secret" }, () =>
+    withEnv({ EISENCODE_API_KEY: undefined, CUSTOM_EISENCODE_API_KEY: "secret" }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2086,7 +2086,7 @@ describe("OpencodePlugin", () => {
         yield* integrations.transform((editor) => {
           editor.method.update({
             integrationID: Integration.ID.make("opencode"),
-            method: { type: "env", names: ["CUSTOM_OPENCODE_API_KEY"] },
+            method: { type: "env", names: ["CUSTOM_EISENCODE_API_KEY"] },
           })
         })
         yield* catalog.transform((catalog) => {
@@ -2105,7 +2105,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("uses configured apiKey as credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ EISENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2127,7 +2127,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("ignores non-opencode providers and models", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ EISENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2146,7 +2146,7 @@ describe("OpencodePlugin", () => {
 })
 
 describe("OpencodePlugin with a Console config", () => {
-  const $schema = "https://opencode.ai/config.json"
+  const $schema = "https://eisencode.waivy.dev/config.json"
   const deny: ConfigPolicy.Info = { action: "tool.use", resource: "shell:*", effect: "deny" }
 
   it.effect("merges the Console response as config, with its policy named after the organization", () =>
@@ -2538,7 +2538,7 @@ for (const key of [undefined, "secret"]) {
   testEffect(Layer.empty).effect(
     `disabled free models with ${key ? "an API key" : "a Console login after startup"}`,
     () =>
-      withEnv({ OPENCODE_DISABLE_FREE_MODELS: "true", OPENCODE_API_KEY: key }, () =>
+      withEnv({ EISENCODE_DISABLE_FREE_MODELS: "true", EISENCODE_API_KEY: key }, () =>
         Effect.gen(function* () {
           const catalog = yield* Provider.Service
           const models = yield* Model.Service
@@ -2547,7 +2547,7 @@ for (const key of [undefined, "secret"]) {
           yield* integrations.transform((editor) =>
             editor.method.update({
               integrationID: Integration.ID.make("opencode"),
-              method: { type: "env", names: ["OPENCODE_API_KEY"] },
+              method: { type: "env", names: ["EISENCODE_API_KEY"] },
             }),
           )
           yield* catalog.transform((editor) => {

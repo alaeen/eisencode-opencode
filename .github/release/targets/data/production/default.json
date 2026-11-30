@@ -30,7 +30,7 @@
     "ASSETS": { "type": "assets" },
     "OG_WORKER": { "type": "worker", "worker": "opencode-data-og-production" },
     "STAGE": { "type": "text", "value": "production" },
-    "PUBLIC_URL": { "type": "text", "value": "https://opencode.ai/data" },
+    "PUBLIC_URL": { "type": "text", "value": "https://eisencode.waivy.dev/data" },
     "DATA_DATABASE_HOST": { "type": "secret" },
     "DATA_DATABASE_USERNAME": { "type": "secret" },
     "DATA_DATABASE_PASSWORD": { "type": "secret" }

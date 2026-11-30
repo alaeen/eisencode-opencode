@@ -55,8 +55,8 @@ connect flow offers only the eisen API key and then the eisen models.
 
 ```sh
 cd packages/desktop
-OPENCODE_VERSION=2.4.1 OPENCODE_CHANNEL=prod bun run build   # renderer + bundled CLI
-OPENCODE_VERSION=2.4.1 OPENCODE_CHANNEL=prod bun run pack    # installers into dist/
+EISENCODE_VERSION=2.4.1 EISENCODE_CHANNEL=prod bun run build   # renderer + bundled CLI
+EISENCODE_VERSION=2.4.1 EISENCODE_CHANNEL=prod bun run pack    # installers into dist/
 ```
 
 `pack` produces `.AppImage`/`.deb`/`.rpm` on Linux, `.dmg` on macOS and the NSIS
@@ -69,7 +69,7 @@ The desktop updater reads this repository's GitHub release feed, never
 ```sh
 bun install
 cd packages/cli
-OPENCODE_VERSION=2.4.1 OPENCODE_CHANNEL=latest bun run build
+EISENCODE_VERSION=2.4.1 EISENCODE_CHANNEL=latest bun run build
 # -> dist/cli-<os>-<arch>[-baseline][-musl]/bin/opencode
 ```
 

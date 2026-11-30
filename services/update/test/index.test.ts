@@ -42,7 +42,7 @@ function database() {
 }
 
 function lookup(env: Env, pathname: string, headers?: HeadersInit) {
-  return worker.fetch(new Request(`https://opencode.ai/update/api/${pathname}`, { headers }), env, {
+  return worker.fetch(new Request(`https://eisencode.waivy.dev/update/api/${pathname}`, { headers }), env, {
     waitUntil: () => {},
   })
 }
@@ -60,7 +60,7 @@ test("returns a retryable 503 when D1 rejects a lookup", async () => {
     EVENTS: { send: () => Promise.resolve() },
   } as unknown as Env
   const response = await worker.fetch(
-    new Request("https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe"),
+    new Request("https://eisencode.waivy.dev/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe"),
     env,
     { waitUntil: () => {} },
   )
@@ -167,7 +167,7 @@ test("ignores minimum artifacts outside the latest channel", async () => {
 test("rejects setting a minimum outside the latest channel", async () => {
   const db = database()
   const response = await markArtifact(
-    new Request("https://opencode.ai/update/admin/minimum", {
+    new Request("https://eisencode.waivy.dev/update/admin/minimum", {
       method: "POST",
       body: new URLSearchParams({ channel: "dev", name: "cli", distribution: "opencode", version: "0.0.0-dev-18952" }),
     }),
@@ -183,10 +183,10 @@ function request(url: string, init?: RequestInit) {
 }
 
 test.each([
-  ["GET", "https://opencode.ai/update/admin", {}],
-  ["POST", "https://opencode.ai/update/admin/activate", {}],
-  ["POST", "https://opencode.ai/update/admin/minimum", { "Cf-Access-Jwt-Assertion": "invalid" }],
-  ["POST", "https://opencode.ai./update/admin/rollout", { Cookie: "CF_Authorization=invalid" }],
+  ["GET", "https://eisencode.waivy.dev/update/admin", {}],
+  ["POST", "https://eisencode.waivy.dev/update/admin/activate", {}],
+  ["POST", "https://eisencode.waivy.dev/update/admin/minimum", { "Cf-Access-Jwt-Assertion": "invalid" }],
+  ["POST", "https://eisencode.waivy.dev./update/admin/rollout", { Cookie: "CF_Authorization=invalid" }],
   ["GET", "https://OPENCODE.AI./update/admin/", {}],
 ] as const)("rejects %s %s without a valid Access identity", async (method, url, headers) => {
   const response = await request(url, { method, headers })
@@ -198,7 +198,7 @@ test.each([
   "https://update.opencode.ai./update/admin",
   "https://update.opencode.ai/api/latest/cli/npm",
   "https://example.com/update/admin",
-  "https://opencode.ai/admin",
+  "https://eisencode.waivy.dev/admin",
 ])("does not serve %s", async (url) => {
   expect((await request(url)).status).toBe(404)
 })
@@ -207,7 +207,7 @@ test("serves the public API without an Access identity", async () => {
   const db = database()
   db.insert({ channel: "public", version: "1.0.0", time: 1, active: true })
   expect(await version(await lookup(db.env, "public/cli/opencode"))).toBe("1.0.0")
-  const trailing = await worker.fetch(new Request("https://opencode.ai./update/api/public/cli/opencode"), db.env, {
+  const trailing = await worker.fetch(new Request("https://eisencode.waivy.dev./update/api/public/cli/opencode"), db.env, {
     waitUntil: () => {},
   })
   expect(await version(trailing)).toBe("1.0.0")
@@ -226,7 +226,7 @@ test("answers HEAD lookups like GET", async () => {
       }),
     )
   const send = (method: string, pathname: string) =>
-    worker.fetch(new Request(`https://opencode.ai/update/api/head/desktop/opencode${pathname}`, { method }), db.env, {
+    worker.fetch(new Request(`https://eisencode.waivy.dev/update/api/head/desktop/opencode${pathname}`, { method }), db.env, {
       waitUntil: () => {},
     })
 
@@ -242,10 +242,10 @@ test("answers HEAD lookups like GET", async () => {
 })
 
 test.each([
-  ["HEAD", "https://opencode.ai/update/admin", 403],
-  ["HEAD", "https://opencode.ai/update/admin/activate", 403],
-  ["PUT", "https://opencode.ai/update/api/latest/cli/opencode", 405],
-  ["DELETE", "https://opencode.ai/update/api/latest/cli/opencode", 405],
+  ["HEAD", "https://eisencode.waivy.dev/update/admin", 403],
+  ["HEAD", "https://eisencode.waivy.dev/update/admin/activate", 403],
+  ["PUT", "https://eisencode.waivy.dev/update/api/latest/cli/opencode", 405],
+  ["DELETE", "https://eisencode.waivy.dev/update/api/latest/cli/opencode", 405],
 ] as const)("keeps %s %s answering %p", async (method, url, status) => {
   expect((await request(url, { method })).status).toBe(status)
 })
@@ -259,7 +259,7 @@ test("logs the data lake send error", async () => {
   console.error = (...args: unknown[]) => logged.push(args)
   try {
     await worker.fetch(
-      new Request("https://opencode.ai/update/"),
+      new Request("https://eisencode.waivy.dev/update/"),
       { ...db.env, EVENTS: { send: () => Promise.reject(error) } } as unknown as Env,
       { waitUntil: (promise) => (pending = promise) },
     )

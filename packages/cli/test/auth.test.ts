@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
-import { OPENCODE_VERSION } from "../src/version"
+import { EISENCODE_VERSION } from "../src/version"
 import type { FormFields } from "@eisencode/client"
 
 const consoleForm = [
-  { type: "string", key: "server", hidden: true, format: "uri", default: "https://opencode.ai/console" },
+  { type: "string", key: "server", hidden: true, format: "uri", default: "https://eisencode.waivy.dev/console" },
 ] satisfies FormFields
 
 describe("auth command", () => {
@@ -148,7 +148,7 @@ describe("auth command", () => {
       method: "device",
       form: consoleForm,
       args: [],
-      answer: { server: "https://opencode.ai/console" },
+      answer: { server: "https://eisencode.waivy.dev/console" },
     },
     {
       id: "opencode",
@@ -359,7 +359,7 @@ function authServer(fetch: (request: Request, url: URL) => Response | Promise<Re
 }
 
 function status() {
-  return Response.json({ version: OPENCODE_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/opencode" } })
+  return Response.json({ version: EISENCODE_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/opencode" } })
 }
 
 function located<T>(data: T) {

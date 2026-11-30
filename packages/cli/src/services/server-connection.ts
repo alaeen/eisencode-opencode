@@ -1,6 +1,6 @@
 import { Service, type Endpoint, type EnsureOptions } from "@eisencode/client/effect/service"
 import { ClientError, isUnauthorizedError, OpenCode } from "@eisencode/client/promise"
-import { OPENCODE_VERSION } from "../version"
+import { EISENCODE_VERSION } from "../version"
 import { Effect, Option, Redacted } from "effect"
 import { Server as ServerFlag, Standalone as StandaloneFlag } from "../commands/commands"
 import { Env } from "../env"
@@ -42,9 +42,9 @@ export const resolve = Effect.fn("cli.server-connection.resolve")(function* (arg
       try: () => client.server.info({ signal: AbortSignal.timeout(5_000) }),
       catch: (cause) => connectError(endpoint, cause),
     })
-    if (health.version !== OPENCODE_VERSION)
+    if (health.version !== EISENCODE_VERSION)
       process.stderr.write(
-        `Warning: Server at ${endpoint.url} has version ${health.version}; this client is ${OPENCODE_VERSION}. Continuing anyway.\n`,
+        `Warning: Server at ${endpoint.url} has version ${health.version}; this client is ${EISENCODE_VERSION}. Continuing anyway.\n`,
       )
     return { endpoint } satisfies Resolved
   }
@@ -103,7 +103,7 @@ function connectError(endpoint: Endpoint, cause: unknown) {
   if (isUnauthorizedError(cause)) {
     return new Error(
       endpoint.auth === undefined
-        ? `Server at ${endpoint.url} requires a password; set OPENCODE_PASSWORD`
+        ? `Server at ${endpoint.url} requires a password; set EISENCODE_PASSWORD`
         : `Server at ${endpoint.url} rejected the password`,
       { cause },
     )

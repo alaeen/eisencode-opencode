@@ -54,7 +54,7 @@ export const logoFiles = (["light", "dark"] as const).flatMap((tone) =>
 )
 
 export type NavMenusOptions = {
-  /** A path on opencode.ai to the URL this page should link: by default the absolute https://opencode.ai URL. Hosts on
+  /** A path on opencode.ai to the URL this page should link: by default the absolute https://eisencode.waivy.dev URL. Hosts on
    * opencode.ai pass a same-host path (and opencode.ai its own locale route). */
   link?: (path: string) => string
 }
@@ -100,7 +100,7 @@ export let closeNavMenus: (refocus?: boolean) => void = () => {}
 /** Starts the menus for this page; returns a function that stops them. Installing again replaces the first. */
 export function installNavMenus(options: NavMenusOptions = {}) {
   installed?.()
-  const link = options.link ?? ((path: string) => `https://opencode.ai${path}`)
+  const link = options.link ?? ((path: string) => `https://eisencode.waivy.dev${path}`)
   const urls: string[] = []
   // The files as object URLs, made on first use, so their downloads need no request on any host.
   const fileUrl = (svg: string) => {

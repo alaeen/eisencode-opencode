@@ -64,13 +64,13 @@ export default bench({
     dev: command("bun dev:desktop", {
       unset: ["OPENCODE_*", "OTEL_*", "SENTRY_*"],
       env: {
-        OPENCODE_CONFIG_DIR: "{home}/config",
-        OPENCODE_DB: "{home}/data/opencode.db",
-        OPENCODE_TEST_HOME: "{home}/home",
-        OPENCODE_TEST_ONBOARDING: "0",
-        OPENCODE_DESKTOP_TEST_ROOT: "{home}",
-        OPENCODE_DESKTOP_REMOTE_DEBUGGING_PORT: "0",
-        OPENCODE_DESKTOP_DISABLE_PROTOCOL_REGISTRATION: "1",
+        EISENCODE_CONFIG_DIR: "{home}/config",
+        EISENCODE_DB: "{home}/data/opencode.db",
+        EISENCODE_TEST_HOME: "{home}/home",
+        EISENCODE_TEST_ONBOARDING: "0",
+        EISENCODE_DESKTOP_TEST_ROOT: "{home}",
+        EISENCODE_DESKTOP_REMOTE_DEBUGGING_PORT: "0",
+        EISENCODE_DESKTOP_DISABLE_PROTOCOL_REGISTRATION: "1",
         // The test root moves XDG_CACHE_HOME, which would make every start transpile the source CLI
         // from scratch; a contributor's dev start reuses Bun's own cache.
         BUN_RUNTIME_TRANSPILER_CACHE_PATH: process.env.BUN_RUNTIME_TRANSPILER_CACHE_PATH ?? bunTranspilerCache(),

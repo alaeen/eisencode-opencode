@@ -13,7 +13,7 @@ diagnostics plus the context needed to reproduce and resolve it.
 ## Workflow
 
 1. Check that it is a bug. Read the documentation page for the area at
-   <https://opencode.ai/docs/>. If OpenCode works as documented, tell the user
+   <https://eisencode.waivy.dev/docs/>. If OpenCode works as documented, tell the user
    instead of filing an issue.
 2. Search for an existing issue with
    `gh issue list --repo anomalyco/opencode --state all --search "<keywords>"`.

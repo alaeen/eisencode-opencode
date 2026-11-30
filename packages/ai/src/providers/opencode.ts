@@ -11,7 +11,7 @@ import { SystemOne } from "../protocols/system-one.js"
 import { toConfig } from "./settings.js"
 
 export const id = ProviderID.make("opencode")
-const baseURL = "https://opencode.ai/inference/systemone/v1"
+const baseURL = "https://eisencode.waivy.dev/inference/systemone/v1"
 
 export type Config = TransportOptions &
   ProviderAuthOption<"optional"> & {
@@ -25,7 +25,7 @@ export const configure = (input: Config = {}) => {
     provider: id,
     providerMetadataKey: "opencode",
     endpoint: { baseURL: input.baseURL ?? baseURL },
-    auth: AuthOptions.bearer(input, "OPENCODE_API_KEY"),
+    auth: AuthOptions.bearer(input, "EISENCODE_API_KEY"),
     // Zen forwards TypeSafe's image opt-in header; text-only requests are unchanged with it.
     ...mergeTransport({ headers: { "TypeSafe-Danger-Zone-Images": "true" } }, input),
   })

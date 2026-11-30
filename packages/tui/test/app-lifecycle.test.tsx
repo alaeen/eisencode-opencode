@@ -1917,7 +1917,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
                       type: "string",
                       format: "uri",
                       hidden: true,
-                      default: "https://opencode.ai/console",
+                      default: "https://eisencode.waivy.dev/console",
                     },
                   ],
                 },
@@ -1942,7 +1942,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
           data: {
             attemptID: "attempt_go",
             mode: "auto",
-            url: "https://opencode.ai/console/device?user_code=GOGO-1234",
+            url: "https://eisencode.waivy.dev/console/device?user_code=GOGO-1234",
             instructions: "Enter code: GOGO-1234",
           },
         })
@@ -2103,9 +2103,9 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("GOGO-1234"))
-  expect(openSpy).toHaveBeenCalledWith("https://opencode.ai/go")
+  expect(openSpy).toHaveBeenCalledWith("https://eisencode.waivy.dev/pricing")
   expect(oauthRequests).toEqual([
-    { methodID: "device", answer: { server: "https://opencode.ai/console" } },
+    { methodID: "device", answer: { server: "https://eisencode.waivy.dev/console" } },
   ])
   const connectFrame = setup.captureCharFrame()
   expect(connectFrame).toContain("OpenCode Console account")
@@ -2241,7 +2241,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           data: {
             attemptID: "attempt_no_go",
             mode: "auto",
-            url: "https://opencode.ai/console/device?user_code=NOGO-5678",
+            url: "https://eisencode.waivy.dev/console/device?user_code=NOGO-5678",
             instructions: "Enter code: NOGO-5678",
           },
         })
@@ -2299,7 +2299,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   })
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   setup.mockInput.pressEnter()
-  expect(openSpy).toHaveBeenCalledWith("https://opencode.ai/go")
+  expect(openSpy).toHaveBeenCalledWith("https://eisencode.waivy.dev/pricing")
   await setup.waitForFrame((frame) => frame.includes("Connect an integration"))
   releaseCatalog()
   await setup.waitForFrame((frame) => frame.includes("Waiting for authorization…"))
@@ -2735,7 +2735,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   )
   const frame = setup.captureCharFrame()
   expect(frame).toContain("Switch to a free model with")
-  expect(frame).toContain("https://opencode.ai/console/wrk_go_limit/go")
+  expect(frame).toContain("https://eisencode.waivy.dev/console/wrk_go_limit/go")
   expect(frame).not.toContain("Error:")
   expect(frame).not.toContain("Free limit reached")
 })

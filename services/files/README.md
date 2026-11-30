@@ -5,17 +5,17 @@ Each environment has one R2 bucket, a Worker, and a `/files/*` route on its doma
 | Environment | Bucket and Worker           | Public URL                       |
 | ----------- | --------------------------- | -------------------------------- |
 | Development | `opencode-dev-files`        | `https://dev.opencode.ai/files/` |
-| Production  | `opencode-production-files` | `https://opencode.ai/files/`     |
+| Production  | `opencode-production-files` | `https://eisencode.waivy.dev/files/`     |
 
 The Worker removes `/files/` and URL-decodes the remaining path to obtain the R2
 object key. For example:
 
 ```text
 R2 key: releases/1.0.0/opencode-linux-x64.tar.gz
-URL:    https://opencode.ai/files/releases/1.0.0/opencode-linux-x64.tar.gz
+URL:    https://eisencode.waivy.dev/files/releases/1.0.0/opencode-linux-x64.tar.gz
 
 R2 key: videos/demo.mp4
-URL:    https://opencode.ai/files/videos/demo.mp4
+URL:    https://eisencode.waivy.dev/files/videos/demo.mp4
 ```
 
 ## Deployment
@@ -76,10 +76,10 @@ to the production bucket for every release channel:
 
 ```text
 R2 key: bin/0.0.0-dev-123/opencode-linux-x64.tar.gz
-URL:    https://opencode.ai/files/bin/0.0.0-dev-123/opencode-linux-x64.tar.gz
+URL:    https://eisencode.waivy.dev/files/bin/0.0.0-dev-123/opencode-linux-x64.tar.gz
 
 R2 key: bin/2.0.0/opencode-desktop-mac-arm64.dmg
-URL:    https://opencode.ai/files/bin/2.0.0/opencode-desktop-mac-arm64.dmg
+URL:    https://eisencode.waivy.dev/files/bin/2.0.0/opencode-desktop-mac-arm64.dmg
 ```
 
 CLI and Node CLI archives contain the standalone executable at their root.
@@ -114,9 +114,9 @@ no-cache` bypasses the cache for revalidation.
 After uploading an object, check its full response, metadata, and byte ranges:
 
 ```bash
-curl -I https://opencode.ai/files/videos/demo.mp4
+curl -I https://eisencode.waivy.dev/files/videos/demo.mp4
 curl --fail -H 'Range: bytes=0-31' -D - \
-  https://opencode.ai/files/videos/demo.mp4 -o /dev/null
+  https://eisencode.waivy.dev/files/videos/demo.mp4 -o /dev/null
 ```
 
 Expect `200` for HEAD and `206` with `Content-Range` for the range request. A

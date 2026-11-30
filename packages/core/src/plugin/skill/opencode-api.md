@@ -1,4 +1,4 @@
-## [API](https://opencode.ai/docs/api)
+## [API](https://eisencode.waivy.dev/docs/api)
 
 OpenCode exposes an HTTP API from its server.
 

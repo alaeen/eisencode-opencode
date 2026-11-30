@@ -1,6 +1,6 @@
 interface ImportMetaEnv {
-  readonly OPENCODE_CHANNEL: string
-  readonly OPENCODE_VERSION?: string
+  readonly EISENCODE_CHANNEL: string
+  readonly EISENCODE_VERSION?: string
 }
 
 interface ImportMeta {

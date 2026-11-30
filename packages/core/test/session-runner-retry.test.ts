@@ -21,7 +21,7 @@ const dnsFailure = new AIError({
     transport: "http",
     operation: "request",
     code: "ENOTFOUND",
-    url: "https://opencode.ai/zen/v1/responses",
+    url: "https://eisencode.waivy.dev/zen/v1/responses",
   }),
 })
 const refused = new AIError({

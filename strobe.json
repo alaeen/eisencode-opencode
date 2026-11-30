@@ -9,8 +9,8 @@
       },
       "unset": ["OPENCODE_*", "OTEL_*", "SENTRY_*"],
       "env": {
-        "OPENCODE_DB": "{home}/.local/share/opencode/opencode.db",
-        "OPENCODE_CONFIG_DIR": "{home}/.config/opencode",
+        "EISENCODE_DB": "{home}/.local/share/opencode/opencode.db",
+        "EISENCODE_CONFIG_DIR": "{home}/.config/opencode",
         "HTTP_PROXY": "http://127.0.0.1:9",
         "HTTPS_PROXY": "http://127.0.0.1:9",
         "NO_PROXY": "localhost,127.0.0.1,::1"

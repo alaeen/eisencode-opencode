@@ -54,8 +54,8 @@ jobs:
           raw="${{ inputs.version || github.ref_name }}"
           version="${raw#eisen-v}"
           echo "Building eisencode $version for ${{ matrix.target }}"
-          echo "OPENCODE_VERSION=$version" >> "$GITHUB_ENV"
-          echo "OPENCODE_CHANNEL=latest" >> "$GITHUB_ENV"
+          echo "EISENCODE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "EISENCODE_CHANNEL=latest" >> "$GITHUB_ENV"
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -75,7 +75,7 @@ jobs:
           bun install --os="*" --cpu="*" --libc="*"
           rm -rf "$HOME/.bun/install/cache"
 
-          OPENCODE_TARGET="${{ matrix.target }}" bun run build --skip-install
+          EISENCODE_TARGET="${{ matrix.target }}" bun run build --skip-install
 
           d="dist/cli-${{ matrix.target }}"
           mkdir -p ../../release
