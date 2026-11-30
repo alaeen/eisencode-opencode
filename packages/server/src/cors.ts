@@ -1,6 +1,6 @@
 import { Context } from "effect"
 
-const eisencodeOrigin = /^https:\/\/([a-z0-9-]+\.)*eisencode\.ai$/
+const eisencodeOrigin = /^https:\/\/([a-z0-9-]+\.)*eisencode\.waivy\.dev$/
 
 export type CorsOptions = { readonly cors?: ReadonlyArray<string> }
 
