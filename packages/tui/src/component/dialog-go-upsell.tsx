@@ -50,7 +50,7 @@ export function DialogGoUpsell(props: {
   const short = () => dimensions().height < 22
   const compact = () => short() || dimensions().height < (narrow() ? 26 : 22)
   const animate = () => (config.animations ?? true) && !compact()
-  const [selected, setSelected] = createSignal<Action>("subscribe")
+  const [selected, setSelected] = createSignal<Action>("get credits")
   const [anchor, setAnchor] = createSignal<Renderable>()
   // Text sits on a translucent panel so the rings stay legible behind it.
   const textBg = () => {
