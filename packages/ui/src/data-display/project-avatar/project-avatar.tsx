@@ -68,11 +68,9 @@ export type ProjectAvatarVariant = (typeof PROJECT_AVATAR_VARIANTS)[number]
 // "outline" is a neutral, muted style (e.g. recently closed projects) and is not part of the color rotation.
 export type ProjectAvatarStyle = ProjectAvatarVariant | "outline"
 
-// Project IDs hash the normalized origin remote (`git-remote:github.com/eisen0xx/eisencode-eisencode`); V1 used the root commit.
+// Project IDs hash the normalized origin remote (`git-remote:github.com/eisen0xx/eisencode-opencode`); V1 used the root commit.
 const EISENCODE_PROJECT_IDS = new Set([
-  "012780c4098d08caa4ea8c479ed0a4690489f38d",
-  "476fbfe6befa9e63ddd7f9ae71655999a0104256",
-  "4b0ea68d7af9a6031a7ffda7ad66e0cb83315750",
+  "822e33654d3c0f4c7a53a2c36eccbbda5ce3d876",
 ])
 
 export function getProjectAvatarSource(id?: string, icon?: { color?: string; url?: string; override?: string }) {

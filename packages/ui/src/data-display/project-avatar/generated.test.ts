@@ -39,7 +39,7 @@ describe("getProjectAvatarGenerated", () => {
     expect(getProjectAvatarGenerated({ id: "abc", icon: { override: "data:custom" } })).toBeUndefined()
     expect(getProjectAvatarGenerated({ id: "abc", icon: { url: "data:auto" } })).toBeUndefined()
     expect(getProjectAvatarGenerated({ id: "abc", icon: { color: "blue" } })).toBeUndefined()
-    const eisencode = createHash("sha1").update("git-remote:github.com/eisen0xx/eisencode-eisencode").digest("hex")
+    const eisencode = createHash("sha1").update("git-remote:github.com/eisen0xx/eisencode-opencode").digest("hex")
     expect(getProjectAvatarGenerated({ id: eisencode, worktree: "/repo" })).toBeUndefined()
   })
 
