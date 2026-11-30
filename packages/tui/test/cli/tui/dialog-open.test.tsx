@@ -185,7 +185,7 @@ test("shows only canonical projects while retaining sessions from other director
       (value) => value.includes("Standalone session") && value.includes("feature-branch") && value.includes("Projects"),
     )
     expect(frame).toContain("standalone-notes")
-    expect(frame).toContain("Eisencode · feature-branch")
+    expect(frame).toContain("eisencode · feature-branch")
     expect(frame).toContain("/tmp/eisencode/project")
     expect(frame).not.toContain("/tmp/eisencode/feature-branch")
     expect(frame).not.toContain("/tmp/standalone-notes")
@@ -234,7 +234,7 @@ test("keeps nested Git session directories out of projects and in their session 
     const frame = await fixture.app.waitForFrame(
       (value) => value.includes("Improve dashboard") && value.includes("Projects"),
     )
-    expect(frame).toContain("Eisencode · dashboard")
+    expect(frame).toContain("eisencode · dashboard")
     expect(frame).not.toContain("browse directories")
     expect(frame).toContain("/tmp/eisencode/project")
     expect(frame).not.toContain("/tmp/eisencode/project/packages/dashboard")

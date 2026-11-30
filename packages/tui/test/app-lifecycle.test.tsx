@@ -1935,7 +1935,7 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
             },
           ],
         })
-      if (url.pathname === "/api/integration/eisencode/connect/oauth" && request.method === "POST") {
+      if (url.pathname === "/api/integration/eisen/connect/oauth" && request.method === "POST") {
         oauthRequests.push(await request.json())
         return json({
           location,
@@ -1947,7 +1947,7 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
           },
         })
       }
-      if (url.pathname === "/api/integration/eisencode/connect/oauth/attempt_go") {
+      if (url.pathname === "/api/integration/eisen/connect/oauth/attempt_go") {
         if (request.method === "DELETE") return new Response(null, { status: 204 })
         await oauthGate
         authorized = true
@@ -2011,20 +2011,20 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
     data: { sessionID: session.id, error },
   })
   using openSpy = spyOn(Open, "openUrl").mockResolvedValue(undefined as never)
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   const upsell = setup.captureCharFrame()
-  expect(upsell).toContain("Eisencode Go gives you reliable access")
-  expect(upsell).toContain("▀▀▀▀ ▀▀▀▀")
-  expect(upsell).toContain("eisencode.ai/go")
+  expect(upsell).toMatch(/Top\s+up\s+your\s+eisencode\s+credits\s+at\s+eisencode\s*\.\s*waivy\s*\.\s*dev\s*\/\s*pricing\s+to\s+keep\s+going\./)
+  expect(upsell).toMatch(/▀▀▀ *\n *▀▄▄ *\n *▀▄▄/)
+  expect(upsell).toContain("eisencode.waivy.dev/pricing")
   expect(upsell).toContain("don't show again")
   expect(upsell).toContain("dismiss")
-  expect(upsell).toContain("subscribe")
+  expect(upsell).toContain("get credits")
   expect(upsell).not.toContain("Connect Eisencode Go")
   expect(upsell).not.toContain("Session failed")
   // Dismiss closes the modal, leaves the muted notice, and restores focus to the composer.
   setup.mockInput.pressArrow("left")
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => !frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => !frame.includes("Usage limit reached"))
   const frame = setup.captureCharFrame()
   expect(frame).toContain("You've used today's free messages. They reset at")
   expect(frame).toContain("Upgrade to Eisencode Go → /connect · Switch model → /models")
@@ -2052,7 +2052,7 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
   await setup.waitForFrame((frame) => !frame.includes("They reset at"))
   expect(setup.captureCharFrame().split("Refactor the parser").length).toBe(2)
 
-  // Just before 24h (86_400_000 - 1 ms) with an empty composer: recalls the next turn's prompt without reopening Free limit reached.
+  // Just before 24h (86_400_000 - 1 ms) with an empty composer: recalls the next turn's prompt without reopening Usage limit reached.
   currentNow = baseNow + 86_400_000 - 1
   setup.events.emit({
     id: "evt_free_limit_delivered",
@@ -2079,10 +2079,10 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
     (frame) =>
       frame.split("You've used today's free messages").length === 3 && frame.split("Queued follow-up").length === 3,
   )
-  expect(setup.captureCharFrame()).not.toContain("Free limit reached")
+  expect(setup.captureCharFrame()).not.toContain("Usage limit reached")
   expect(setup.captureCharFrame()).not.toContain("Connect Eisencode Go")
 
-  // Exactly at 24h (86_400_000 ms) with an empty composer: reopens Free limit reached, and Subscribe starts Eisencode device OAuth directly, selects Go, and resends the saved prompt.
+  // Exactly at 24h (86_400_000 ms) with an empty composer: reopens Usage limit reached, and get credits starts Eisencode device OAuth directly, selects Go, and resends the saved prompt.
   currentNow = baseNow + 86_400_000
   setup.mockInput.pressKey("c", { ctrl: true })
   await setup.waitForFrame((frame) => frame.split("Queued follow-up").length === 2)
@@ -2100,7 +2100,7 @@ test("free usage limit offers Eisencode Go once per 24h, transitions Subscribe t
     durable: { aggregateID: session.id, seq: 8, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_3", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("GOGO-1234"))
   expect(openSpy).toHaveBeenCalledWith("https://eisencode.waivy.dev/pricing")
@@ -2234,7 +2234,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           ],
         })
       }
-      if (url.pathname === "/api/integration/eisencode/connect/oauth" && request.method === "POST") {
+      if (url.pathname === "/api/integration/eisen/connect/oauth" && request.method === "POST") {
         oauthConnectCalls += 1
         return json({
           location,
@@ -2246,7 +2246,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           },
         })
       }
-      if (url.pathname === "/api/integration/eisencode/connect/oauth/attempt_no_go") {
+      if (url.pathname === "/api/integration/eisen/connect/oauth/attempt_no_go") {
         if (request.method === "DELETE") return new Response(null, { status: 204 })
         await oauthGate
         if (failModelSync) connected = true
@@ -2297,7 +2297,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     durable: { aggregateID: session.id, seq: 1, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   setup.mockInput.pressEnter()
   expect(openSpy).toHaveBeenCalledWith("https://eisencode.waivy.dev/pricing")
   await setup.waitForFrame((frame) => frame.includes("Connect an integration"))
@@ -2336,7 +2336,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     durable: { aggregateID: session.id, seq: 3, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_2", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Waiting for authorization…"))
   await midSyncStarted.promise
@@ -2369,7 +2369,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     durable: { aggregateID: session.id, seq: 5, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_3", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame(
     (frame) => !frame.includes("Waiting for authorization…") && frame.includes("UnexpectedStatus: 500"),
@@ -2404,7 +2404,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     durable: { aggregateID: session.id, seq: 7, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_expired", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   const oauthCallsBeforeExpired = oauthConnectCalls
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Waiting for authorization…") && frame.includes("NOGO-5678"))
@@ -2437,7 +2437,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     durable: { aggregateID: session.id, seq: 9, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_4", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   needsAuth = false
   const oauthCallsBeforeCachedExpired = oauthConnectCalls
   setup.mockInput.pressEnter()
@@ -2466,10 +2466,10 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     durable: { aggregateID: session.id, seq: 11, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_5", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   setup.mockInput.pressEnter()
   await promptResent.promise
-  await setup.waitForFrame((frame) => !frame.includes("Free limit reached") && frame.includes("GLM-5 Go"))
+  await setup.waitForFrame((frame) => !frame.includes("Usage limit reached") && frame.includes("GLM-5 Go"))
   expect(oauthConnectCalls).toBe(oauthCallsBeforeAlreadyConnected)
   expect(switchedModels).toEqual([{ model: { providerID: "eisencode-go", id: "glm-5-go" } }])
   expect(resentPrompts).toHaveLength(1)
@@ -2491,10 +2491,10 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     durable: { aggregateID: session.id, seq: 13, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_6", error },
   })
-  await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => frame.includes("Usage limit reached"))
   setup.mockInput.pressArrow("right")
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => !frame.includes("Free limit reached"))
+  await setup.waitForFrame((frame) => !frame.includes("Usage limit reached"))
   await Bun.sleep(30)
 
   // Restart against the same state directory past another 48h: fresh in-memory store still respects persisted dontShow.
@@ -2544,7 +2544,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   await restarted.waitForFrame((frame) => frame.includes("You've used today's free messages. They reset at"))
   await Bun.sleep(30)
   await restarted.renderOnce()
-  expect(restarted.captureCharFrame()).not.toContain("Free limit reached")
+  expect(restarted.captureCharFrame()).not.toContain("Usage limit reached")
 })
 
 test("free usage limit claims suppression atomically across two TUI instances and protects typing drafts", async () => {
@@ -2634,17 +2634,17 @@ test("free usage limit claims suppression atomically across two TUI instances an
   ])
   await first.waitForFrame(
     () =>
-      first.captureCharFrame().includes("Free limit reached") ||
-      second.captureCharFrame().includes("Free limit reached"),
+      first.captureCharFrame().includes("Usage limit reached") ||
+      second.captureCharFrame().includes("Usage limit reached"),
   )
   await Bun.sleep(30)
   await Promise.all([first.renderOnce(), second.renderOnce()])
   const opened = [first.captureCharFrame(), second.captureCharFrame()].filter((frame) =>
-    frame.includes("Free limit reached"),
+    frame.includes("Usage limit reached"),
   )
   expect(opened).toHaveLength(1)
 
-  // Typing draft protection: does not overwrite a draft or open Free limit reached while typing.
+  // Typing draft protection: does not overwrite a draft or open Usage limit reached while typing.
   await using typingState = await tmpdir()
   await using typing = await createAppFixture({
     width: 100,
@@ -2662,7 +2662,7 @@ test("free usage limit claims suppression atomically across two TUI instances an
   const frame = typing.captureCharFrame()
   expect(frame).toContain("Draft in progress")
   expect(frame.split("Refactor the parser").length).toBe(2)
-  expect(frame).not.toContain("Free limit reached")
+  expect(frame).not.toContain("Usage limit reached")
   expect(frame).not.toContain("Connect Eisencode Go")
 })
 
@@ -2737,7 +2737,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   expect(frame).toContain("Switch to a free model with")
   expect(frame).toContain("https://eisencode.waivy.dev/console/wrk_go_limit/go")
   expect(frame).not.toContain("Error:")
-  expect(frame).not.toContain("Free limit reached")
+  expect(frame).not.toContain("Usage limit reached")
 })
 
 test("free usage limit modal manages animation FPS and adapts to 44x24 and 60x12 terminals", async () => {
@@ -2809,7 +2809,7 @@ test("free usage limit modal manages animation FPS and adapts to 44x24 and 60x12
     durable: { aggregateID: session.id, seq: 1, version: 1 },
     data: { sessionID: session.id, assistantMessageID: "msg_free_assistant", error },
   })
-  await anim.waitForFrame((frame) => frame.includes("Free limit reached"))
+  await anim.waitForFrame((frame) => frame.includes("Usage limit reached"))
   const art = findArt(anim.renderer.root)
   expect(art).toBeDefined()
   expect(art!.animationFps).toBe(30)
@@ -2824,7 +2824,7 @@ test("free usage limit modal manages animation FPS and adapts to 44x24 and 60x12
   expect(art!.animationFps).toBe(30)
   // Closing the modal destroys the art renderable.
   anim.mockInput.pressEscape()
-  await anim.waitForFrame((frame) => !frame.includes("Free limit reached"))
+  await anim.waitForFrame((frame) => !frame.includes("Usage limit reached"))
   expect(art!.isDestroyed).toBe(true)
   expect(findArt(anim.renderer.root)).toBeUndefined()
   expect(anim.renderer.liveRequestCount).toBe(initialLive)
@@ -2852,12 +2852,12 @@ test("free usage limit modal manages animation FPS and adapts to 44x24 and 60x12
       durable: { aggregateID: session.id, seq: 1, version: 1 },
       data: { sessionID: session.id, assistantMessageID: "msg_free_assistant", error },
     })
-    await compact.waitForFrame((frame) => frame.includes("Free limit reached"))
+    await compact.waitForFrame((frame) => frame.includes("Usage limit reached"))
     const frame = compact.captureCharFrame()
-    expect(frame).toContain("Free limit reached")
+    expect(frame).toContain("Usage limit reached")
     expect(frame).toContain("don't show again")
     expect(frame).toContain("dismiss")
-    expect(frame).toContain("subscribe")
+    expect(frame).toContain("get credits")
     expect(findArt(compact.renderer.root)).toBeUndefined()
     // Locate "dismiss" in the rendered frame and click it with the mouse.
     const lines = frame.split("\n")
@@ -2865,7 +2865,7 @@ test("free usage limit modal manages animation FPS and adapts to 44x24 and 60x12
     expect(row).toBeGreaterThanOrEqual(0)
     const col = lines[row]!.indexOf("dismiss") + 2
     await compact.mockMouse.click(col, row)
-    await compact.waitForFrame((next) => !next.includes("Free limit reached"))
+    await compact.waitForFrame((next) => !next.includes("Usage limit reached"))
   }
 })
 

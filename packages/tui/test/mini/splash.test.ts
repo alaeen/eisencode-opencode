@@ -41,12 +41,12 @@ async function renderSplash(writer: ScrollbackWriter, width: number) {
 }
 
 test.each([
-  { width: 80, mono: false, detail: "~/src/wt/oc-mini-v2", metadata: " vlocal · ~/src/wt/oc-mini-v2" },
-  { width: 80, mono: true, detail: "~/src/wt/oc-mini-v2", metadata: " vlocal - ~/src/wt/oc-mini-v2" },
+  { width: 80, mono: false, detail: "~/src/wt/ei-mini-v2", metadata: " vlocal · ~/src/wt/ei-mini-v2" },
+  { width: 80, mono: true, detail: "~/src/wt/ei-mini-v2", metadata: " vlocal - ~/src/wt/ei-mini-v2" },
   { width: 20, mono: false, detail: "/home/研究/長いディレクトリ/画面/設定/界e\u0301🙂", metadata: " · 界e\u0301🙂" },
 ])("entry renders metadata with distinct foreground roles (%o)", async (input) => {
   const result = await renderSplash(entrySplash({ ...input, version: "local", theme }), input.width)
-  const label = `${input.mono ? "[O]" : marker} oc mini`
+  const label = `${input.mono ? "[E]" : marker} ei mini`
   expect(result.rows).toEqual(["", label + input.metadata])
   const labelStyle = result.spans.find((span) => span.text === label)
   expect(labelStyle?.width).toBe(stringWidth(label))
@@ -59,16 +59,16 @@ test.each([
 })
 
 test.each([
-  { width: 20, mono: false, version: "local", expected: `${marker} oc mini` },
-  { width: 22, mono: false, version: "local", expected: `${marker} oc mini · oc-mini-v2` },
-  { width: 29, mono: false, version: "local", expected: `${marker} oc mini vlocal · oc-mini-v2` },
-  { width: 31, mono: false, version: "local", expected: `${marker} oc mini vlocal · …/oc-mini-v2` },
-  { width: 20, mono: false, version: preview, expected: `${marker} oc mini` },
-  { width: 24, mono: false, version: preview, expected: `${marker} oc mini · oc-mini-v2` },
-  { width: 24, mono: true, version: preview, expected: "[O] oc mini - oc-mini-v2" },
-  { width: 32, mono: false, version: preview, expected: `${marker} oc mini · oc-mini-v2` },
+  { width: 20, mono: false, version: "local", expected: `${marker} ei mini` },
+  { width: 22, mono: false, version: "local", expected: `${marker} ei mini · ei-mini-v2` },
+  { width: 29, mono: false, version: "local", expected: `${marker} ei mini vlocal · ei-mini-v2` },
+  { width: 31, mono: false, version: "local", expected: `${marker} ei mini vlocal · …/ei-mini-v2` },
+  { width: 20, mono: false, version: preview, expected: `${marker} ei mini` },
+  { width: 24, mono: false, version: preview, expected: `${marker} ei mini · ei-mini-v2` },
+  { width: 24, mono: true, version: preview, expected: "[E] ei mini - ei-mini-v2" },
+  { width: 32, mono: false, version: preview, expected: `${marker} ei mini · ei-mini-v2` },
 ])("entry progressively admits the basename, whole version, and parent directories (%o)", (input) => {
-  const layout = entrySplashLayout({ ...input, detail: "~/src/wt/oc-mini-v2" })
+  const layout = entrySplashLayout({ ...input, detail: "~/src/wt/ei-mini-v2" })
   expect(layout.label + layout.metadata).toBe(input.expected)
 })
 
@@ -93,7 +93,7 @@ test.each([false, true])("entry layout preserves admitted information at every w
     "~/",
     "x/y",
     "a/b/c",
-    "~/src/wt/oc-mini-v2",
+    "~/src/wt/ei-mini-v2",
     "C:\\projects\\mini\\",
     "/home/研究/画面/界e\u0301🙂",
     "~/project-directory-that-cannot-meaningfully-fit",
@@ -111,8 +111,8 @@ test.each([false, true])("entry layout preserves admitted information at every w
         }
         if (layout.version && detail) expect(layout.path).not.toBe("")
         if (layout.path) expect(suffix(detail!)).toEndWith(suffix(layout.path))
-        const marked = `${mono ? "[O]" : marker} oc mini`
-        expect(layout.label).toBe(stringWidth(marked) <= width ? marked : "oc mini".slice(0, width))
+        const marked = `${mono ? "[E]" : marker} ei mini`
+        expect(layout.label).toBe(stringWidth(marked) <= width ? marked : "ei mini".slice(0, width))
         previous = layout
       }
       expect(previous.path).toBe(detail ?? "")
@@ -122,7 +122,7 @@ test.each([false, true])("entry layout preserves admitted information at every w
 })
 
 test.each([false, true])("entry skips abbreviated paths that are longer than the full path (mono=%s)", (mono) => {
-  const label = `${mono ? "[O]" : marker} oc mini`
+  const label = `${mono ? "[E]" : marker} ei mini`
   const metadata = mono ? " vlocal - a/b/c" : " vlocal · a/b/c"
   expect(
     entrySplashLayout({ width: stringWidth(label + metadata), version: "local", detail: "a/b/c", mono }),
@@ -132,7 +132,7 @@ test.each([false, true])("entry skips abbreviated paths that are longer than the
 test.each(["entry", "exit"])("%s commits one scrollback snapshot without reflow on resize", async (kind) => {
   const writer =
     kind === "entry"
-      ? entrySplash({ version: "local", detail: "~/src/wt/oc-mini-v2", theme })
+      ? entrySplash({ version: "local", detail: "~/src/wt/ei-mini-v2", theme })
       : exitSplash({ title: "Review mini layout", session_id: sessionID, theme })
   const result = await renderSplash(writer, 24)
   const app = await createTestRenderer({
@@ -183,7 +183,7 @@ test.each(
     .join("")
   expect(reconstructed).toBe(command)
   if (input.width >= 80) {
-    expect(result.rows[1].startsWith(input.mono ? "[O]" : "█▀▀█")).toBe(true)
+    expect(result.rows[1].startsWith(input.mono ? "[E]" : "█▀▀")).toBe(true)
     expect(result.rows[1].includes("Session  Review mini layout")).toBe(input.showSession)
     expect(result.rows[2]).toContain("Continue " + command)
   } else {

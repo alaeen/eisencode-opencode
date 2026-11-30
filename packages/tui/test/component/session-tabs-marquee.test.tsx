@@ -49,7 +49,8 @@ describe("session tab marquee", () => {
 
     app.marquee.enter("first", "eisencode", 6)
     // Steps are due every 80 ms from clock zero: the first after the 600 ms delay is at 720 ms.
-    await app.advance(1_500)
+    // The 9-wide eisencode title needs a 12-wide cycle, so the closing step lands at 1560 ms.
+    await app.advance(1_560)
 
     expect(app.marquee.active()).toBe("first")
     expect(app.marquee.offset()).toBe(0)

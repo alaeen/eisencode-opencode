@@ -249,11 +249,12 @@ test("uses the active location for integration data without scoping credential r
 
 test("leaves MCP integrations out of the connect menu", async () => {
   await using fixture = await renderMenu()
-  await fixture.app.waitForFrame((frame) => frame.includes("OpenAI"))
+  await fixture.app.waitForFrame((frame) => frame.includes("Eisencode"))
 
   const frame = fixture.app.captureCharFrame()
   expect(frame).not.toContain("Linear")
   expect(frame).not.toContain("MCP")
+  expect(frame).not.toContain("OpenAI")
 })
 
 test("still offers an MCP integration when the MCP dialog asks for it", async () => {
@@ -270,6 +271,7 @@ async function renderMenu(integrationID?: string) {
     return json({
       location: { directory, project: { id: "proj_test", directory, canonical: directory } },
       data: [
+        { id: "eisen", name: "Eisencode", methods: [{ type: "oauth", label: "Eisencode account" }], connections: [] },
         { id: "openai", name: "OpenAI", methods: [{ type: "key", label: "API key" }], connections: [] },
         {
           id: "linear",

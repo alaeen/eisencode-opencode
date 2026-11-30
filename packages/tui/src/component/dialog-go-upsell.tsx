@@ -206,7 +206,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
   const newDesigns = useNewDesigns()
   const theme = useTheme().surface("dialog")
   const [attempt, setAttempt] = createSignal<IntegrationAttempt>()
-  const integration = createMemo(() => data.location.integration.list(location)?.find((item) => item.id === "eisencode"))
+  const integration = createMemo(() => data.location.integration.list(location)?.find((item) => item.id === "eisen"))
   const method = createMemo(() =>
     integration()?.methods.find((item): item is IntegrationOAuthMethod => item.type === "oauth" && item.id === "device"),
   )
@@ -218,7 +218,7 @@ function DialogGoUpsellConnect(props: { canContinue?: () => boolean; onSubscribe
   let pendingAttemptID: string | undefined
 
   const valid = () => {
-    const current = data.location.integration.list(location)?.find((item) => item.id === "eisencode")
+    const current = data.location.integration.list(location)?.find((item) => item.id === "eisen")
     const active = current ? credentialConnections(current)[0] : undefined
     return Boolean(active && !active.status)
   }

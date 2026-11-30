@@ -1803,7 +1803,7 @@ test("direct footer counts queued and steering work while running", async () => 
     const transparent = RGBA.fromValues(0, 0, 0, 0).toInts()
     const statusline = footerStatusline(app.renderer.root)
     expect(frame).toContain("ctrl+x q 2 pending · ↓ 1 subagent · Build")
-    expect(frame).toMatch(/eisencode · ctrl\+p menu *$/m)
+    expect(frame).toMatch(/eisen · ctrl\+p menu *$/m)
     expect(frame).not.toContain("1 agent")
     expect(statusline.backgroundColor.toInts()).toEqual(transparent)
   } finally {

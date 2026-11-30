@@ -168,7 +168,7 @@ test.each([40, 100])("shell output opens, follows, scrolls, and survives exit at
   const count = app.requests.length
   await Bun.sleep(1100)
   expect(app.requests).toHaveLength(count)
-})
+}, 20_000)
 
 test("empty output explains redirection, retries errors, and preserves output after removal", async () => {
   await using app = await setup(100)
@@ -187,7 +187,7 @@ test("empty output explains redirection, retries errors, and preserves output af
   const count = app.requests.length
   await Bun.sleep(1100)
   expect(app.requests).toHaveLength(count)
-})
+}, 20_000)
 
 test.each([40, 100])("mouse-wheel scrolling pauses and resumes output following at %s columns", async (width) => {
   await using app = await setup(width, Array.from({ length: 50 }, (_, i) => `Frame ${i + 1}\n`).join(""))

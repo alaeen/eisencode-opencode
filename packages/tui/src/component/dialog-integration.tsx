@@ -47,7 +47,7 @@ import {
 } from "../util/form"
 
 const INTEGRATION_PRIORITY: Record<string, number> = {
-  eisencode: 0,
+  eisen: 0,
   "eisencode-go": 1,
   openai: 2,
   "github-copilot": 3,

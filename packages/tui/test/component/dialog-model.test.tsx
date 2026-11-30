@@ -130,7 +130,7 @@ test("lists every provider of the integration just connected", async () => {
         })
     },
   })
-  setup.dialog.replace(() => <DialogModel integrationID="eisencode" />)
+  setup.dialog.replace(() => <DialogModel integrationID="eisen" />)
   await setup.renderOnce()
   const frame = setup.captureCharFrame()
   expect(frame).toContain("Zen Model")

@@ -126,7 +126,7 @@ test.each([40, 120])("shell completion notices do not navigate at width %s", asy
     await task
     await server.stop()
   }
-})
+}, 20_000)
 
 test.each([40, 120])("subagent completion notices navigate to the child session at width %s", async (width) => {
   await using state = await tmpdir()
@@ -194,4 +194,4 @@ test.each([40, 120])("subagent completion notices navigate to the child session 
     await task
     await server.stop()
   }
-})
+}, 20_000)

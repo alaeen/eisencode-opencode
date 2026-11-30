@@ -28,7 +28,7 @@ describe("integrationOptions", () => {
           connections: [{ type: "credential", id: "go", label: "Go", method: "key" }],
         }),
       ]).map((item) => item.id),
-    ).toEqual(["eisencode", "eisencode-go", "openai", "anthropic", "mistral", "custom-z"])
+    ).toEqual(["eisen", "eisencode-go", "openai", "anthropic", "mistral", "custom-z"])
   })
 
   test("hides Eisencode Go until a Go key is saved", () => {
@@ -41,7 +41,7 @@ describe("integrationOptions", () => {
           connections: [{ type: "env", name: "EISENCODE_API_KEY" }],
         }),
       ]).map((item) => item.id),
-    ).toEqual(["eisencode"])
+    ).toEqual(["eisen"])
   })
 })
 

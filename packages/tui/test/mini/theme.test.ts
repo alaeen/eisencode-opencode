@@ -10,7 +10,7 @@ import {
   resolveRunTheme,
   type RunTheme,
 } from "../../src/mini/theme"
-import { DEFAULT_THEMES, getEisencodeTheme, parseTheme } from "../../src/theme"
+import { DEFAULT_THEMES, getEisenTheme, getEisencodeTheme, parseTheme } from "../../src/theme"
 import { generateSystem } from "../../src/theme/system"
 import { tmpdir } from "../fixture/fixture"
 
@@ -155,7 +155,7 @@ test.each(["light", "dark"] as const)("uses shared %s defaults and named built-i
   for (const name of [undefined, "eisencode", "tokyonight"] as const) {
     const theme = await resolveRunTheme(renderer({ colors }), { name, mode })
     const expected = resolveThemeDocument(
-      name === undefined || name === "eisencode" ? getEisencodeTheme() : parseTheme(DEFAULT_THEMES[name]),
+      name === undefined ? getEisenTheme() : name === "eisencode" ? getEisencodeTheme() : parseTheme(DEFAULT_THEMES[name]),
       mode,
     )
     try {
@@ -355,7 +355,7 @@ test("uses refreshed background brightness rather than stale mode or ANSI slot z
 })
 
 test.each(["light", "dark"] as const)("follows physical %s mode over opposite configuration", async (mode) => {
-  const expected = resolveThemeDocument(getEisencodeTheme(), mode)
+  const expected = resolveThemeDocument(getEisenTheme(), mode)
   for (const fail of [false, true]) {
     const theme = await resolveRunTheme(renderer({ colors: terminalColors({}, mode), themeMode: mode, fail }), {
       mode: mode === "light" ? "dark" : "light",
