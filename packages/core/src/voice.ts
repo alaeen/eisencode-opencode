@@ -164,7 +164,7 @@ export const node = makeLocationNode({
 })
 
 /** Eisencode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
-const openCodeLive = { provider: "eisencode", baseURL: "https://eisencode.waivy.dev/inference/openai/v1" } as const
+const openCodeLive = { provider: "eisen", baseURL: "https://eisencode.waivy.dev/inference/openai/v1" } as const
 
 /**
  * What a credential starts a session with: a provider's API key on its own API, or an Eisencode Console API key or

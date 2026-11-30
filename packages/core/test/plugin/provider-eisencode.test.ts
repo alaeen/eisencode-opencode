@@ -710,7 +710,7 @@ describe("EisencodePlugin", () => {
             if (state.failing) return new Response("Unavailable", { status: 502 })
             return Response.json({
               providers: {},
-              ...(state.advertised ? { websearch: { provider: "eisencode" } } : {}),
+              ...(state.advertised ? { websearch: { provider: "eisen" } } : {}),
             })
           },
         })
@@ -1217,7 +1217,7 @@ describe("EisencodePlugin", () => {
                 providers: {},
                 ...(state.advertised
                   ? {
-                      websearch: { provider: "eisencode" },
+                      websearch: { provider: "eisen" },
                     }
                   : {}),
               })
@@ -1363,7 +1363,7 @@ describe("EisencodePlugin", () => {
             if (new URL(request.url).pathname === "/console/api/v2/config") {
               return Response.json({
                 providers: {},
-                websearch: { provider: "eisencode" },
+                websearch: { provider: "eisen" },
               })
             }
             return Response.json({ providerID: "eisencode", results: [] })
@@ -1422,7 +1422,7 @@ describe("EisencodePlugin", () => {
             if (url.pathname === "/console/api/v2/config") {
               return Response.json({
                 providers: {},
-                websearch: { provider: "eisencode" },
+                websearch: { provider: "eisen" },
               })
             }
             if (url.pathname === "/console/api/websearch") {
@@ -1490,7 +1490,7 @@ describe("EisencodePlugin", () => {
               authorization: request.headers.get("authorization"),
             })
             if (url.pathname === "/api/v2/config") {
-              return Response.json({ providers: {}, websearch: { provider: "eisencode" } })
+              return Response.json({ providers: {}, websearch: { provider: "eisen" } })
             }
             if (url.pathname === "/api/websearch") return Response.redirect(`${url.origin}/gateway/search`, 302)
             return Response.json({ providerID: "eisencode", results: [] })
@@ -1535,7 +1535,7 @@ describe("EisencodePlugin", () => {
             const url = new URL(request.url)
             requests.push(url.pathname)
             if (url.pathname === "/api/v2/config") {
-              return Response.json({ providers: {}, websearch: { provider: "eisencode" } })
+              return Response.json({ providers: {}, websearch: { provider: "eisen" } })
             }
             if (url.pathname.startsWith("/api/v2/")) return new Response(null, { status: 404 })
             return Response.redirect(`${url.origin}/loop`, 302)
@@ -1826,7 +1826,7 @@ describe("EisencodePlugin", () => {
             if (url.pathname === "/api/v2/config") {
               return Response.json({
                 providers: {},
-                websearch: { provider: "eisencode" },
+                websearch: { provider: "eisen" },
               })
             }
             if (url.pathname.startsWith("/api/v2/")) return new Response(null, { status: 404 })
@@ -2219,7 +2219,7 @@ describe("EisencodePlugin with a Console config", () => {
                   },
                 },
                 policies: [deny],
-                websearch: { provider: "eisencode" },
+                websearch: { provider: "eisen" },
                 plugins: ["file:///tmp/console-plugin"],
                 shell: "/tmp/console-shell",
                 agents: { console: { prompt: "Console agent" } },
@@ -2414,7 +2414,7 @@ describe("EisencodePlugin with a Console config", () => {
           fetch: (request) => {
             if (new URL(request.url).pathname === "/api/websearch")
               return Response.json({ providerID: "eisencode", results: [] })
-            return Response.json({ $schema, ...(state.selected ? { websearch: { provider: "eisencode" } } : {}) })
+            return Response.json({ $schema, ...(state.selected ? { websearch: { provider: "eisen" } } : {}) })
           },
         })
         return { server, state }
@@ -2479,7 +2479,7 @@ describe("EisencodePlugin with a Console config", () => {
               providers: { [orgID]: {} },
               mcp: { servers: { [orgID]: { type: "remote", url: `https://${orgID}/mcp` } } },
               policies: [{ action: "tool.use", resource: `shell:${orgID}`, effect: "deny" }],
-              websearch: { provider: "eisencode" },
+              websearch: { provider: "eisen" },
             })
           },
         }),
