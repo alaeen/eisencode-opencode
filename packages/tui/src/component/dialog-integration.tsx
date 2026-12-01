@@ -53,6 +53,10 @@ const INTEGRATION_PRIORITY: Record<string, number> = {
   "github-copilot": 3,
   anthropic: 4,
   google: 5,
+  openrouter: 6,
+  xai: 7,
+  gitlab: 8,
+  poe: 9,
 }
 
 type ConnectMethod = Exclude<IntegrationInfo["methods"][number], { type: "env" }>
@@ -110,9 +114,10 @@ export function DialogIntegration(
   // The MCP dialog signs its servers in through `integrationID`; the connect menu leaves them to it.
   const integrations = createMemo(() => {
     const list = integrationOptions(data.location.integration.list(location) ?? [])
-    // eisencode: the generic connect menu offers only the house provider. Explicit
-    // integration IDs (MCP sign-in) still resolve their own entry.
-    if (props.integrationID === undefined) return list.filter((integration) => integration.id === "eisen")
+    // eisencode: the generic connect menu offers every integration (eisen first via
+    // INTEGRATION_PRIORITY). Explicit integration IDs (MCP sign-in) still resolve
+    // their own entry.
+    if (props.integrationID === undefined) return list
     return list.filter((integration) => integration.id === props.integrationID)
   })
 
