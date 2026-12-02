@@ -67,9 +67,6 @@ function DialogConnectedModels(props: {
   // Under new designs, favoriting does not reorder the list until the dialog is reopened.
   const favoritesAtOpen = [...local.model.favorite()]
   const favoritePriority = new Set(favoritesAtOpen.map(modelPreferenceKey))
-  const isFavorite = (value: { providerID: string; modelID: string } | undefined) =>
-    value !== undefined &&
-    local.model.favorite().some((item) => item.providerID === value.providerID && item.modelID === value.modelID)
   // Under new designs the detail row shows the price, so the trailing slot only marks favorites.
   const trailing = (model: ModelInfo, favorite: boolean) => {
     if (newDesigns()) return favorite ? <FavoriteMarker /> : undefined
@@ -84,6 +81,18 @@ function DialogConnectedModels(props: {
     () => new Map((data.location.provider.list(location.ref) ?? []).map((item) => [item.id, item])),
   )
   const models = createMemo(() => data.location.model.list(location.ref) ?? [])
+  // eisencode: the full catalog is thousands of models, so per-item lookups go through this
+  // index instead of Array.find scans over the whole list.
+  const modelIndex = createMemo(() => {
+    const index = new Map<string, ModelInfo>()
+    for (const model of models()) index.set(`${model.providerID}/${model.id}`, model)
+    return index
+  })
+  // eisencode: the favorite and recent predicates scanned the whole preference lists per model
+  // row; index the preferences once so each row's check is a set lookup.
+  const favoriteKeys = createMemo(() => new Set(local.model.favorite().map(modelPreferenceKey)))
+  const isFavorite = (value: { providerID: string; modelID: string } | undefined) =>
+    value !== undefined && favoriteKeys().has(`${value.providerID}/${value.modelID}`)
 
   const showExtra = createMemo(() => connected() && !props.integrationID)
 
@@ -96,7 +105,7 @@ function DialogConnectedModels(props: {
     function toOptions(items: typeof favorites, category: string) {
       if (!showSections) return []
       return items.flatMap((item) => {
-        const model = models().find((model) => model.providerID === item.providerID && model.id === item.modelID)
+        const model = modelIndex().get(`${item.providerID}/${item.modelID}`)
         if (!model) return []
         const provider = providers().get(model.providerID)
         return [
@@ -116,11 +125,10 @@ function DialogConnectedModels(props: {
       })
     }
 
+    const recentKeys = new Set(recents.map(modelPreferenceKey))
     const favoriteOptions = toOptions(favorites, "Favorites")
     const recentOptions = toOptions(
-      recents.filter(
-        (item) => !favorites.some((fav) => fav.providerID === item.providerID && fav.modelID === item.modelID),
-      ),
+      recents.filter((item) => !favoritePriority.has(modelPreferenceKey(item))),
       "Recent",
     )
 
@@ -156,25 +164,19 @@ function DialogConnectedModels(props: {
         })
         .filter((option) => {
           if (!showSections) return true
-          if (
-            favorites.some(
-              (item) => item.providerID === option.value.providerID && item.modelID === option.value.modelID,
-            )
-          )
-            return false
-          if (
-            recents.some((item) => item.providerID === option.value.providerID && item.modelID === option.value.modelID)
-          )
-            return false
-          return true
+          const key = `${option.value.providerID}/${option.value.modelID}`
+          if (favoritePriority.has(key)) return false
+          return !recentKeys.has(key)
         }),
       connected(),
     )
-
     if (needle) {
+      // eisencode: search over thousands of rows needs a bounded result set; the dialog renders
+      // only what fits anyway, and this keeps typing responsive.
+      const SEARCH_LIMIT = 500
       const results = prioritizeFavorites(
         sortModelOptions(
-          fuzzysort.go(needle, modelOptions, { keys: ["title", "category"] }).map((item) => item.obj),
+          fuzzysort.go(needle, modelOptions, { keys: ["title", "category"], limit: SEARCH_LIMIT }).map((item) => item.obj),
           false,
         ),
         favoritePriority,
