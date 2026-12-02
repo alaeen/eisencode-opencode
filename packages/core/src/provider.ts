@@ -486,7 +486,10 @@ const layer = Layer.effect(
             return false
           if (record.provider.activation === "enabled") return true
           if (integration?.connections.length) return true
-          return record.provider.integrationID === undefined && !integration
+          // eisencode: list every catalog provider, connected or not, so the model picker can
+          // offer all of models.dev and prompt for a key on first use. Execution still checks
+          // credentials; availability here only shapes what clients can select and configure.
+          return true
         })
         // A credential change that leaves the same definitions available is not a catalog change.
         if (

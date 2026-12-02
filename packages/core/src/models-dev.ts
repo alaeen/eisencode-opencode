@@ -77,7 +77,13 @@ const SourceApi = Schema.Struct({
     }),
   ),
   sdk: Schema.optional(
-    Schema.Struct({ aisdk: Schema.optional(Schema.String), eisencodeai: Schema.optional(Schema.String) }),
+    // eisencode: upstream catalogs (models.dev and mirrors of it) key the same field as
+    // "opencodeai"; a fork mirror serves "eisencodeai". Read both so either flavor loads.
+    Schema.Struct({
+      aisdk: Schema.optional(Schema.String),
+      eisencodeai: Schema.optional(Schema.String),
+      opencodeai: Schema.optional(Schema.String),
+    }),
   ),
   compatibility: Schema.optional(
     Schema.Struct({
@@ -368,9 +374,13 @@ function route(providerID: Provider.ID, model: SourceModel, unknown: Set<string>
   // A chat model uses its first API with a package. Other types (image, decision…) only run through the
   // eisencode entrypoint for their type (`providers/<P>/images`) that this build can load, and are skipped
   // without one: a chat entrypoint loads a chat model, which can't generate images or decisions.
-  const apis = entries(model.api, decodeApi).map(
-    ([protocol, entry]) => [protocol, entry, loadable(entry.sdk?.eisencodeai, unknown)] as const,
-  )
+  const apis = entries(model.api, decodeApi).map(([protocol, entry]) => {
+    // eisencode: an upstream catalog names the entrypoint under "opencodeai"; rebase it onto the
+    // @eisencode/ai namespace this build ships. The eisencodeai spelling wins when both appear.
+    const upstream = entry.sdk?.opencodeai?.replace(/^@opencode\//, "@eisencode/")
+    const named = entry.sdk?.eisencodeai ?? upstream
+    return [protocol, entry, loadable(named, unknown)] as const
+  })
   const eligible = ([, entry, eisencodeai]: (typeof apis)[number]) =>
     model.type === "chat" ? eisencodeai || entry.sdk?.aisdk : eisencodeai?.endsWith(`/${model.type}s`)
   const preferred = recommended ? apis.find((api) => api[0] === model.recommended_api && eligible(api)) : undefined
