@@ -20,6 +20,22 @@ export default Runtime.handler(
     const models = response.data
       .map((model) => `${model.providerID}/${model.id}`)
       .toSorted((a, b) => a.localeCompare(b))
-    if (models.length > 0) process.stdout.write(models.join(EOL) + EOL)
+    if (models.length === 0) return
+    // Write in chunks with callback backpressure. A single ~1 MB write to a
+    // pipe can raise EAGAIN on macOS (ENOBUFS) once it exceeds the buffer,
+    // which killed `eisencode models` mid-catalog in CI (tee: stdout:
+    // Resource temporarily unavailable).
+    const lines = models.map((m) => m + EOL)
+    yield* Effect.forEach(
+      lines,
+      (line) =>
+        Effect.tryPromise(
+          () =>
+            new Promise<void>((resolve, reject) =>
+              process.stdout.write(line, (error) => (error ? reject(error) : resolve())),
+            ),
+        ),
+      { discard: true },
+    )
   }),
 )

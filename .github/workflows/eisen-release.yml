@@ -110,7 +110,9 @@ jobs:
 
       - name: Publish GitHub release
         env:
-          GH_TOKEN: ${{ github.token }}
+          # github.token gets 403 "Resource not accessible by integration"
+          # for release creation on this repo; use the PAT secret instead.
+          GH_TOKEN: ${{ secrets.EISEN_RELEASE_TOKEN }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.version || github.ref_name }}
         run: |
