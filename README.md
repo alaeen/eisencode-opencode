@@ -12,6 +12,23 @@ box, led by `E-1-Flash`.
 
 ## Install
 
+**One command (any Linux, x86_64/arm64):**
+
+```bash
+curl -fsSL https://github.com/eisen0xx/eisencode-install/raw/main/install-eisencode.sh | bash
+```
+
+Public helper repo `eisen0xx/eisencode-install` mirrors the release binaries
+(this repo is private). The installer tries the GitHub release asset first,
+then falls back to a codeload archive (xz parts, each <100MB) on networks
+where the release-assets CDN is blocked — verified on both machines. It
+installs to `~/.local/bin/eisencode`, disables any fish wrapper under the
+same name, and keeps existing auth/sessions in `~/.local/share/eisencode`.
+
+Pin a version with `EISEN_VERSION=v2.4.7`; pick a dir with `EISEN_BIN_DIR`.
+
+
+
 Binaries and desktop builds are published as GitHub release assets (latest:
 `eisen-v2.4.7`). Every target is built in its own CI runner from a fresh
 checkout, and the binary is smoke-tested on the runner itself (`--version`,
