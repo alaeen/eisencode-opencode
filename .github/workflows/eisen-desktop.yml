@@ -83,11 +83,18 @@ jobs:
           exe="packages/cli/dist/cli-${{ matrix.cli_target }}/bin/eisencode"
           if [ -f "$exe.exe" ]; then exe="$exe.exe"; fi
           "$exe" --version
-          "$exe" --standalone models | tee /tmp/eisen-models.txt
+          # Do NOT tee the full catalog to stdout: macOS tee dies with
+          # "stdout: Resource temporarily unavailable" (EAGAIN) on the
+          # ~15k-line listing. Write to a file and print a summary only.
+          "$exe" --standalone models > /tmp/eisen-models.txt
+          total=$(wc -l < /tmp/eisen-models.txt)
+          eisen=$(grep -c "^eisen/" /tmp/eisen-models.txt || true)
+          echo "models: $total total, $eisen eisen"
+          test "$total" -gt 1000
+          test "$eisen" -ge 10
           grep -qi "eisen/E-1-Flash" /tmp/eisen-models.txt
           # v2.4.4+ lists the full catalog (opencode/big-pickle etc. included);
           # assert the eisen provider rows instead of banning upstream ids.
-          grep -qi "eisen/" /tmp/eisen-models.txt
 
       - name: Build desktop app
         working-directory: packages/desktop
