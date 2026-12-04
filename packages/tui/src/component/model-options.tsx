@@ -7,9 +7,12 @@ export function prioritizeFavorites<T extends { value: { providerID: string; mod
   options: T[],
   favorites: Set<string>,
 ) {
-  return options.toSorted(
-    (a, b) => Number(favorites.has(modelPreferenceKey(b.value))) - Number(favorites.has(modelPreferenceKey(a.value))),
-  )
+  // eisencode: key each option once instead of twice per comparison; sorting thousands of
+  // models ran the key through the comparator O(n log n) times over.
+  return options
+    .map((option) => ({ option, key: modelPreferenceKey(option.value) }))
+    .toSorted((a, b) => Number(favorites.has(b.key)) - Number(favorites.has(a.key)))
+    .map((entry) => entry.option)
 }
 
 // The server owns model order (`Model.available()`: preferred free models first when signed out, newest first

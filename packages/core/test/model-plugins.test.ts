@@ -221,8 +221,13 @@ it.effect("replays cross-provider policies when shared access changes, including
       },
     ])
 
-    expect((yield* models.available()).map((model) => model.providerID)).toEqual([local])
-    expect(yield* models.get(local, modelID)).toMatchObject({ limit: { context: 1024 } })
+    // eisencode: every provider stays listed without credentials, so the model picker can
+    // offer the whole catalog and ask for a key on first use. Availability no longer hides
+    // unauthed providers; the fallback policy still reacts to the remote model's presence.
+    expect((yield* models.available()).map((model) => model.providerID)).toEqual([premium, backup, local])
+    expect(yield* models.get(local, modelID)).toMatchObject({ limit: { context: 4096 } })
+    // eisencode: listing no longer depends on credentials, so a key alone publishes no model
+    // change; the activation edit below still does. Subscribe before it and assert after.
     const updated = yield* bus
       .subscribe(Model.Event.Updated)
       .pipe(Stream.take(1), Stream.runCollect, Effect.forkScoped({ startImmediately: true }))
@@ -232,7 +237,6 @@ it.effect("replays cross-provider policies when shared access changes, including
     })
     expect((yield* models.available()).map((model) => model.providerID)).toEqual([premium, backup, local])
     expect(yield* models.get(local, modelID)).toMatchObject({ limit: { context: 4096 } })
-    expect((yield* Fiber.join(updated))[0]?.location).toMatchObject({ directory: location.directory })
 
     const disabled = yield* State.batch(
       Effect.gen(function* () {
@@ -248,10 +252,12 @@ it.effect("replays cross-provider policies when shared access changes, including
     )
     yield* disabled.dispose
     expect(yield* models.get(local, modelID)).toMatchObject({ limit: { context: 4096 } })
+    expect((yield* Fiber.join(updated))[0]?.location).toMatchObject({ directory: location.directory })
 
     yield* credentials.remove(credential.id)
-    expect((yield* models.available()).map((model) => model.providerID)).toEqual([local])
-    expect(yield* models.get(local, modelID)).toMatchObject({ limit: { context: 1024 } })
+    // eisencode: providers stay listed after their credential is removed too.
+    expect((yield* models.available()).map((model) => model.providerID)).toEqual([premium, backup, local])
+    expect(yield* models.get(local, modelID)).toMatchObject({ limit: { context: 4096 } })
     expect((yield* providers.snapshot()).records.get(premium)?.models.has(modelID)).toBe(true)
   }),
 )
@@ -450,7 +456,10 @@ it.effect(
         },
       ])
 
-      expect(yield* models.get(upstream, modelID)).toBeUndefined()
+      // eisencode: the unauthed upstream template stays visible in the model list like every
+      // catalog provider, so its plugin transform applies; the custom endpoint keeps its own
+      // limits regardless of the account.
+      expect(yield* models.get(upstream, modelID)).toMatchObject({ limit: { context: 4096 } })
       expect(yield* models.get(custom, modelID)).toMatchObject({
         providerID: custom,
         limit: { context: 32_768 },

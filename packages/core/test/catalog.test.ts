@@ -166,7 +166,9 @@ describe("Provider and Model", () => {
           models: [Model.Info.default(providerID, Model.ID.make("chat"))],
         }),
       )
-      expect(yield* models.available()).toEqual([])
+      // eisencode: every provider stays listed without credentials, so its models are
+      // materialized before any connection exists.
+      expect(yield* models.available()).toHaveLength(1)
       const log = yield* Ref.make<string[]>([])
       yield* bus.subscribe().pipe(
         Stream.runForEach((event) => Ref.update(log, (types) => [...types, event.type])),
@@ -183,8 +185,8 @@ describe("Provider and Model", () => {
       })
       const materialized = yield* models.available()
       expect(materialized).toHaveLength(1)
-      // Credential events reach Model on other fibers; let the connect land before switching.
-      yield* settle(updates.pipe(Effect.map((count) => count >= 1)))
+      // eisencode: availability no longer depends on credentials, so credential switches never
+      // change the model catalog and publish no model.updated events.
 
       const second = yield* credentials.create({
         integrationID,
@@ -196,18 +198,11 @@ describe("Provider and Model", () => {
       yield* credentials.remove(first.id)
       expect(yield* models.available()).toBe(materialized)
 
-      // Disconnecting is a real change whose model.updated follows every earlier one in the log,
-      // so once it has arrived the total shows whether any switch above published as well.
+      // Removing the last credential keeps the models listed; the catalog never changed, so the
+      // model.updated count stays at the initial one.
       yield* credentials.remove(second.id)
-      expect(yield* models.available()).toEqual([])
-      yield* settle(
-        Ref.get(log).pipe(
-          Effect.map(
-            (types) => types.lastIndexOf(Model.Event.Updated.type) > types.lastIndexOf(Credential.Event.Updated.type),
-          ),
-        ),
-      )
-      expect(yield* updates).toBe(2)
+      expect(yield* models.available()).toHaveLength(1)
+      expect(yield* updates).toBe(0)
     }),
   )
 
@@ -317,7 +312,8 @@ describe("Provider and Model", () => {
           provider.integrationID = integrationID
         }),
       )
-      expect(yield* providers.available()).toEqual([])
+      // eisencode: an integration-bound provider stays listed before any credential exists.
+      expect((yield* providers.available()).map((provider) => provider.id)).toEqual([providerID])
 
       const credentials = yield* Credential.Service
       yield* credentials.create({
@@ -348,7 +344,8 @@ describe("Provider and Model", () => {
           provider.settings = { baseURL: "https://gateway.example.com/v1" }
         }),
       )
-      expect(yield* providers.available()).toEqual([])
+      // eisencode: availability no longer waits for a connection, so both states list it.
+      expect((yield* providers.available()).map((provider) => provider.id)).toEqual([providerID])
 
       yield* providers.transform((editor) =>
         editor.update(providerID, (provider) => {
