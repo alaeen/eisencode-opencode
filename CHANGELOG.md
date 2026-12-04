@@ -2,6 +2,20 @@
 
 Release notes for eisencode, newest first.
 
+## Unreleased (main) — rebrand branch merged
+### Highlights
+- **Merged**: the `rebrand` branch (TUI opencode session linking, settings
+  schema fix, all-integrations connect menu) is now on `main`, on top of
+  eisen-v2.4.5.
+- **Link opencode sessions** (TUI): a settings toggle plus `[by opencode]`
+  rows in the session list; eisencode epilogue preserved. The settings schema
+  now persists `link_opencode` instead of stripping it.
+- **All integrations in /connect** (TUI): the connect menu lists all ~329
+  catalog integrations (was filtered to eisen only), popular providers pinned
+  first; eisen still sorts first in the model picker.
+- **Cleanups**: removed a dead `settle` test helper inherited from the upstream
+  v2.4.4 merge (TS6133); `bun run check` passes clean before push.
+
 ## eisen-v2.4.2 — the eisencode rebrand release
 
 ### Highlights

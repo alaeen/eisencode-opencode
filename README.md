@@ -40,6 +40,14 @@ eisencode reads `eisencode.json` / `eisencode.jsonc` from the project and
 `https://eisencode.waivy.dev/api/v1` by default and needs no manual setup —
 only the key.
 
+
+## Session linking (new)
+The TUI can show sessions created by the upstream `opencode` CLI alongside
+eisencode ones: enable it in Settings ("link opencode sessions"); those
+sessions appear in the session list marked `[by opencode]`. The `/connect`
+menu now offers every catalog integration (~329), with the popular providers
+pinned first and eisen always at the top of the model picker.
+
 ## Development
 
 ```bash
