@@ -85,10 +85,9 @@ jobs:
           "$exe" --version
           "$exe" --standalone models | tee /tmp/eisen-models.txt
           grep -qi "eisen/E-1-Flash" /tmp/eisen-models.txt
-          if grep -qi "big-pickle" /tmp/eisen-models.txt; then
-            echo "big-pickle surfaced in the catalog" >&2
-            exit 1
-          fi
+          # v2.4.4+ lists the full catalog (opencode/big-pickle etc. included);
+          # assert the eisen provider rows instead of banning upstream ids.
+          grep -qi "eisen/" /tmp/eisen-models.txt
 
       - name: Build desktop app
         working-directory: packages/desktop
