@@ -708,12 +708,3 @@ describe("Provider and Model", () => {
     }),
   )
 })
-
-// Bus subscribers run on their own fibers, so give them turns until the condition holds.
-const settle = Effect.fnUntraced(function* (condition: Effect.Effect<boolean>) {
-  for (let attempt = 0; attempt < 100; attempt++) {
-    if (yield* condition) return
-    yield* Effect.yieldNow
-  }
-  return yield* Effect.die("Timed out waiting for catalog events")
-})
