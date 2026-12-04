@@ -12,17 +12,25 @@ box, led by `E-1-Flash`.
 
 ## Install
 
-Binaries and desktop builds are published as GitHub release assets:
+Binaries and desktop builds are published as GitHub release assets (latest:
+`eisen-v2.4.7`). Every target is built in its own CI runner from a fresh
+checkout, and the binary is smoke-tested on the runner itself (`--version`,
+`models`, and the eisen catalog rows) before the asset ships.
 
-- CLI: `cli-<platform>.tar.gz` (linux, macOS — amd64/arm64; windows zip)
-- Desktop: `eisencode-desktop-<platform>.zip` (unsigned `--dir` builds)
+| Platform | CLI targets |
+|---|---|
+| Linux (glibc) | `cli-linux-x64`, `cli-linux-x64-baseline`, `cli-linux-arm64` |
+| Linux (musl / Alpine) | `cli-linux-x64-musl`, `cli-linux-x64-baseline-musl`, `cli-linux-arm64-musl` |
+| macOS (Apple Silicon) | `cli-darwin-arm64` |
+| macOS (Intel) | `cli-darwin-x64`, `cli-darwin-x64-baseline` |
+| Windows | `cli-windows-x64`, `cli-windows-x64-baseline`, `cli-windows-arm64` |
 
 ```bash
 # from a release page, or with a token for a private repo:
 curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" -o cli.tar.gz \
-  "https://github.com/eisen0xx/eisencode-opencode/releases/download/eisen-v2.4.1/cli-linux-x64.tar.gz"
+  "https://github.com/eisen0xx/eisencode-opencode/releases/download/eisen-v2.4.7/cli-linux-x64.tar.gz"
 tar -xzf cli.tar.gz
-./bin/eisencode
+./eisencode --version   # eisencode v2.4.7
 ```
 
 ## Quick start
@@ -30,8 +38,13 @@ tar -xzf cli.tar.gz
 ```bash
 export EISEN_API_KEY=...   # or EISENCODE_API_KEY
 eisencode                  # start the TUI in the current project
-eisencode models           # list the eisen series
+eisencode models           # lists the full catalog; eisen/ rows lead it
+eisencode auth login       # integration: eisen — paste an sk_eis_ key
 ```
+
+`eisencode models` prints the whole provider catalog (several thousand rows);
+the eleven `eisen/` models are the house series, with `eisen/E-1-Flash` the
+default.
 
 ## Configuration
 
