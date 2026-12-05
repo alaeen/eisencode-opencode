@@ -142,7 +142,15 @@ function DialogConnectedModels(props: {
             providers().get(model.providerID)?.integrationID === props.integrationID,
         )
         // A model's faster and slower speeds are chosen with the speed selector.
-        .filter((model) => !local.model.isSpeed({ providerID: model.providerID, modelID: model.id }))
+        // eisencode: isSpeed() does a linear catalog scan per row — over the full
+        // catalog that is 9000×9000 comparisons per keystroke (~200ms). The base
+        // lookup goes through modelIndex instead; only models that actually declare
+        // an experimental.speed.base (a handful) pay for the isSpeed fallback.
+        .filter((model) => {
+          const base = model.experimental?.speed?.base
+          if (base === undefined) return true
+          return !local.model.isSpeed({ providerID: model.providerID, modelID: model.id })
+        })
         .map((model) => {
           const provider = providers().get(model.providerID)
           const value = { providerID: model.providerID, modelID: model.id }
