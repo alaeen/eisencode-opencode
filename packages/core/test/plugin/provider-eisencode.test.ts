@@ -571,7 +571,9 @@ describe("EisencodePlugin", () => {
             (yield* providers.snapshot()).records.get(Provider.ID.openai)?.models.get(Model.ID.make("api-model"))
               ?.settings?.baseURL,
           ).toBe("https://upstream.example/v1")
-          expect(yield* models.get(Provider.ID.openai, Model.ID.make("api-model"))).toBeUndefined()
+          // eisencode lists every catalog model, connected or not: availability shapes
+          // selection, and credentials gate execution at request time.
+          expect(yield* models.get(Provider.ID.openai, Model.ID.make("api-model"))).toBeDefined()
 
           yield* credentials.update(initial.id, { label: "Renamed" })
           yield* Effect.yieldNow
@@ -2561,8 +2563,11 @@ for (const key of [undefined, "secret"]) {
           })
           yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, noRemoteConfig))
           if (!key) {
-            expect(yield* catalog.available()).toEqual([])
-            expect(yield* models.all()).toEqual([])
+            // eisencode lists every catalog provider and model, connected or not — availability
+            // shapes selection, and credentials gate execution at request time. The disabled
+            // free tier is filtered from the model list either way.
+            expect((yield* catalog.available()).map((provider) => provider.id)).toEqual([Provider.ID.eisencode])
+            expect((yield* models.all()).map((model) => model.id)).toEqual([Model.ID.make("paid")])
             expect(yield* models.default()).toBeUndefined()
             expect((yield* integrations.get(Integration.ID.make("eisen")))?.methods.length).toBeGreaterThan(0)
             yield* credentials.create({

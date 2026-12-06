@@ -444,7 +444,9 @@ describe("LMStudioPlugin", () => {
             editor.models.update(providerID, Model.ID.make("static-model"), () => {})
           })
 
-          expect((yield* providers.available()).map((provider) => provider.id)).not.toContain(providerID)
+          // eisencode lists every catalog provider, connected or not, so the gated catalog
+          // entry is selectable before the plugin replaces it with discovery results.
+          expect((yield* providers.available()).map((provider) => provider.id)).toContain(providerID)
           yield* addPlugin(server.url.origin, "5 millis")
           yield* eventually(
             modelState.get(providerID, Model.ID.make("discovered-model")),
@@ -478,9 +480,12 @@ describe("LMStudioPlugin", () => {
             modelState.get(providerID, Model.ID.make("discovered-model")),
             (model) => model === undefined,
           )
+          // eisencode lists every catalog model, connected or not: availability shapes selection
+          // and credentials gate execution. Once the plugin's override is gone, the restored
+          // catalog entry is carried by the registry again.
           yield* eventually(
             modelState.get(providerID, Model.ID.make("static-model")),
-            (model) => model === undefined,
+            (model) => model !== undefined,
           )
           expect(yield* integrations.get(Integration.ID.make("lmstudio"))).toBeDefined()
           expect((yield* providers.get(providerID))?.integrationID).toBe(Integration.ID.make("lmstudio"))

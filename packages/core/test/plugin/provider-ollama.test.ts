@@ -240,9 +240,12 @@ describe("OllamaPlugin", () => {
             modelState.get(providerID, Model.ID.make("discovered-model")),
             (model) => model === undefined,
           )
+          // eisencode lists every catalog model, connected or not: availability shapes selection
+          // and credentials gate execution. Once the plugin's override is gone, the restored
+          // catalog entry is carried by the registry again.
           yield* eventually(
             modelState.get(providerID, Model.ID.make("static-model")),
-            (model) => model === undefined,
+            (model) => model !== undefined,
           )
           expect(yield* integrations.get(Integration.ID.make("ollama"))).toBeDefined()
           expect((yield* providers.get(providerID))?.activation).toBe("auto")

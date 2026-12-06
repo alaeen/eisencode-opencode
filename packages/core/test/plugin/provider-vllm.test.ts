@@ -302,9 +302,12 @@ describe("VLLMPlugin", () => {
             modelState.get(providerID, Model.ID.make("discovered-model")),
             (model) => model === undefined,
           )
+          // eisencode lists every catalog model, connected or not: availability shapes selection
+          // and credentials gate execution. Once the plugin's override is gone, the restored
+          // catalog entry is carried by the registry again.
           yield* eventually(
             modelState.get(providerID, Model.ID.make("static-model")),
-            (model) => model === undefined,
+            (model) => model !== undefined,
           )
           expect(yield* integrations.get(Integration.ID.make("vllm"))).toBeDefined()
           expect((yield* providers.get(providerID))?.integrationID).toBe(Integration.ID.make("vllm"))
