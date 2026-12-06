@@ -33,11 +33,18 @@ test("groups the CLI choices like /connect while keeping stable login IDs", () =
   ])
 })
 
-test("hides Eisencode Go until a Go key is saved", () => {
+test("counts a saved env key as connected", () => {
   expect(
     loginChoices([
       integration({ id: "eisencode", name: "Eisencode Console" }),
-      integration({ id: "eisencode-go", name: "Eisencode Go", connections: [{ type: "env", name: "EISENCODE_API_KEY" }] }),
-    ]).map((choice) => choice.value),
-  ).toEqual(["eisencode"])
+      integration({
+        id: "eisencode-go",
+        name: "Eisencode Go",
+        connections: [{ type: "env", name: "EISENCODE_API_KEY" }],
+      }),
+    ]),
+  ).toEqual([
+    { value: "eisencode-go", label: "Eisencode Go", category: "Popular", connected: true },
+    { value: "eisencode", label: "Eisencode Console", category: "Popular", connected: false },
+  ])
 })

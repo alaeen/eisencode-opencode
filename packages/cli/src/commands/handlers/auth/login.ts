@@ -20,10 +20,12 @@ import {
 
 const integrationPriority = new Map([
   ["eisen", 0],
-  ["openai", 2],
-  ["github-copilot", 3],
-  ["anthropic", 4],
-  ["google", 5],
+  ["eisencode-go", 1],
+  ["eisencode", 2],
+  ["openai", 3],
+  ["github-copilot", 4],
+  ["anthropic", 5],
+  ["google", 6],
 ])
 
 export default Runtime.handler(
