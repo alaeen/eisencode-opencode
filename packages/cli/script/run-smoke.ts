@@ -99,11 +99,11 @@ const fail = async (message: string) => {
   await teardown()
   throw new Error(message)
 }
-let child: ReturnType<typeof Bun.spawn> | undefined
+
+// The managed service `run` starts outlives the prompt; stop it so the smoke
+// never leaks a process or its temp home. Best-effort: a failed stop must not
+// mask the real result.
 async function teardown() {
-  // The managed service `run` starts outlives the prompt; stop it so the smoke
-  // never leaks a process or its temp home. Best-effort: a failed stop must not
-  // mask the real result.
   await Bun.spawn([binary, "service", "stop"], { env, stdout: "ignore", stderr: "ignore" }).exited.catch(
     () => {},
   )
@@ -111,17 +111,19 @@ async function teardown() {
   await fs.rm(root, { recursive: true, force: true }).catch(() => {})
 }
 
+let killChild: (() => void) | undefined
 const watchdog = setTimeout(() => {
-  child?.kill()
+  killChild?.()
   void fail("`eisencode run` did not answer within 180 seconds")
 }, 180_000)
 try {
-  child = Bun.spawn([binary, "run", "--model", "mock/ok-model", "Reply with exactly the word OK"], {
+  const child = Bun.spawn([binary, "run", "--model", "mock/ok-model", "Reply with exactly the word OK"], {
     cwd: root,
     env,
     stdout: "pipe",
     stderr: "pipe",
   })
+  killChild = () => child.kill()
   const [exitCode, stdout, stderr] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()])
   if (exitCode !== 0) await fail(`\`eisencode run\` exited with code ${exitCode}\nstdout: ${stdout}\nstderr: ${stderr}`)
   if (!stdout.includes("OK")) await fail(`answer missing from output\nstdout: ${stdout}\nstderr: ${stderr}`)
