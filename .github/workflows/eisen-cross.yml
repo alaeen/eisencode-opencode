@@ -53,6 +53,22 @@ jobs:
         working-directory: packages/cli
         run: bun run script/run-smoke.ts
 
+      # The ripgrep adapter tests exercise glob and grep semantics against a real
+      # rg binary. The runner images ship none, and the adapter's at-runtime
+      # download is deliberately network-blocked inside tests, so provide one.
+      - name: Install ripgrep
+        if: runner.os != 'Windows'
+        run: |
+          if ! command -v rg >/dev/null 2>&1; then
+            if command -v apt-get >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep
+            elif command -v brew >/dev/null 2>&1; then brew install ripgrep
+            fi
+          fi
+          rg --version | head -1
+      - name: Install ripgrep (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ripgrep -y --no-progress
+
       # The runners' file watcher events differ from a desktop; upstream's tier
       # disables it on Windows for the same reason.
       - name: Unit tests
