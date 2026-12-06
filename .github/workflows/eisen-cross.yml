@@ -64,7 +64,11 @@ jobs:
             elif command -v brew >/dev/null 2>&1; then brew install ripgrep
             fi
           fi
+          # The shell tool tests drive bash 5 semantics; the macOS image's /bin/bash is 3.2 while
+          # /opt/homebrew/bin leads PATH, so brew's bash is the one the tests resolve and run.
+          if [ "$(uname)" = "Darwin" ]; then brew install bash; fi
           rg --version | head -1
+          bash --version | head -1
       - name: Install ripgrep (Windows)
         if: runner.os == 'Windows'
         run: choco install ripgrep -y --no-progress
