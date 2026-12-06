@@ -286,15 +286,26 @@ describe("VLLMPlugin", () => {
           expect(yield* integrations.get(Integration.ID.make("vllm"))).toBeUndefined()
           expect((yield* providers.get(providerID))?.integrationID).toBeUndefined()
           expect((yield* providers.get(providerID))?.activation).toBe("enabled")
-          expect(yield* modelState.get(providerID, Model.ID.make("static-model"))).toBeUndefined()
+          // The provider snapshot propagates before the model registry settles, so the registry's
+          // evictions are awaited, not assumed, once a different store has been observed.
+          yield* eventually(
+            modelState.get(providerID, Model.ID.make("static-model")),
+            (model) => model === undefined,
+          )
 
           models.splice(0)
           yield* eventually(
             providers.snapshot(),
             (snapshot) => snapshot.records.get(providerID)?.models.has(Model.ID.make("static-model")) === true,
           )
-          expect(yield* modelState.get(providerID, Model.ID.make("discovered-model"))).toBeUndefined()
-          expect(yield* modelState.get(providerID, Model.ID.make("static-model"))).toBeUndefined()
+          yield* eventually(
+            modelState.get(providerID, Model.ID.make("discovered-model")),
+            (model) => model === undefined,
+          )
+          yield* eventually(
+            modelState.get(providerID, Model.ID.make("static-model")),
+            (model) => model === undefined,
+          )
           expect(yield* integrations.get(Integration.ID.make("vllm"))).toBeDefined()
           expect((yield* providers.get(providerID))?.integrationID).toBe(Integration.ID.make("vllm"))
           expect((yield* providers.get(providerID))?.activation).toBe("auto")

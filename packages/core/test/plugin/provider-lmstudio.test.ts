@@ -453,7 +453,12 @@ describe("LMStudioPlugin", () => {
 
           expect(yield* integrations.get(Integration.ID.make("lmstudio"))).toBeUndefined()
           expect((yield* providers.get(providerID))?.integrationID).toBeUndefined()
-          expect(yield* modelState.get(providerID, Model.ID.make("static-model"))).toBeUndefined()
+          // The provider snapshot propagates before the model registry settles, so the registry's
+          // evictions are awaited, not assumed, once a different store has been observed.
+          yield* eventually(
+            modelState.get(providerID, Model.ID.make("static-model")),
+            (model) => model === undefined,
+          )
           expect((yield* providers.available()).map((provider) => provider.id)).toContain(providerID)
 
           yield* integrations.transform((editor) => {
@@ -469,8 +474,14 @@ describe("LMStudioPlugin", () => {
             providers.snapshot(),
             (snapshot) => snapshot.records.get(providerID)?.models.has(Model.ID.make("static-model")) === true,
           )
-          expect(yield* modelState.get(providerID, Model.ID.make("discovered-model"))).toBeUndefined()
-          expect(yield* modelState.get(providerID, Model.ID.make("static-model"))).toBeUndefined()
+          yield* eventually(
+            modelState.get(providerID, Model.ID.make("discovered-model")),
+            (model) => model === undefined,
+          )
+          yield* eventually(
+            modelState.get(providerID, Model.ID.make("static-model")),
+            (model) => model === undefined,
+          )
           expect(yield* integrations.get(Integration.ID.make("lmstudio"))).toBeDefined()
           expect((yield* providers.get(providerID))?.integrationID).toBe(Integration.ID.make("lmstudio"))
         }),
