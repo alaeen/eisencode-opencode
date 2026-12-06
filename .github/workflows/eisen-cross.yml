@@ -79,13 +79,3 @@ jobs:
         run: >
           GITHUB_ACTIONS=false EISENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER=${{ runner.os == 'Windows' && 'true' || 'false' }}
           bun turbo test --filter=@eisencode/cli --filter=@eisencode/core --filter=@eisencode/ai --filter=@eisencode/util --concurrency=2
-
-      - name: Keep the tested binaries
-        uses: actions/upload-artifact@v4
-        with:
-          name: cli-tested-${{ matrix.os }}
-          path: |
-            packages/cli/dist/cli-*/bin/eisencode
-            packages/cli/dist/cli-*/bin/eisencode.exe
-          if-no-files-found: error
-          retention-days: 7
