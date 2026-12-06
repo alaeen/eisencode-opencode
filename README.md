@@ -24,13 +24,20 @@ curl -fsSL https://github.com/eisen0xx/eisencode-install/raw/main/install-eisenc
 irm https://github.com/eisen0xx/eisencode-install/raw/main/install-eisencode.ps1 | iex
 ```
 
-The installer auto-detects OS, CPU arch (x64/arm64), libc (glibc/musl) and
-AVX2, then asks **CLI, desktop app, or both** (default: CLI; the desktop app
-is offered wherever a build exists). It installs to `~/.local/bin/eisencode`
-(Linux/macOS) or `%LOCALAPPDATA%\eisencode\bin` (Windows), disables any old
-fish wrapper under the same name, pins the `eisencode` theme so CLI, TUI and
-desktop share the same look, and keeps existing auth/sessions in
-`~/.local/share/eisencode`.
+**npm** (auto-detects too; the desktop app comes via `eisencode install`):
+
+```bash
+npm install -g eisencode
+```
+
+The installers auto-detect OS, CPU arch (x64/arm64), libc (glibc/musl) and
+AVX2, then ask **CLI, desktop app, or both** (default: CLI; the desktop app
+is offered wherever a build exists). The shell/PowerShell installers put the
+CLI in `~/.local/bin/eisencode` (Linux/macOS) or
+`%LOCALAPPDATA%\eisencode\bin` (Windows); the npm package vendors the binary
+next to itself and forwards every command to the real CLI. All of them pin
+the `eisencode` theme so CLI, TUI and desktop share the same look, and keep
+existing auth/sessions in `~/.local/share/eisencode`.
 
 Non-interactive: pipe with `bash -s -- --cli` (or `--gui` / `--all`), pin a
 version with `--version eisen-v2.4.9` or `EISEN_VERSION=…`, plan only with
