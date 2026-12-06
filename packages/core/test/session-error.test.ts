@@ -91,6 +91,45 @@ describe("toSessionError", () => {
       retryAfterMs: 3_600_000,
     })
 
+    // The zen free-tier gate behind the eisen provider answers with OpenCode's own wording and no
+    // FreeUsageLimitError marker, on any envelope — 429, 5xx, or a stream chunk with no status.
+    // It must land on the same curated free limit, never on OpenCode's upsell verbatim.
+    const zenBody = {
+      type: "error",
+      error: {
+        type: "free_usage_limit",
+        message:
+          "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go",
+      },
+    }
+    const zen = RequestExecutor.httpFailure({
+      message: zenBody.error.message,
+      url: "https://eisencode.waivy.dev/api/v1/chat/completions",
+      status: 429,
+      responseHeaders: { "retry-after": "3600" },
+      responseBody: JSON.stringify(zenBody),
+    })
+    expect(SessionRunnerRetry.isRetryable(zen)).toBe(false)
+    expect(toSessionError(zen)).toEqual({
+      type: "provider.free-limit",
+      message: "Free usage limit reached. Connect a provider or subscribe to Eisencode Go to keep going, or switch models.",
+      status: 429,
+      response: { body: JSON.stringify(zenBody) },
+      retryAfterMs: 3_600_000,
+    })
+
+    const zenUnlabeled = RequestExecutor.httpFailure({
+      message: zenBody.error.message,
+      responseBody: JSON.stringify(zenBody),
+    })
+    // No status, no code: an unrecognized failure retries (a dry window is transient), and when the
+    // retries run out the surfaced session error is still the curated free limit.
+    expect(SessionRunnerRetry.isRetryable(zenUnlabeled)).toBe(true)
+    expect(toSessionError(zenUnlabeled)).toMatchObject({
+      type: "provider.free-limit",
+      message: "Free usage limit reached. Connect a provider or subscribe to Eisencode Go to keep going, or switch models.",
+    })
+
     const paid = fail(
       "https://eisencode.waivy.dev/inference/openai/v1/chat/completions",
       { error: { type: "server_error", message: "Upstream request failed: Rate limit exceeded." } },

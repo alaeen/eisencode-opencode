@@ -40,6 +40,20 @@ const FREE_USAGE_LIMIT_MESSAGE =
 const BUDGET_LIMIT_MESSAGE = "Workspace usage limit reached. Model use is paused until the limit resets."
 const MODEL_BUDGET_LIMIT_MESSAGE = "You've reached the spend limit for this model. Switch models to keep going."
 
+// The eisen provider rides the shared zen upstream, whose free-tier gate answers with OpenCode's
+// own wording (no FreeUsageLimitError marker) on any of its envelopes — the summary message, the
+// raw body, or a relayed stream chunk — and with or without a 429 status. A capacity signal from
+// that lane is an eisencode free-tier limit, so it goes through the curated free-limit UX instead
+// of surfacing OpenCode's upsell verbatim.
+const UPSTREAM_FREE_LIMIT_TEXT =
+  /free (?:usage )?limit (?:reached|exceeded)|free models work in opencode|subscribe to opencode go|opencode\.ai\/go/i
+
+function isUpstreamFreeLimit(reason: AIError["reason"]): boolean {
+  return (
+    UPSTREAM_FREE_LIMIT_TEXT.test(reason.message) || UPSTREAM_FREE_LIMIT_TEXT.test(reason.body ?? "")
+  )
+}
+
 export function toSessionError(cause: unknown): SessionError.Error {
   if (cause instanceof AIError) {
     // ChatGPT's usage limit arrives in HTTP and stream errors alike, whatever their reason, so its code decides the type.
@@ -47,6 +61,9 @@ export function toSessionError(cause: unknown): SessionError.Error {
       return providerError("provider.chatgpt-limit", cause.reason)
     if (cause.reason.body?.includes("subscription_sharing_workplace_individual_usage_limit_exceeded"))
       return providerError("provider.chatgpt-workspace-limit", cause.reason)
+    // Same envelope-independence for the zen free-tier gate, matched by wording (see above).
+    if (isUpstreamFreeLimit(cause.reason))
+      return { ...providerError("provider.free-limit", cause.reason), message: FREE_USAGE_LIMIT_MESSAGE }
     switch (cause.reason._tag) {
       case "RateLimit":
         return providerError("provider.rate-limit", cause.reason)
