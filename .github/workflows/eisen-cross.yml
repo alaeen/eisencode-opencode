@@ -1,0 +1,71 @@
+name: eisen-cross
+
+# Native build + smoke + unit tests on all three desktop platforms. The release
+# workflow cross-compiles every target, but a cross-compiled binary is never
+# executed; this tier is what proves the CLI actually runs on Linux, macOS and
+# Windows: the compiled service lifecycle, a model `run` against a local mock
+# provider, and the unit tests of the packages that make up the CLI.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ format('{0}-{1}', github.workflow, github.event.pull_request.number || github.ref) }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  cross:
+    name: ${{ matrix.os }} — build, smoke, unit tests
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Bun + dependencies
+        uses: ./.github/actions/setup-bun
+
+      - name: Build native CLI
+        working-directory: packages/cli
+        run: EISENCODE_VERSION=2.4.9 bun run build --single
+
+      - name: Service lifecycle smoke
+        working-directory: packages/cli
+        run: bun run script/service-smoke.ts
+
+      - name: Model run smoke (local mock provider)
+        working-directory: packages/cli
+        run: bun run script/run-smoke.ts
+
+      # The runners' file watcher events differ from a desktop; upstream's tier
+      # disables it on Windows for the same reason.
+      - name: Unit tests
+        run: >
+          GITHUB_ACTIONS=false EISENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER=${{ runner.os == 'Windows' && 'true' || 'false' }}
+          bun turbo test --filter=@eisencode/cli --filter=@eisencode/core --filter=@eisencode/ai --filter=@eisencode/util --concurrency=2
+
+      - name: Keep the tested binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: cli-tested-${{ matrix.os }}
+          path: |
+            packages/cli/dist/cli-*/bin/eisencode
+            packages/cli/dist/cli-*/bin/eisencode.exe
+          if-no-files-found: error
+          retention-days: 7
