@@ -57,6 +57,79 @@ const QUESTION_CANCELLED_FEEDBACK =
 const PERMISSION_REJECTED_FEEDBACK =
   "This non-interactive run cannot ask the user for permission, so the request was rejected. Continue without this action."
 
+const SPINNER_FRAMES = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+const SPINNER_INTERVAL_MS = 100
+/** Past this wait with nothing streamed back, the waiting line hints that the provider endpoint is down. */
+const WAIT_DEAD_ENDPOINT_MS = 60_000
+
+/**
+ * The loading indicator for `run`: while a prompt is admitted but nothing has streamed back yet,
+ * animate one dim status line on stderr — spinner frame, elapsed seconds, and the latest provider
+ * retry. Erased the moment output arrives, absent entirely when stderr is not a terminal so piped
+ * and redirected runs keep their byte-for-byte output.
+ */
+const createWaiter = () => {
+  if (!process.stderr.isTTY) return undefined
+  let timer: ReturnType<typeof setInterval> | undefined
+  let frame = 0
+  let startedAt = 0
+  let label: string | undefined
+  let retries = 0
+  let lastError: string | undefined
+  let visible = false
+  const clear = () => {
+    if (!visible) return
+    process.stderr.write("\r\u001b[2K")
+    visible = false
+  }
+  const draw = () => {
+    const elapsed = Math.floor((Date.now() - startedAt) / 1000)
+    const status = [
+      `waiting${label === undefined ? "" : ` for ${label}`}… ${elapsed}s`,
+      retries === 0
+        ? elapsed * 1000 >= WAIT_DEAD_ENDPOINT_MS
+          ? "no response yet — the provider endpoint may be down"
+          : undefined
+        : `retry ${retries}${lastError === undefined ? "" : `: ${lastError}`}`,
+    ]
+    process.stderr.write(
+      "\r\u001b[2K" +
+        UI.Style.TEXT_DIM +
+        `${SPINNER_FRAMES[frame]} ${status.filter(Boolean).join(" · ")}` +
+        UI.Style.TEXT_NORMAL,
+    )
+    visible = true
+    frame = (frame + 1) % SPINNER_FRAMES.length
+  }
+  const stopTimer = () => {
+    if (timer === undefined) return
+    clearInterval(timer)
+    timer = undefined
+  }
+  return {
+    /** Record a provider retry so the waiting line shows why nothing has streamed yet. */
+    retry(message: string) {
+      retries++
+      lastError = message.length > 80 ? message.slice(0, 77) + "..." : message
+    },
+    /** Erase the waiting line; the next interval tick redraws it. */
+    clear,
+    stop() {
+      stopTimer()
+      clear()
+    },
+    start(next?: string) {
+      label = next
+      startedAt = Date.now()
+      stopTimer()
+      draw()
+      timer = setInterval(draw, SPINNER_INTERVAL_MS)
+      // The run's own work keeps the process alive; the spinner must never be what holds it open.
+      timer.unref()
+    },
+  }
+}
+
 /**
  * Runs one prompt to completion:
  *
@@ -69,7 +142,8 @@ export async function runNonInteractivePrompt(input: Input) {
   if ((await stream.next()).done) throw new Error("Event stream disconnected before prompt admission")
 
   const messageID = SessionMessage.ID.create()
-  const render = renderer(input)
+  const waiting = input.format === "json" ? undefined : createWaiter()
+  const render = renderer(input, waiting)
   const state = {
     phase: "running" as "running" | "settled" | "cancelling",
     promoted: false,
@@ -95,12 +169,14 @@ export async function runNonInteractivePrompt(input: Input) {
   }
 
   const replyPermission = async (request: PermissionRequest) => {
-    if (!input.auto)
+    if (!input.auto) {
+      waiting?.clear()
       UI.println(
         UI.Style.TEXT_WARNING_BOLD + "!",
         UI.Style.TEXT_NORMAL +
           `permission requested: ${request.action} (${request.resources.join(", ")}); auto-rejecting`,
       )
+    }
     await input.client.permission
       .reply({
         sessionID: request.sessionID,
@@ -222,6 +298,7 @@ export async function runNonInteractivePrompt(input: Input) {
       delivery: "steer",
     })
     await state.admission
+    waiting?.start(input.model === undefined ? undefined : `${input.model.providerID}/${input.model.id}`)
     const [permissions, forms, globals] = await Promise.all([
       input.client.permission.list({ sessionID: input.sessionID }).catch(() => []),
       input.client.session.form.list({ sessionID: input.sessionID }).catch(() => []),
@@ -306,6 +383,7 @@ export async function runNonInteractivePrompt(input: Input) {
     process.exitCode = 1
     render.error(error)
   } finally {
+    waiting?.stop()
     controller.abort()
     void stream.return?.(undefined).catch(() => {})
   }
@@ -358,7 +436,7 @@ async function projectedMessages(client: EisencodeClient, sessionID: string, mes
   }
 }
 
-function renderer(input: Input) {
+function renderer(input: Input, waiter?: ReturnType<typeof createWaiter>) {
   const starts = new Map<string, { id: string; timestamp: number }>()
   const tools = new Map<string, Tool>()
   const steps = new Map<string, "started" | "ended">()
@@ -408,6 +486,7 @@ function renderer(input: Input) {
     const trimmed = value.trim()
     if (!trimmed) return
     const line = part.kind === "text" ? trimmed : `Thinking: ${trimmed}`
+    waiter?.clear()
     if (!process.stdout.isTTY) return void process.stdout.write(line + EOL)
     block(part.kind === "text" ? line : `${UI.Style.TEXT_DIM}\u001b[3m${line}\u001b[0m${UI.Style.TEXT_NORMAL}`)
   }
@@ -444,6 +523,7 @@ function renderer(input: Input) {
       state,
     }
     if (emit("tool_use", timestamp, { part: part satisfies MiniToolPart })) return
+    waiter?.clear()
     if (item.state.status === "completed") return input.renderTool(item)
     if (item.state.content && toolOutputText(item.name, item.state.content).trim())
       await input.renderTool({
@@ -467,12 +547,14 @@ function renderer(input: Input) {
 
   return {
     error: (error: RunError) => {
+      waiter?.stop()
       if (!emit("error", Date.now(), { error })) UI.error(error.message)
     },
 
     waiting: (jobs: Job[]) => {
       const list = jobs.map((job) => ({ id: job.id, kind: job.kind, title: job.title }))
       if (emit("background_wait", Date.now(), { jobs: list })) return
+      waiter?.clear()
       UI.println(
         UI.Style.TEXT_DIM +
           `waiting for ${jobs.length} background job${jobs.length === 1 ? "" : "s"}` +
@@ -490,6 +572,8 @@ function renderer(input: Input) {
           error: event.data.error,
         }
         if (emit("retry", time, retry)) return
+        waiter?.retry(event.data.error.message)
+        waiter?.clear()
         UI.println(
           UI.Style.TEXT_WARNING_BOLD + "!",
           UI.Style.TEXT_NORMAL + `retrying (attempt ${retry.attempt}): ${retry.error.message}`,
@@ -499,8 +583,10 @@ function renderer(input: Input) {
       // Each retried attempt of a step starts it again.
       if (event.type === "session.step.started" && !steps.has(event.data.assistantMessageID)) {
         const rest = { snapshot: event.data.snapshot }
-        if (!step("step-start", time, partID(event.id), event.data.assistantMessageID, rest))
+        if (!step("step-start", time, partID(event.id), event.data.assistantMessageID, rest)) {
+          waiter?.stop()
           block(`> ${event.data.agent} · ${event.data.model.id}`)
+        }
         return
       }
       if (event.type === "session.step.ended") {
