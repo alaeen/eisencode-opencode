@@ -12,27 +12,40 @@ box, led by `E-1-Flash`.
 
 ## Install
 
-**One command (any Linux, x86_64/arm64):**
+**One command — macOS / Linux:**
 
 ```bash
 curl -fsSL https://github.com/eisen0xx/eisencode-install/raw/main/install-eisencode.sh | bash
 ```
 
-Public helper repo `eisen0xx/eisencode-install` mirrors the release binaries
-(this repo is private). The installer tries the GitHub release asset first,
-then falls back to a codeload archive (xz parts, each <100MB) on networks
-where the release-assets CDN is blocked — verified on both machines. It
-installs to `~/.local/bin/eisencode`, disables any fish wrapper under the
-same name, and keeps existing auth/sessions in `~/.local/share/eisencode`.
+**Windows (PowerShell):**
 
-Pin a version with `EISEN_VERSION=v2.4.7`; pick a dir with `EISEN_BIN_DIR`.
+```powershell
+irm https://github.com/eisen0xx/eisencode-install/raw/main/install-eisencode.ps1 | iex
+```
+
+The installer auto-detects OS, CPU arch (x64/arm64), libc (glibc/musl) and
+AVX2, then asks **CLI, desktop app, or both** (default: CLI; the desktop app
+is offered wherever a build exists). It installs to `~/.local/bin/eisencode`
+(Linux/macOS) or `%LOCALAPPDATA%\eisencode\bin` (Windows), disables any old
+fish wrapper under the same name, pins the `eisencode` theme so CLI, TUI and
+desktop share the same look, and keeps existing auth/sessions in
+`~/.local/share/eisencode`.
+
+Non-interactive: pipe with `bash -s -- --cli` (or `--gui` / `--all`), pin a
+version with `--version eisen-v2.4.9` or `EISEN_VERSION=…`, plan only with
+`--dry-run`, remove with `--uninstall`. v2.4.9+ binaries are mirrored in the
+public distribution repo `alaeen/eisencode-opencode` (this repo stays
+private); the old `EISEN_VERSION=v2.4.7` linux flow still works with its
+release-asset + codeload xz-parts fallbacks.
 
 
 
 Binaries and desktop builds are published as GitHub release assets (latest:
-`eisen-v2.4.7`). Every target is built in its own CI runner from a fresh
-checkout, and the binary is smoke-tested on the runner itself (`--version`,
-`models`, and the eisen catalog rows) before the asset ships.
+`eisen-v2.4.9`, in the public mirror `alaeen/eisencode-opencode`). Every
+target is built in its own CI runner from a fresh checkout, and the binary is
+smoke-tested on the runner itself (`--version`, `models`, and the eisen
+catalog rows) before the asset ships.
 
 | Platform | CLI targets |
 |---|---|
@@ -42,12 +55,15 @@ checkout, and the binary is smoke-tested on the runner itself (`--version`,
 | macOS (Intel) | `cli-darwin-x64`, `cli-darwin-x64-baseline` |
 | Windows | `cli-windows-x64`, `cli-windows-x64-baseline`, `cli-windows-arm64` |
 
+Desktop packages: `.deb` / `.rpm` / `.AppImage` (linux x64), `.zip` (macOS
+arm64 + x64), `.exe` (windows x64) — the installer picks the right one.
+
 ```bash
-# from a release page, or with a token for a private repo:
-curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" -o cli.tar.gz \
-  "https://github.com/eisen0xx/eisencode-opencode/releases/download/eisen-v2.4.7/cli-linux-x64.tar.gz"
+# from the public mirror release page, no token needed:
+curl -fsSL -o cli.tar.gz \
+  "https://github.com/alaeen/eisencode-opencode/releases/download/eisen-v2.4.9/cli-linux-x64.tar.gz"
 tar -xzf cli.tar.gz
-./eisencode --version   # eisencode v2.4.7
+./eisencode --version   # eisencode v2.4.9
 ```
 
 ## Quick start
